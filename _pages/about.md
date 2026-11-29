@@ -18,14 +18,13 @@ Expected graduation: September 2027
 
 ## Research Interests
 
-<div>
-  Solid Mechanics<br>
-  Topology Optimization<br>
-  Reduced-Order Modeling<br>
-  Machine Learning for Engineering
-</div>
-
-[Explore my research →]({{ '/research/' | relative_url }})
+<ul class="home-interests">
+  <li><i class="fas fa-chevron-right home-interests__icon" aria-hidden="true"></i><span>Solid Mechanics</span></li>
+  <li><i class="fas fa-chevron-right home-interests__icon" aria-hidden="true"></i><span>Topology Optimization</span></li>
+  <li><i class="fas fa-chevron-right home-interests__icon" aria-hidden="true"></i><span>Reduced-Order Modeling</span></li>
+  <li><i class="fas fa-chevron-right home-interests__icon" aria-hidden="true"></i><span>Machine Learning for Engineering</span></li>
+</ul>
+<div class="home-interests__link"><a href="{{ '/research/' | relative_url }}">Explore my research →</a></div>
 
 ## Education
 

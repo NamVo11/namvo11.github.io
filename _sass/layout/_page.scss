@@ -467,7 +467,7 @@
 
   &__organization {
     font-weight: 700;
-    margin-bottom: 0.2em;
+    margin-bottom: 0.35em;
   }
 
   &__detail {
@@ -476,7 +476,7 @@
 
   &__degree {
     margin-top: 0.65em;
-    padding-left: 0.85em;
+    padding-left: 0;
   }
 
   &__qualification {
@@ -485,12 +485,36 @@
 
   &__date {
     font-size: 0.85em;
-    color: var(--global-text-color-light, inherit);
+    color: var(--global-text-color-light, currentColor);
     margin-top: 0.12em;
   }
 
   &__link {
     margin-top: 0.4em;
     font-size: 0.9em;
+  }
+}
+
+/* Home: research interests aligned with education and employment text. */
+.page__content .home-interests {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 1.5em minmax(0, 1fr);
+    column-gap: 0.7em;
+    align-items: baseline;
+    margin: 0 0 0.25em;
+  }
+
+  &__icon {
+    text-align: center;
+    font-size: 0.75em;
+  }
+
+  &__link {
+    margin: 0.4em 0 0 2.2em;
   }
 }
