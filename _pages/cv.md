@@ -97,11 +97,8 @@ Expected graduation: {{ site.data.profile.expected_graduation | escape }}
 
 <h2 class="home-section-heading" id="languages">Languages</h2>
 
-{% assign build_date = site.time | date: "%s" | plus: 0 %}
-{% assign jlpt_completed = "2026-12-07 00:00:00 +0900" | date: "%s" | plus: 0 %}
-
 <dl class="cv-languages">
   <dt>Vietnamese</dt><dd>Native</dd>
   <dt>English</dt><dd>TOEIC: 735 (previous score)</dd>
-  <dt>Japanese</dt><dd>{% if build_date >= jlpt_completed %}JLPT N3 (exam taken in December 2026, awaiting results){% else %}JLPT N3 (exam scheduled for December 6, 2026){% endif %}</dd>
+  <dt>Japanese</dt><dd>JLPT N3 (exam taken in December 2026, awaiting results)</dd>
 </dl>
