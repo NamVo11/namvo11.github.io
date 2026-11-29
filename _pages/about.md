@@ -34,8 +34,7 @@ Expected graduation: September 2027
     <div class="home-history__body">
       <div class="home-history__organization">Yokohama National University, Japan</div>
       <div class="home-history__detail">
-        <div>Graduate School of Engineering Science</div>
-        <div>Systems Design for Ocean-Space</div>
+        <div>Graduate School of Engineering Science, Systems Design for Ocean-Space</div>
       </div>
       <div class="home-history__degree">
         <div class="home-history__qualification">Doctor of Engineering (Ph.D.)</div>
