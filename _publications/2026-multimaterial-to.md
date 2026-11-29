@@ -9,9 +9,10 @@ slidesurl:
 paperurl: 'https://doi.org/10.1016/j.finel.2026.104556'
 researchurl: '/research/multimaterial-to/'
 overview: >-
-  This study investigates multi-material topology optimization of viscoelastic structures under transient loading.
-  A discrete material optimization approach is used to determine the distribution of materials within the design domain.
-  The research considers material selection and structural layout in the context of transient mechanical response.
+  This study extends discrete material optimization (DMO) to multi-material topology optimization of viscoelastic structures under transient dynamic loading.
+  The framework combines DMO-based material interpolation with RAMP penalization, the generalized Maxwell model, and Newmark time integration.
+  Optimal material distributions are obtained by minimizing dynamic compliance in the L2-norm or the sum of squared displacements at selected degrees of freedom, subject to multiple material volume constraints.
+  Numerical examples demonstrate the effectiveness of the approach in multi-material design and the potential of viscoelastic materials to suppress structural vibrations.
 bibtexurl:
 citation: '<b>V.T. Nam</b>, S. Ogawa, K. Suzuki, Y. Kawamura (2026). &quot;Discrete material optimization approach for multi-material topology optimization of viscoelastic material for transient problem.&quot; <i>Finite Elements in Analysis and Design</i>, 257, 104556.'
 ---
