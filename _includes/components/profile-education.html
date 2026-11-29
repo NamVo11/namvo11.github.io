@@ -1,0 +1,17 @@
+<div class="home-history">
+  {% for school in site.data.profile.education %}
+  <div class="home-history__entry">
+    <svg class="home-history__icon" width="18" height="18" style="width:18px;height:18px;max-width:18px;max-height:18px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5"/></svg>
+    <div class="home-history__body">
+      <div class="home-history__organization">{{ school.university | escape }}</div>
+      {% if school.detail %}<div class="home-history__detail">{{ school.detail | escape }}</div>{% endif %}
+      {% for degree in school.degrees %}
+      <div class="{% if school.degrees.size > 1 %}home-history__degree{% else %}home-history__detail{% endif %}">
+        <div{% if school.degrees.size > 1 %} class="home-history__qualification"{% endif %}>{{ degree.qualification | escape }}</div>
+        <div class="home-history__date">{{ degree.period | escape }}{% if degree.expected %} (Expected graduation: {{ site.data.profile.expected_graduation | escape }}){% endif %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

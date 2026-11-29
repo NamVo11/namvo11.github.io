@@ -10,9 +10,9 @@ redirect_from:
 
 **Solid Mechanics · Topology Optimization**
 
-I am a Ph.D. student at Yokohama National University. My research focuses on topology optimization, with particular emphasis on developing efficient computational methods for structural analysis and optimization.
+{{ site.data.profile.intro | escape }}
 
-Expected graduation: September 2027
+Expected graduation: {{ site.data.profile.expected_graduation | escape }}
 
 [View Curriculum Vitae →]({{ '/cv/' | relative_url }})
 
@@ -28,33 +28,7 @@ Expected graduation: September 2027
 
 <h2 class="home-section-heading">Education</h2>
 
-<div class="home-history">
-  <div class="home-history__entry">
-    <svg class="home-history__icon" width="18" height="18" style="width:18px;height:18px;max-width:18px;max-height:18px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5"/></svg>
-    <div class="home-history__body">
-      <div class="home-history__organization">Yokohama National University, Japan</div>
-      <div class="home-history__detail">
-        <div>Graduate School of Engineering Science, Systems Design for Ocean-Space</div>
-      </div>
-      <div class="home-history__degree">
-        <div class="home-history__qualification">Doctor of Engineering (Ph.D.)</div>
-        <div class="home-history__date">Oct 2024 – Present (Expected graduation: Sep 2027)</div>
-      </div>
-      <div class="home-history__degree">
-        <div class="home-history__qualification">Master of Engineering (M.Eng.)</div>
-        <div class="home-history__date">Oct 2022 – Sep 2024</div>
-      </div>
-    </div>
-  </div>
-  <div class="home-history__entry">
-    <svg class="home-history__icon" width="18" height="18" style="width:18px;height:18px;max-width:18px;max-height:18px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5"/></svg>
-    <div class="home-history__body">
-      <div class="home-history__organization">Da Nang University of Science and Technology, Vietnam</div>
-      <div class="home-history__detail">Bachelor's Degree in Mechanical Engineering</div>
-      <div class="home-history__date">Sep 2014 – Jul 2019</div>
-    </div>
-  </div>
-</div>
+{% include components/profile-education.html %}
 
 <h2 class="home-section-heading">Work Experience</h2>
 

@@ -1,0 +1,18 @@
+intro: >-
+  I am a Ph.D. student at Yokohama National University specializing in computational solid mechanics and topology optimization.
+  My research interests include efficient numerical methods, reduced-order modeling, and machine learning for engineering simulations.
+  I have three years of experience in automotive research and development as a CAE engineer.
+expected_graduation: "September 2027"
+education:
+  - university: "Yokohama National University, Japan"
+    detail: "Graduate School of Engineering Science, Systems Design for Ocean-Space"
+    degrees:
+      - qualification: "Doctor of Engineering (Ph.D.)"
+        period: "Oct 2024 – Present"
+        expected: true
+      - qualification: "Master of Engineering (M.Eng.)"
+        period: "Oct 2022 – Sep 2024"
+  - university: "Da Nang University of Science and Technology, Vietnam"
+    degrees:
+      - qualification: "Bachelor's Degree in Mechanical Engineering"
+        period: "Sep 2014 – Jul 2019"

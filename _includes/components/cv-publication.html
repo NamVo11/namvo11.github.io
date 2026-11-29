@@ -1,0 +1,12 @@
+{% assign cv_pub = include.publication %}
+{% assign cv_ref = site.data.research_references[cv_pub.reference_key] %}
+<li class="cv-entry">
+  <div class="cv-entry__title"><a href="{{ cv_pub.researchurl | relative_url }}">{{ cv_pub.title | escape }}</a></div>
+  {% if cv_ref.authors %}<div class="cv-entry__authors">{{ cv_ref.authors | escape | replace: 'V.T. Nam', '<strong>V.T. Nam</strong>' }}{% if cv_ref.year %} ({{ cv_ref.year }}){% endif %}.</div>{% endif %}
+  {% if cv_pub.publication_status %}
+  <div class="cv-entry__meta">{{ cv_pub.publication_status | escape }}</div>
+  {% elsif cv_pub.venue %}
+  <div class="cv-entry__meta"><em>{{ cv_pub.venue | escape }}</em>{% if cv_ref.volume %}, {{ cv_ref.volume | escape }}{% endif %}{% if cv_ref.article %}, {{ cv_ref.article | escape }}{% endif %}{% unless cv_ref.year %}{% if cv_pub.date %}, {{ cv_pub.date | date: "%Y" }}{% endif %}{% endunless %}.</div>
+  {% endif %}
+  {% if cv_pub.paperurl %}<div class="cv-entry__link"><a href="{{ cv_pub.paperurl | escape }}">Paper</a></div>{% endif %}
+</li>

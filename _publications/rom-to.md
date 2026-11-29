@@ -1,6 +1,7 @@
 ---
 title: "Reduced-order modeling for transient dynamic topology optimization using a combined offline–online basis update strategy"
 collection: publications
+reference_key: rom-transient
 category: manuscripts
 permalink: /publication/rom-to/
 researchurl: '/research/rom-to/transient-dynamics/'

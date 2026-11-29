@@ -1,0 +1,30 @@
+research:
+  - title: "Multi-Material Topology Optimization of Viscoelastic Structures"
+    url: /research/multimaterial-to/
+    status: "Published research and engineering application studies"
+    description: "Development of a discrete material optimization framework for transient viscoelastic structures, with applications to structural vibration reduction and seismic engineering."
+  - title: "Reduced-Order Modeling for Transient Dynamic Topology Optimization"
+    url: /research/rom-to/transient-dynamics/
+    status: "Manuscript under review"
+    description: "Development of an adaptive offline–online reduced basis update strategy for accelerating large-scale transient dynamic topology optimization while maintaining numerical accuracy."
+  - title: "Reduced-Order Modeling for Geometrically Nonlinear Topology Optimization"
+    url: /research/rom-to/geometrically-nonlinear/
+    status: "Ongoing research"
+    description: "Development of reduced-order modeling and hyper-reduction techniques for efficient geometrically nonlinear structural analysis and topology optimization."
+  - title: "Machine Learning for Computational Engineering"
+    url: /research/machine-learning/
+    status: "Emerging research direction"
+    description: "Exploration of neural operators and physics-based learning for efficient structural simulations, with a particular interest in automotive crashworthiness."
+skills:
+  - title: "Computational Mechanics & Numerical Methods"
+    description: "Finite element analysis · Constitutive modeling · Structural dynamics · Geometrically nonlinear analysis"
+  - title: "Numerical Optimization & Model Reduction"
+    description: "Topology optimization · Adjoint sensitivity analysis · Reduced-order modeling (POD, ISVD)"
+  - title: "Scientific Computing & Programming"
+    description: "Sparse linear algebra · Numerical solver development · Parallel computing"
+    tools_label: "Tools & Libraries"
+    tools: "C++ · MATLAB · Eigen · Intel MKL/PARDISO · OpenMP"
+  - title: "Automotive CAE"
+    description: "Multibody dynamics · Vehicle dynamics · Mechanism optimization · Structural strength analysis"
+    tools_label: "Engineering Software"
+    tools: "HyperMesh · OptiStruct · MotionView · CATIA"

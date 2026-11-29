@@ -1,6 +1,7 @@
 ---
 title: "Discrete material optimization approach for multi-material topology optimization of viscoelastic material for transient problem"
 collection: publications
+reference_key: multimaterial-to
 category: manuscripts
 permalink: /publication/multimaterial-to/
 date: 2026-05-01

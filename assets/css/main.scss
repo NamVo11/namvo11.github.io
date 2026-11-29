@@ -115,3 +115,22 @@
 @media (max-width: 600px) {
   .research-media-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Compact CV entries, using the site's existing typography and colors. */
+.page__content .cv-entries { margin: .85em 0 1em; }
+.page__content .cv-entry { margin: 0 0 1.1em; line-height: 1.5; }
+.page__content .cv-entry:last-child { margin-bottom: 0; }
+.page__content .cv-entry__title { font-weight: 700; margin-bottom: .15em; }
+.page__content .cv-entry__meta { font-size: .85em; opacity: .85; margin: .15em 0 .3em; }
+.page__content .cv-entry p { margin: .2em 0 0; font-size: .94em; }
+.page__content .cv-subentry { margin: .8em 0 0; }
+.page__content .cv-skills .cv-entry { margin-bottom: .85em; }
+.page__content .cv-entry__tools, .page__content .cv-entry__authors, .page__content .cv-entry__link { font-size: .9em; margin-top: .2em; }
+.page__content .cv-publications { padding-left: 1.45em; }
+.page__content .cv-publications > li { padding-left: .2em; text-align: left; }
+.page__content .cv-languages { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45em 1.2em; margin: .85em 0 1.3em; }
+.page__content .cv-languages dt { font-weight: 600; margin: 0; }
+.page__content .cv-languages dd { margin: 0; text-align: left; }
+@media (max-width: 480px) {
+  .page__content .cv-languages { gap: .4em .7em; font-size: .9em; }
+}
