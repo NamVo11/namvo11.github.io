@@ -2,15 +2,15 @@ research:
   - title: "Multi-Material Topology Optimization of Viscoelastic Structures"
     url: /research/multimaterial-to/
     status: "Published research and engineering application studies"
-    description: "Development of a discrete material optimization framework for transient viscoelastic structures, with applications to structural vibration reduction and seismic engineering."
+    description: "Research on systematic extension of discrete material optimization (DMO)–based multi-material topology optimization to transient problems involving viscoelastic materials, with applications to structural vibration reduction and seismic engineering."
   - title: "Reduced-Order Modeling for Transient Dynamic Topology Optimization"
     url: /research/rom-to/transient-dynamics/
     status: "Manuscript under review"
-    description: "Development of an adaptive offline–online reduced basis update strategy for accelerating large-scale transient dynamic topology optimization while maintaining numerical accuracy."
+    description: "Development of an adaptive offline–online basis update strategy for reduced-order model (ROM) to accelerate large-scale transient dynamic topology optimization while maintaining numerical accuracy."
   - title: "Reduced-Order Modeling for Geometrically Nonlinear Topology Optimization"
     url: /research/rom-to/geometrically-nonlinear/
     status: "Ongoing research"
-    description: "Development of reduced-order modeling and hyper-reduction techniques for efficient geometrically nonlinear structural analysis and topology optimization."
+    description: "Development of Hyper-reduced order model for geometrically nonlinear topology optimization."
   - title: "Machine Learning for Computational Engineering"
     url: /research/machine-learning/
     status: "Emerging research direction"
