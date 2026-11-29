@@ -6,6 +6,7 @@ author_profile: true
 mechanism_media:
   - type: video
     src: /images/work-experience/mechanisim_MBD.mp4
+    playback_rate: 1.5
     caption: "Multibody dynamics simulation of the engine compartment door mechanism."
   - type: image
     src: /images/work-experience/force_curve_MBD.svg
@@ -34,7 +35,7 @@ Multibody dynamics simulations were performed to evaluate and optimize the dynam
 
 Analysis of full-vehicle dynamic behavior, with particular emphasis on suspension systems and the dynamic loads acting on vehicle components.
 
-{% include components/research-video.html src="/images/work-experience/full_vehicle_MBD.mp4" caption="Full-vehicle dynamic simulation and evaluation of suspension loads." %}
+{% include components/research-video.html src="/images/work-experience/full_vehicle_MBD.mp4" playback_rate=1.5 clip_end=12 caption="Full-vehicle dynamic simulation and evaluation of suspension loads." %}
 
 #### Mechanism Analysis and Optimization
 
@@ -66,3 +67,5 @@ Structural strength assessment of mechanical components and mechanisms under ope
 **Engineering Software**
 
 HyperMesh · MotionView
+
+<script defer src="{{ '/assets/js/research-video.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
