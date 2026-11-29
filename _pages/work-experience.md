@@ -66,6 +66,6 @@ The structural strength of mechanical components and mechanisms was assessed und
 
 **Engineering Software**
 
-HyperMesh · MotionView
+HyperMesh · OptiStruct  · MotionView · Catia
 
 <script defer src="{{ '/assets/js/research-video.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
