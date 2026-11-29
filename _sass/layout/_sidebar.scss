@@ -324,3 +324,13 @@
     }
   }
 }
+
+/* Author profile icons render without relying on external webfonts. */
+.author__urls .author__link-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.65em;
+  vertical-align: -0.2em;
+  color: inherit;
+}
