@@ -111,8 +111,6 @@ A layer-repeated pattern formulation defines an independent material pattern for
 
 A separate material interpolation strategy addresses the large stiffness contrast between rubber and steel, improving material discreteness and reducing undesirable hinge-like structures in the numerical examples.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/isolator-interpolation.png" alt="Common and separate interpolation results for a rubber-steel isolator" caption="Comparison of common and separate material interpolation." %}
-
 The optimized isolator exhibits wave-like material interfaces instead of conventional flat interfaces. Under the investigated cyclic loading conditions, absolute cumulative dissipated energy increases by **8.5%** relative to the original layered design, while normalized dissipated energy increases slightly.
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1em; margin: 1em 0; padding: 0.75em 0; border-top: 1px solid var(--global-border-color); border-bottom: 1px solid var(--global-border-color);">
