@@ -11,7 +11,7 @@ My research focuses on computational solid mechanics and topology optimization, 
 
 Development of multi-material topology optimization methods for structures undergoing transient dynamic loading. The research focuses on optimizing the spatial distribution of viscoelastic materials to improve structural dynamic performance.
 
-{% include components/research-cover.html url="/research/multimaterial-to/" image="/images/research/multimaterial-3d.png" fallback="/images/research/multimaterial-to.svg" alt="Optimized three-dimensional multi-material cantilever, shown from two viewpoints" caption="Optimized three-dimensional cantilever under transient dynamic loading (Figure 25(b), tₙ = 0.01 s)." %}
+{% include components/research-cover.html url="/research/multimaterial-to/" image="/images/research/multimaterial-3d.png" fallback="/images/research/multimaterial-to.svg" alt="Optimized three-dimensional multi-material cantilever, shown from two viewpoints" caption="Optimized three-dimensional cantilever under transient dynamic loading (tₙ = 0.01 s)." %}
 
 [Paper](https://doi.org/10.1016/j.finel.2026.104556)
 

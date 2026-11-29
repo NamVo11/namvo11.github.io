@@ -7,7 +7,7 @@ research_status: "Published research and engineering application studies"
 research_image: /images/research/multimaterial-3d.png
 research_image_fallback: /images/research/multimaterial-to.svg
 research_image_alt: "Optimized three-dimensional multi-material cantilever, shown from two viewpoints"
-research_image_caption: "Optimized three-dimensional cantilever under transient dynamic loading (Figure 25(b), tₙ = 0.01 s)."
+research_image_caption: "Optimized three-dimensional cantilever under transient dynamic loading (tₙ = 0.01 s)."
 research_references:
   - multimaterial-to
 research_skills:
@@ -67,7 +67,7 @@ The adjoint variable method accounts for stress history and time integration. Th
 
 Compared with extended RAMP, the DMO formulation reduces undesired material mixing and produces clear material regions for both orders of candidate materials in the investigated examples.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/ramp-dmo-comparison.png" alt="Comparison of extended RAMP and DMO for two material orders under the same loading duration" caption="Comparison of extended RAMP and DMO for Orders A and B at a loading duration of 0.3 s (journal article, Figs. 7 and 11)." max_width="760px" %}
+{% include components/research-figure.html image="/images/research/viscoelastic/ramp-dmo-comparison.png" alt="Comparison of extended RAMP and DMO for two material orders under the same loading duration" caption="Comparison of extended RAMP and DMO for Orders A and B at a loading duration of 0.3 s." max_width="760px" %}
 
 The framework also accommodates five and eight candidate viscoelastic materials and three-dimensional design problems.
 
@@ -95,15 +95,15 @@ The following numerical application studies extend the research beyond the journ
 
 The topology optimization framework was investigated for the design of lateral force-resisting systems in high-rise buildings under seismic excitation. Different optimization objectives were considered: displacement minimization, energy dissipation maximization, and peak inter-story drift ratio minimization.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/building-designs.png" alt="Optimized lateral force-resisting layouts for three optimization objectives" caption="Optimized material layouts for three design objectives (JASNAOE, slide 22)." max_width="600px" %}
+{% include components/research-figure.html image="/images/research/viscoelastic/building-designs.png" alt="Optimized lateral force-resisting layouts for three optimization objectives" caption="Optimized material layouts for three design objectives." max_width="600px" %}
 
 In the investigated cases, maximizing dissipated energy subject to a displacement constraint provides better displacement and damping performance, while minimizing peak inter-story drift ratio reduces peak drift. These results illustrate the trade-offs introduced by different design objectives.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/building-drift.png" alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives" caption="Inter-story drift ratio histories for Problems 2 and 3 (JASNAOE, slide 23)." max_width="650px" %}
+{% include components/research-figure.html image="/images/research/viscoelastic/building-drift.png" alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives" caption="Inter-story drift ratio histories for Problems 2 and 3." max_width="650px" %}
 
 Extended transient analyses also show the decay of stored energy after excitation ceases.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/building-energy-history.png" alt="Total and stored energy histories for Problems 2 and 3" caption="Energy histories from extended transient analysis (JASNAOE, slide 24)." max_width="600px" %}
+{% include components/research-figure.html image="/images/research/viscoelastic/building-energy-history.png" alt="Total and stored energy histories for Problems 2 and 3" caption="Energy histories from extended transient analysis." max_width="600px" %}
 
 ### Topology optimization of layer-repeated building isolators
 
@@ -113,11 +113,11 @@ This study investigates the optimization of laminated rubber–steel isolators u
 
 A layer-repeated pattern formulation defines an independent material pattern for each layer and repeats it periodically within that layer. This reduces the number of design variables and supports manufacturability-oriented configurations.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/layer-repeated-pattern.png" alt="Independent material patterns repeated periodically within each isolator layer" caption="Layer-repeated pattern concept (ACSMO 2026, slide 5)." max_width="650px" %}
+{% include components/research-figure.html image="/images/research/viscoelastic/layer-repeated-pattern.png" alt="Independent material patterns repeated periodically within each isolator layer" caption="Layer-repeated pattern concept." max_width="650px" %}
 
 A separate material interpolation strategy addresses the large stiffness contrast between rubber and steel, improving material discreteness and reducing undesirable hinge-like structures in the numerical examples.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/isolator-interpolation.png" alt="Common and separate interpolation results for a rubber-steel isolator" caption="Comparison of common and separate material interpolation (ACSMO 2026)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/isolator-interpolation.png" alt="Common and separate interpolation results for a rubber-steel isolator" caption="Comparison of common and separate material interpolation." %}
 
 The optimized isolator exhibits wave-like material interfaces instead of conventional flat interfaces. Under the investigated cyclic loading conditions, absolute cumulative dissipated energy increases by **8.5%** relative to the original layered design, while normalized dissipated energy increases slightly.
 
@@ -128,6 +128,6 @@ The optimized isolator exhibits wave-like material interfaces instead of convent
   <div><strong style="font-size: 1.25em;">+8.5%</strong><br><small>Absolute dissipated energy</small></div>
 </div>
 
-{% include components/research-figure.html image="/images/research/viscoelastic/isolator-hysteresis.png" alt="Original and optimized isolator material layouts and force-displacement hysteresis curves" caption="Comparison of original and optimized layer-repeated isolators and hysteresis responses (ACSMO 2026)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/isolator-hysteresis.png" alt="Original and optimized isolator material layouts and force-displacement hysteresis curves" caption="Comparison of original and optimized layer-repeated isolators and hysteresis responses." %}
 
 These results are numerical investigations; manufacturing and experimental validation are outside the scope of the reported studies.
