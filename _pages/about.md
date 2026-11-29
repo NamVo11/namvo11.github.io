@@ -29,40 +29,45 @@ Expected graduation: September 2027
 
 ## Education
 
-<ul style="list-style: none; padding-left: 0;">
-  <li>
-    <i class="fas fa-graduation-cap icon-pad-right" aria-hidden="true"></i>
-    <strong>Doctor of Engineering (Ph.D.)</strong><br>
-    Systems Design for Ocean-Space<br>
-    Graduate School of Engineering Science<br>
-    Yokohama National University, Japan<br>
-    October 2024 – Present<br>
-    Expected graduation: September 2027
-  </li>
-  <li>
-    <i class="fas fa-graduation-cap icon-pad-right" aria-hidden="true"></i>
-    <strong>Master of Engineering (M.Eng.)</strong><br>
-    Systems Design for Ocean-Space<br>
-    Graduate School of Engineering Science<br>
-    Yokohama National University, Japan<br>
-    October 2022 – September 2024
-  </li>
-  <li>
-    <i class="fas fa-graduation-cap icon-pad-right" aria-hidden="true"></i>
-    <strong>Bachelor's Degree</strong><br>
-    Mechanical Engineering<br>
-    Da Nang University of Science and Technology, Vietnam<br>
-    September 2014 – July 2019
-  </li>
-</ul>
-
-## Work Experience
-
-<div class="experience-list">
-  <div class="experience-item">
-    <span><strong>THACO BUS Plant</strong><br>Research &amp; Development (R&amp;D) Department</span>
-    <span class="experience-date">Sep 2019 – Sep 2022</span>
+<div class="home-history">
+  <div class="home-history__entry">
+    <i class="fas fa-graduation-cap home-history__icon" aria-hidden="true"></i>
+    <div class="home-history__body">
+      <div class="home-history__organization">Yokohama National University, Japan</div>
+      <div class="home-history__detail">
+        <div>Graduate School of Engineering Science</div>
+        <div>Systems Design for Ocean-Space</div>
+      </div>
+      <div class="home-history__degree">
+        <div class="home-history__qualification">Doctor of Engineering (Ph.D.)</div>
+        <div class="home-history__date">Oct 2024 – Present (Expected graduation: Sep 2027)</div>
+      </div>
+      <div class="home-history__degree">
+        <div class="home-history__qualification">Master of Engineering (M.Eng.)</div>
+        <div class="home-history__date">Oct 2022 – Sep 2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="home-history__entry">
+    <i class="fas fa-graduation-cap home-history__icon" aria-hidden="true"></i>
+    <div class="home-history__body">
+      <div class="home-history__organization">Da Nang University of Science and Technology, Vietnam</div>
+      <div class="home-history__detail">Bachelor's Degree in Mechanical Engineering</div>
+      <div class="home-history__date">Sep 2014 – Jul 2019</div>
+    </div>
   </div>
 </div>
 
-[View professional experience →]({{ '/work-experience/' | relative_url }})
+## Work Experience
+
+<div class="home-history">
+  <div class="home-history__entry">
+    <i class="fas fa-briefcase home-history__icon" aria-hidden="true"></i>
+    <div class="home-history__body">
+      <div class="home-history__organization">THACO BUS Plant</div>
+      <div class="home-history__detail">Research &amp; Development (R&amp;D) Department</div>
+      <div class="home-history__date">Sep 2019 – Sep 2022</div>
+      <div class="home-history__link"><a href="{{ '/work-experience/' | relative_url }}">View professional experience →</a></div>
+    </div>
+  </div>
+</div>

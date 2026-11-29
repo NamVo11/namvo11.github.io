@@ -441,3 +441,56 @@
   font-size: $type-size-6;
   text-transform: uppercase;
 }
+
+/* Home: aligned education and employment history. */
+.home-history {
+  &__entry {
+    display: grid;
+    grid-template-columns: 1.5em minmax(0, 1fr);
+    column-gap: 0.7em;
+    align-items: start;
+    line-height: 1.5;
+  }
+
+  &__entry + &__entry {
+    margin-top: 1.5em;
+  }
+
+  &__icon {
+    margin-top: 0.2em;
+    text-align: center;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__organization {
+    font-weight: 700;
+    margin-bottom: 0.2em;
+  }
+
+  &__detail {
+    font-size: 0.94em;
+  }
+
+  &__degree {
+    margin-top: 0.65em;
+    padding-left: 0.85em;
+  }
+
+  &__qualification {
+    font-weight: 600;
+  }
+
+  &__date {
+    font-size: 0.85em;
+    color: var(--global-text-color-light, inherit);
+    margin-top: 0.12em;
+  }
+
+  &__link {
+    margin-top: 0.4em;
+    font-size: 0.9em;
+  }
+}
