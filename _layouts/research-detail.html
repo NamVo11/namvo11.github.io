@@ -15,8 +15,19 @@ layout: single
 {{ content }}
 
 {% if page.research_references and page.research_references.size > 0 %}
-<h2>Related Publications</h2>
+<h2>{% if page.research_presentations and page.research_presentations.size > 0 %}Related Publications &amp; Presentations{% else %}Related Publications{% endif %}</h2>
 {% include components/research-references.html references=page.research_references %}
+{% endif %}
+
+{% if page.research_presentations and page.research_presentations.size > 0 %}
+{% unless page.research_references and page.research_references.size > 0 %}<h2>Related Presentations</h2>{% endunless %}
+<h3>Conference and Research Presentations</h3>
+<ul>
+  {% for presentation in page.research_presentations %}
+    <li>{{ presentation.title | escape }}<br><small>{{ presentation.venue | escape }}</small></li>
+  {% endfor %}
+</ul>
+<p><a href="{{ '/talks/' | relative_url }}">View all presentations →</a></p>
 {% endif %}
 
 {% if page.research_skills and page.research_skills.size > 0 %}
