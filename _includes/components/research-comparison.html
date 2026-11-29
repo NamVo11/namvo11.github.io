@@ -3,7 +3,13 @@
   <div class="research-visual__title">{{ chart.title | escape }}</div>
   {% for row in chart.rows %}
   <div class="research-comparison__row">
-    <div class="research-comparison__header"><strong>{{ row.label | escape }}</strong><span>{{ row.total | divided_by: 3600.0 | round: 1 }} h</span></div>
+    {% assign row_width = row.total | times: 100.0 | divided_by: chart.max %}
+    <div class="research-comparison__header" style="display:grid; grid-template-columns: {{ row_width }}% minmax(0, 1fr); gap:0; align-items:baseline;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; column-gap:.5em; min-width:0;">
+        <strong>{{ row.label | escape }}</strong>
+        <span style="margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums;">{{ row.total | divided_by: 3600.0 | round: 1 }} h</span>
+      </div>
+    </div>
     <div class="research-comparison__track" role="img" aria-label="{{ row.label | escape }}: {{ row.total }} seconds">
       {% for value in row.values %}
       {% assign idx = forloop.index0 %}
