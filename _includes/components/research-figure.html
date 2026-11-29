@@ -1,7 +1,7 @@
 {% assign figure_file = site.static_files | where: "path", include.image | first %}
 {% if figure_file %}
 <figure style="margin: 1.2em 0 1.5em; display: block;">
-  <img src="{{ include.image | relative_url }}" alt="{{ include.alt | escape }}" style="display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto;" loading="lazy">
+  <img src="{{ include.image | relative_url }}" alt="{{ include.alt | escape }}" style="display: block; width: 100%; max-width: {{ include.max_width | default: "760px" | escape }}; height: auto; margin: 0 auto;" loading="lazy">
   {% if include.caption %}<figcaption style="text-align: center; font-size: 0.8em; margin-top: 0.5em;">{{ include.caption | escape }}</figcaption>{% endif %}
 </figure>
 {% endif %}

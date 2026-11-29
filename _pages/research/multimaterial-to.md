@@ -3,7 +3,7 @@ layout: research-detail
 title: "Multi-Material Topology Optimization of Viscoelastic Structures"
 permalink: /research/multimaterial-to/
 author_profile: true
-research_status: "Published framework and conference studies"
+research_status: "Published research and engineering application studies"
 research_image: /images/research/multimaterial-3d.png
 research_image_fallback: /images/research/multimaterial-to.svg
 research_image_alt: "Optimized three-dimensional multi-material cantilever, shown from two viewpoints"
@@ -11,10 +11,10 @@ research_image_caption: "Optimized three-dimensional cantilever under transient 
 research_references:
   - multimaterial-to
 research_skills:
-  - "Constitutive modeling and transient finite element analysis"
+  - "Constitutive modeling of viscoelastic materials"
+  - "Finite element solver development for transient dynamics"
   - "Multi-material topology optimization and adjoint sensitivity analysis"
-  - "Numerical algorithm implementation and verification"
-  - "Structural vibration and energy dissipation assessment"
+  - "Structural vibration and energy dissipation analysis"
 research_presentations:
   - title: "Topology Optimization of Layer-Repeated Building Isolators using Viscoelastic Material for Damping under Cyclic Loading"
     venue: "ACSMO 2026, Busan, South Korea, May 2026"
@@ -29,18 +29,15 @@ research_tools:
 
 ## Overview & Motivation
 
-Conventional single-material topology optimization offers limited flexibility when multiple structural performance requirements must be satisfied simultaneously. Multi-material topology optimization addresses this limitation by determining both structural topology and the spatial distribution of candidate materials.
+Structural performance under dynamic loading is governed by the interplay between stiffness, inertia, and energy dissipation. By optimizing both structural topology and material distribution, multi-material topology optimization offers greater flexibility in designing structures with tailored dynamic properties.
 
-Under transient dynamic loading, structural performance depends not only on stiffness but also on inertia and energy dissipation. Viscoelastic materials are particularly attractive for vibration reduction because of their inherent damping and time-dependent mechanical behavior.
-
-This research develops a numerical framework for multi-material topology optimization of viscoelastic structures under transient loading and investigates its potential for vibration control and seismic engineering applications.
+This research develops a numerical framework for multi-material topology optimization of viscoelastic structures under transient dynamic loading, with an emphasis on vibration reduction, energy dissipation, and seismic engineering applications.
 
 ## Research Contributions
 
-- Establishment of a consistent discrete material optimization (DMO)-based framework for transient viscoelastic topology optimization.
-- Unified interpolation of elastic and viscous material properties without material-order dependency.
-- Derivation and implementation of adjoint sensitivities accounting for viscoelastic stress history and time integration.
-- Numerical investigation of material distribution, inertial effects, and energy dissipation under dynamic loading.
+- Extension of discrete material optimization (DMO) to transient viscoelastic topology optimization, enabling material selection independent of the order of candidate materials.
+- Derivation of transient adjoint sensitivities accounting for the history-dependent constitutive response of viscoelastic materials.
+- Numerical investigation of the influence of material properties, loading duration, and energy dissipation on optimal structural designs.
 
 ## Methodology
 
@@ -48,7 +45,7 @@ This research develops a numerical framework for multi-material topology optimiz
 
 The generalized Maxwell model represents the time-dependent constitutive response using relaxation moduli expressed as Prony series.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/maxwell-model.png" alt="Generalized Maxwell model with an elastic spring and multiple Maxwell branches" caption="Generalized Maxwell model." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/maxwell-model.png" alt="Generalized Maxwell model with an elastic spring and multiple Maxwell branches" caption="Generalized Maxwell model." max_width="400px" %}
 
 ### Multi-material interpolation
 
@@ -62,25 +59,29 @@ The finite element method and Newmark's β method are used to evaluate the struc
 
 The adjoint variable method accounts for stress history and time integration. The Method of Moving Asymptotes (MMA) updates the design variables under multiple material volume constraints. The investigated objectives include the L2-norm of dynamic compliance and the sum of squared displacements at target degrees of freedom.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/optimization-workflow.png" alt="Optimization workflow from initialization and filtering through transient analysis, sensitivity analysis and MMA updates" caption="Multi-material topology optimization workflow." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/optimization-workflow.png" alt="Optimization workflow from initialization and filtering through transient analysis, sensitivity analysis and MMA updates" caption="Multi-material topology optimization workflow." max_width="720px" %}
 
 ## Numerical Results
 
 ### Multi-material design and scalability
 
-Two- and three-dimensional examples demonstrate that the DMO-based formulation can produce well-defined material regions and reduce undesired material mixing, including problems with five and eight candidate viscoelastic materials. Three-dimensional designs are also obtained, as illustrated by the representative image above.
+Compared with extended RAMP, the DMO formulation reduces undesired material mixing and produces clear material regions for both orders of candidate materials in the investigated examples.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/five-eight-materials.png" alt="Optimized cantilever topologies with five and eight viscoelastic materials" caption="Optimized material distributions with (a) five and (b) eight viscoelastic materials." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/ramp-dmo-comparison.png" alt="Comparison of extended RAMP and DMO for two material orders under the same loading duration" caption="Comparison of extended RAMP and DMO for Orders A and B at a loading duration of 0.3 s (journal article, Figs. 7 and 11)." max_width="760px" %}
+
+The framework also accommodates five and eight candidate viscoelastic materials and three-dimensional design problems.
+
+{% include components/research-figure.html image="/images/research/viscoelastic/five-eight-materials.png" alt="Optimized cantilever topologies with five and eight viscoelastic materials" caption="Optimized material distributions with (a) five and (b) eight viscoelastic materials." max_width="760px" %}
 
 ### Influence of dynamic loading
 
-Optimized material distributions vary with loading duration. Inertial effects are particularly important under rapidly applied loads, while stiffness becomes increasingly important under more gradual loading. This highlights the importance of accounting for transient dynamics during structural optimization.
+The optimized material distributions change significantly with loading duration. Under rapidly applied loads, material placement is strongly influenced by inertial effects, whereas under more gradual loading, stiffness enhancement becomes increasingly important. These results highlight the limitations of neglecting inertia in topology optimization under transient loading.
 
 {% include components/research-figure.html image="/images/research/viscoelastic/loading-duration.png" alt="Three optimized cantilever topologies under different loading durations" caption="Dynamic optimal designs for loading durations of (a) 0.002 s, (b) 0.01 s, and (c) 0.5 s." %}
 
 ### Vibration reduction
 
-Optimized structures containing elastic and viscoelastic materials are compared with structures containing only elastic materials. The displacement histories illustrate the ability of appropriately distributed viscoelastic materials to dissipate mechanical energy and suppress free vibration.
+In the investigated cantilever example, viscoelastic materials are concentrated in regions of high strain energy, allowing effective energy dissipation. Compared with the optimized elastic-only structure, the elastic–viscoelastic design exhibits a substantially faster decay of free vibration.
 
 {% include components/research-figure.html image="/images/research/viscoelastic/vibration-reduction.png" alt="Two optimized vertical cantilevers and their horizontal displacement histories" caption="Material layouts and displacement responses: elastic–viscoelastic versus elastic-only designs." %}
 
@@ -94,25 +95,37 @@ The following numerical application studies extend the research beyond the journ
 
 The topology optimization framework was investigated for the design of lateral force-resisting systems in high-rise buildings under seismic excitation. Different optimization objectives were considered: displacement minimization, energy dissipation maximization, and peak inter-story drift ratio minimization.
 
-The investigated cases illustrate the trade-offs between displacement response, damping and inter-story drift. Extended transient analyses also show the decay of stored energy after excitation ceases, demonstrating the potential of viscoelastic materials for vibration control.
+{% include components/research-figure.html image="/images/research/viscoelastic/building-designs.png" alt="Optimized lateral force-resisting layouts for three optimization objectives" caption="Optimized material layouts for three design objectives (JASNAOE, slide 22)." max_width="600px" %}
 
-{% include components/research-figure.html image="/images/research/viscoelastic/building-energy.png" alt="Optimized lateral force-resisting layouts, excitation history, and energy histories" caption="Optimized building structures and energy histories from extended transient analysis." %}
+In the investigated cases, maximizing dissipated energy subject to a displacement constraint provides better displacement and damping performance, while minimizing peak inter-story drift ratio reduces peak drift. These results illustrate the trade-offs introduced by different design objectives.
+
+{% include components/research-figure.html image="/images/research/viscoelastic/building-drift.png" alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives" caption="Inter-story drift ratio histories for Problems 2 and 3 (JASNAOE, slide 23)." max_width="650px" %}
+
+Extended transient analyses also show the decay of stored energy after excitation ceases.
+
+{% include components/research-figure.html image="/images/research/viscoelastic/building-energy-history.png" alt="Total and stored energy histories for Problems 2 and 3" caption="Energy histories from extended transient analysis (JASNAOE, slide 24)." max_width="600px" %}
 
 ### Topology optimization of layer-repeated building isolators
 
 *ACSMO 2026 · Busan, South Korea*
 
-This study investigates the optimization of laminated rubber–steel isolators under cyclic loading. A layer-repeated pattern formulation is introduced to reduce design complexity and support manufacturability-oriented configurations. A separate material interpolation strategy addresses the large stiffness contrast between rubber and steel, improving material discreteness and reducing undesirable hinge-like structures in the numerical examples.
+This study investigates the optimization of laminated rubber–steel isolators under cyclic loading, with the objective of maximizing normalized dissipated energy.
+
+A layer-repeated pattern formulation defines an independent material pattern for each layer and repeats it periodically within that layer. This reduces the number of design variables and supports manufacturability-oriented configurations.
+
+{% include components/research-figure.html image="/images/research/viscoelastic/layer-repeated-pattern.png" alt="Independent material patterns repeated periodically within each isolator layer" caption="Layer-repeated pattern concept (ACSMO 2026, slide 5)." max_width="650px" %}
+
+A separate material interpolation strategy addresses the large stiffness contrast between rubber and steel, improving material discreteness and reducing undesirable hinge-like structures in the numerical examples.
 
 {% include components/research-figure.html image="/images/research/viscoelastic/isolator-interpolation.png" alt="Common and separate interpolation results for a rubber-steel isolator" caption="Comparison of common and separate material interpolation (ACSMO 2026)." %}
 
-The optimized isolator exhibits wave-like material interfaces instead of conventional flat interfaces. For the investigated cyclic loading conditions, the cumulative dissipated energy increases by **8.5%** relative to the original layered design; the normalized dissipated energy increases slightly.
+The optimized isolator exhibits wave-like material interfaces instead of conventional flat interfaces. Under the investigated cyclic loading conditions, absolute cumulative dissipated energy increases by **8.5%** relative to the original layered design, while normalized dissipated energy increases slightly.
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1em; margin: 1em 0; padding: 0.75em 0; border-top: 1px solid var(--global-border-color); border-bottom: 1px solid var(--global-border-color);">
   <div><strong style="font-size: 1.25em;">172,800</strong><br><small>Finite elements</small></div>
   <div><strong style="font-size: 1.25em;">7,200</strong><br><small>Design variables</small></div>
   <div><strong style="font-size: 1.25em;">8</strong><br><small>Optimized layers</small></div>
-  <div><strong style="font-size: 1.25em;">+8.5%</strong><br><small>Dissipated energy</small></div>
+  <div><strong style="font-size: 1.25em;">+8.5%</strong><br><small>Absolute dissipated energy</small></div>
 </div>
 
 {% include components/research-figure.html image="/images/research/viscoelastic/isolator-hysteresis.png" alt="Original and optimized isolator material layouts and force-displacement hysteresis curves" caption="Comparison of original and optimized layer-repeated isolators and hysteresis responses (ACSMO 2026)." %}
