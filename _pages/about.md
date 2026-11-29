@@ -8,11 +8,9 @@ redirect_from:
   - /about.html
 ---
 
-**Computational Mechanics · Scientific Computing · Engineering**
+**Solid Mechanics · Topology Optimization**
 
-I am a Ph.D. student at Yokohama National University, with a background in automotive engineering and professional experience in computer-aided engineering (CAE).
-
-My current research focuses on computational mechanics, numerical methods, and efficient computational approaches for engineering applications.
+I am a Ph.D. student at Yokohama National University. My research focuses on topology optimization, with particular emphasis on developing efficient computational methods for structural analysis and optimization.
 
 Expected graduation: September 2027
 
@@ -21,7 +19,7 @@ Expected graduation: September 2027
 ## Research Interests
 
 <div>
-  Computational Mechanics<br>
+  Solid Mechanics<br>
   Topology Optimization<br>
   Reduced-Order Modeling<br>
   Machine Learning for Engineering
@@ -34,19 +32,27 @@ Expected graduation: September 2027
 <ul style="list-style: none; padding-left: 0;">
   <li>
     <i class="fas fa-graduation-cap icon-pad-right" aria-hidden="true"></i>
-    <strong>Ph.D.</strong><br>
-    Yokohama National University<br>
-    Expected September 2027
+    <strong>Doctor of Engineering (Ph.D.)</strong><br>
+    Systems Design for Ocean-Space<br>
+    Graduate School of Engineering Science<br>
+    Yokohama National University, Japan<br>
+    October 2024 – Present<br>
+    Expected graduation: September 2027
   </li>
   <li>
     <i class="fas fa-graduation-cap icon-pad-right" aria-hidden="true"></i>
-    <strong>M.Sc.</strong><br>
-    University · Year
+    <strong>Master of Engineering (M.Eng.)</strong><br>
+    Systems Design for Ocean-Space<br>
+    Graduate School of Engineering Science<br>
+    Yokohama National University, Japan<br>
+    October 2022 – September 2024
   </li>
   <li>
     <i class="fas fa-graduation-cap icon-pad-right" aria-hidden="true"></i>
-    <strong>B.Sc.</strong><br>
-    University · Year
+    <strong>Bachelor's Degree</strong><br>
+    Mechanical Engineering<br>
+    Da Nang University of Science and Technology, Vietnam<br>
+    September 2014 – July 2019
   </li>
 </ul>
 
