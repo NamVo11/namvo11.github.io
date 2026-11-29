@@ -29,17 +29,17 @@ I worked in automotive research and development, focusing on vehicle dynamics, m
 
 ### 1. Multibody Dynamics (MBD) Analysis and Optimization
 
-Multibody dynamics simulations were performed to evaluate and optimize the dynamic behavior of vehicles and mechanical systems, as well as to generate load conditions for subsequent finite element analyses.
+Multibody dynamics simulations were performed to evaluate and optimize the dynamic behavior of vehicles and mechanical systems and to generate loads for subsequent finite element analyses.
 
 #### Full-Vehicle Dynamics Analysis
 
-Analysis of full-vehicle dynamic behavior, with particular emphasis on suspension systems and the dynamic loads acting on vehicle components. The dynamic response is used to perform the ride confort analysis and choose the suitable suspension components.
+Full-vehicle dynamic behavior was analyzed, with particular emphasis on suspension systems and dynamic loads acting on vehicle components. The simulated responses were used to assess ride comfort and select suitable suspension components.
 
 {% include components/research-video.html src="/images/work-experience/full_vehicle_MBD.mp4" playback_rate=1.5 clip_end=12 caption="Full-vehicle dynamic simulation and evaluation of suspension loads." %}
 
 #### Mechanism Analysis and Optimization
 
-Evaluation and optimization of mechanical mechanisms to improve their operating characteristics, including the opening and closing forces of an engine compartment door. The gas spring is chosen suitablly and their joint's positions are optimized to ensure the suitable opening/closing force of users. 
+Mechanical mechanisms were analyzed and optimized to improve their operating characteristics. For the engine compartment door, suitable gas springs were selected, and their mounting points were optimized to achieve appropriate manual opening and closing forces.
 
 {% include components/research-media-grid.html items=page.mechanism_media %}
 
@@ -49,18 +49,18 @@ Finite element analyses were conducted to evaluate the structural strength of ve
 
 #### Chassis Frame Analysis
 
-Structural assessment and design improvement of chassis frames using finite element models, including the evaluation of stress distributions under applied loads, obtained by the above-mentioned MBD analysis.
+Finite element models were used to assess and improve chassis frame designs by evaluating stress distributions under loads obtained from the MBD simulations.
 
 {% include components/research-figure.html image="/images/work-experience/Chassis_analysis.gif" alt="Finite element stress contour of a vehicle chassis frame." caption="Structural analysis of a bus chassis frame." %}
 
 #### Mechanical Mechanism Strength Analysis
 
-Structural strength assessment of mechanical components and mechanisms under operational loading conditions.
+The structural strength of mechanical components and mechanisms was assessed under operating loads.
 
 ## Skills Developed
 
 - Full-vehicle dynamics and suspension system analysis
-- Mechanical system analysis and optimization
+- Mechanical mechanism analysis and optimization
 - Dynamic load generation for structural simulations
 - Finite element modeling and structural strength assessment
 
