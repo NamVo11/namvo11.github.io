@@ -87,11 +87,7 @@ In the investigated cantilever example, viscoelastic materials are concentrated 
 
 ## Engineering Applications
 
-The following numerical application studies extend the research beyond the journal article. They were presented separately at JASNAOE and ACSMO.
-
 ### Lateral force-resisting systems of high-rise buildings
-
-*JASNAOE presentation · October 2025*
 
 The topology optimization framework was investigated for the design of lateral force-resisting systems in high-rise buildings under seismic excitation. Different optimization objectives were considered: displacement minimization, energy dissipation maximization, and peak inter-story drift ratio minimization.
 
@@ -99,15 +95,13 @@ The topology optimization framework was investigated for the design of lateral f
 
 In the investigated cases, maximizing dissipated energy subject to a displacement constraint provides better displacement and damping performance, while minimizing peak inter-story drift ratio reduces peak drift. These results illustrate the trade-offs introduced by different design objectives.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/building-drift.png" alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives" caption="Inter-story drift ratio histories for Problems 2 and 3." max_width="650px" %}
+{% include components/research-figure.html image="/images/research/viscoelastic/building-drift.png" alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives" caption="Inter-story drift ratio histories for energy dissipation maximization and peak drift minimization." max_width="650px" %}
 
 Extended transient analyses also show the decay of stored energy after excitation ceases.
 
 {% include components/research-figure.html image="/images/research/viscoelastic/building-energy-history.png" alt="Total and stored energy histories for Problems 2 and 3" caption="Energy histories from extended transient analysis." max_width="600px" %}
 
 ### Topology optimization of layer-repeated building isolators
-
-*ACSMO 2026 · Busan, South Korea*
 
 This study investigates the optimization of laminated rubber–steel isolators under cyclic loading, with the objective of maximizing normalized dissipated energy.
 
