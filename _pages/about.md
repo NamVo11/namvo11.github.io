@@ -62,7 +62,7 @@ Expected graduation: September 2027
   <div class="home-history__entry">
     <svg class="home-history__icon" width="18" height="18" style="width:18px;height:18px;max-width:18px;max-height:18px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"/></svg>
     <div class="home-history__body">
-      <div class="home-history__organization">THACO BUS Plant</div>
+      <div class="home-history__organization">THACO AUTO</div>
       <div class="home-history__detail">Research &amp; Development (R&amp;D) Department</div>
       <div class="home-history__date">Sep 2019 – Sep 2022</div>
       <div class="home-history__link"><a href="{{ '/work-experience/' | relative_url }}">View professional experience →</a></div>
