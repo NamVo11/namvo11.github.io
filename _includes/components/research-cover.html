@@ -1,0 +1,17 @@
+{% assign cover = include.image %}
+{% assign cover_alt = include.alt %}
+{% assign cover_caption = include.caption %}
+{% if include.fallback %}
+  {% assign cover_file = site.static_files | where: "path", include.image | first %}
+  {% unless cover_file %}
+    {% assign cover = include.fallback %}
+    {% assign cover_alt = "Illustrative research schematic" %}
+    {% assign cover_caption = "Illustrative placeholder — not a research result." %}
+  {% endunless %}
+{% endif %}
+<div class="research-cover">
+  {% if include.url %}<a href="{{ include.url | relative_url }}">{% endif %}
+  <img src="{{ cover | relative_url }}" alt="{{ cover_alt | escape }}" style="display: block; width: 100%; max-width: 760px; height: auto;" loading="lazy">
+  {% if include.url %}</a>{% endif %}
+  {% if cover_caption %}<small>{{ cover_caption | escape }}</small>{% endif %}
+</div>

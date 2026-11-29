@@ -7,7 +7,7 @@ author_profile: true
 
 [← Back to Research]({{ '/research/' | relative_url }})
 
-Efficient computational methods for accelerating large-scale topology optimization through reduced-order modeling.
+Development of reduced-order modeling techniques to improve the computational efficiency of large-scale topology optimization. The research focuses on adaptive model reduction and hyper-reduction strategies for transient dynamic and geometrically nonlinear problems.
 
 ## [Reduced-Order Modeling for Transient Dynamic Topology Optimization]({{ '/research/rom-to/transient-dynamics/' | relative_url }})
 

@@ -5,35 +5,27 @@ permalink: /research/
 author_profile: true
 ---
 
-My research focuses on computational mechanics and advanced numerical methods for engineering applications.
+My research focuses on computational solid mechanics and topology optimization, particularly for structures subjected to complex material behavior and nonlinear responses. I am interested in developing efficient numerical methods, including reduced-order modeling, to accelerate large-scale structural analysis and optimization. I am also exploring machine learning approaches for computational mechanics and engineering applications.
 
 ## [Multi-Material Topology Optimization of Viscoelastic Structures]({{ '/research/multimaterial-to/' | relative_url }})
 
-Structural design optimization using multiple materials to improve the dynamic performance of viscoelastic structures.
+Development of multi-material topology optimization methods for structures undergoing transient dynamic loading. The research focuses on optimizing the spatial distribution of viscoelastic materials to improve structural dynamic performance.
 
-<a href="{{ '/research/multimaterial-to/' | relative_url }}">
-  <img src="{{ '/images/research/multimaterial-to.svg' | relative_url }}" alt="Temporary schematic illustration for Multi-Material Topology Optimization of Viscoelastic Structures" style="display: block; width: 100%; max-width: 760px; height: auto;" loading="lazy">
-</a>
-
-<small>Illustrative placeholder — not a research result.</small>
+{% include components/research-cover.html url="/research/multimaterial-to/" image="/images/research/multimaterial-3d.png" fallback="/images/research/multimaterial-to.svg" alt="Optimized three-dimensional multi-material cantilever, shown from two viewpoints" caption="Optimized three-dimensional cantilever under transient dynamic loading (Figure 25(b), tₙ = 0.01 s)." %}
 
 [Paper](https://doi.org/10.1016/j.finel.2026.104556)
 
 ## [Reduced-Order Modeling for Topology Optimization]({{ '/research/rom-to/' | relative_url }})
 
-Efficient computational methods for accelerating large-scale topology optimization through reduced-order modeling.
+Development of reduced-order modeling techniques to improve the computational efficiency of large-scale topology optimization. The research focuses on adaptive model reduction and hyper-reduction strategies for transient dynamic and geometrically nonlinear problems.
 
-<a href="{{ '/research/rom-to/' | relative_url }}">
-  <img src="{{ '/images/research/rom-to.svg' | relative_url }}" alt="Temporary schematic illustration for Reduced-Order Modeling for Topology Optimization" style="display: block; width: 100%; max-width: 760px; height: auto;" loading="lazy">
-</a>
-
-<small>Illustrative placeholder — not a research result.</small>
+{% include components/research-cover.html url="/research/rom-to/" image="/images/research/rom-bracket.png" fallback="/images/research/rom-to.svg" alt="Optimized three-dimensional bracket shown from three viewpoints" caption="Optimized 3D bracket under transient dynamic loading." %}
 
 Paper (under review)
 
 ## [Machine Learning for Computational Engineering]({{ '/research/machine-learning/' | relative_url }})
 
-Exploring data-driven methods for engineering simulations and computational mechanics.
+Exploring machine learning techniques for efficient engineering simulations, with a particular interest in neural operators and physics-based learning. The current focus is on data-driven prediction of complex structural responses, including automotive crashworthiness.
 
 <a href="{{ '/research/machine-learning/' | relative_url }}">
   <img src="{{ '/images/research/machine-learning.svg' | relative_url }}" alt="Temporary schematic illustration for Machine Learning for Computational Engineering" style="display: block; width: 100%; max-width: 760px; height: auto;" loading="lazy">

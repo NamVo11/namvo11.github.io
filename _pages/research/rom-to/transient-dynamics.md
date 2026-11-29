@@ -6,9 +6,10 @@ author_profile: true
 research_parent: /research/rom-to/
 research_parent_title: Reduced-Order Modeling
 research_status: "Under review"
-research_image: /images/research/rom-to.svg
-research_image_alt: "Illustrative research schematic"
-research_image_caption: "Illustrative placeholder — not a research result."
+research_image: /images/research/rom-bracket.png
+research_image_fallback: /images/research/rom-to.svg
+research_image_alt: "Optimized three-dimensional bracket shown from three viewpoints"
+research_image_caption: "Optimized 3D bracket under transient dynamic loading."
 research_references:
   - rom-transient
 research_skills:

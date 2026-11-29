@@ -9,10 +9,7 @@ layout: single
 {% endif %}
 
 {% if page.research_image %}
-<figure>
-  <img src="{{ page.research_image | relative_url }}" alt="{{ page.research_image_alt | default: page.title | escape }}" style="width: 100%; height: auto;">
-  {% if page.research_image_caption %}<figcaption>{{ page.research_image_caption | escape }}</figcaption>{% endif %}
-</figure>
+{% include components/research-cover.html image=page.research_image fallback=page.research_image_fallback alt=page.research_image_alt caption=page.research_image_caption %}
 {% endif %}
 
 {{ content }}

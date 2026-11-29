@@ -4,9 +4,10 @@ title: "Multi-Material Topology Optimization of Viscoelastic Structures"
 permalink: /research/multimaterial-to/
 author_profile: true
 research_status: "Published research"
-research_image: /images/research/multimaterial-to.svg
-research_image_alt: "Illustrative research schematic"
-research_image_caption: "Illustrative placeholder — not a research result."
+research_image: /images/research/multimaterial-3d.png
+research_image_fallback: /images/research/multimaterial-to.svg
+research_image_alt: "Optimized three-dimensional multi-material cantilever, shown from two viewpoints"
+research_image_caption: "Optimized three-dimensional cantilever under transient dynamic loading (Figure 25(b), tₙ = 0.01 s)."
 research_references:
   - multimaterial-to
 research_skills:
