@@ -1,0 +1,10 @@
+{% assign video_file = site.static_files | where: "path", include.src | first %}
+{% if video_file %}
+<figure class="research-video" style="margin:1.2em 0 1.5em;display:block;">
+  <video autoplay loop muted playsinline preload="metadata" style="display:block;width:100%;max-width:{{ include.max_width | default: '760px' | escape }};height:auto;margin:0 auto;" aria-label="{{ include.caption | default: 'Simulation video' | escape }}">
+    <source src="{{ include.src | relative_url }}" type="video/mp4">
+    <a href="{{ include.src | relative_url }}">View simulation video</a>
+  </video>
+  {% if include.caption %}<figcaption style="text-align:center;font-size:0.8em;margin-top:0.5em;">{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>
+{% endif %}

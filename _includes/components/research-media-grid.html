@@ -1,0 +1,11 @@
+<div class="research-media-grid">
+  {% for item in include.items %}
+  <div class="research-media-grid__item">
+    {% if item.type == "video" %}
+      {% include components/research-video.html src=item.src caption=item.caption %}
+    {% elsif item.type == "image" %}
+      {% include components/research-figure.html image=item.src alt=item.alt caption=item.caption %}
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>

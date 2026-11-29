@@ -96,3 +96,22 @@
 .research-data-table summary { cursor:pointer; }
 .research-data-table table { margin:.7em 0 0; }
 @media (max-width:480px) { .research-visual { padding:.65em; } .research-chart__group { grid-template-columns:1fr; gap:0; } .research-metric__value { font-size:1.25em; } .research-topology-grid { grid-template-columns:2.8em minmax(0,1fr) minmax(0,1fr); gap:.5em .3em; } }
+
+/* Reusable media grid for simulations and scientific results. */
+.research-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2em;
+  align-items: start;
+  margin: 1.2em 0 1.5em;
+}
+.research-media-grid__item { min-width: 0; }
+.research-media-grid__item figure { margin: 0 !important; }
+.research-media-grid__item img,
+.research-media-grid__item video { max-width: 100%; height: auto; }
+.work-history-meta { margin: -.5em 0 1em; font-size: .88em; }
+.work-history-meta > div { display:flex; align-items:center; gap:.6em; margin:.25em 0; }
+.work-history-meta .author__link-icon { margin:0; }
+@media (max-width: 600px) {
+  .research-media-grid { grid-template-columns: minmax(0, 1fr); }
+}

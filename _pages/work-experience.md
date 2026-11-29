@@ -3,41 +3,65 @@ layout: single
 title: "Work Experience"
 permalink: /work-experience/
 author_profile: true
+mechanism_media:
+  - type: video
+    src: /images/work-experience/mechanisim_MBD.mp4
+    caption: "Multibody dynamics simulation of the engine compartment door mechanism."
+  - type: image
+    src: /images/work-experience/force_curve_MBD.svg
+    alt: "Opening force, closing force, and door angle histories."
+    caption: "Opening and closing force characteristics."
 ---
 
 ## [THACO BUS Plant](https://thacoauto.vn/en/thaco-bus-plant)
 
-**Research & Development (R&D) Department**  
-<i class="fas fa-calendar-days icon-pad-right" aria-hidden="true"></i> September 2019 – September 2022  
-<i class="fas fa-location-dot icon-pad-right" aria-hidden="true"></i> Vietnam
+**Research & Development (R&D) Department**
+
+<div class="work-history-meta">
+  <div><svg width="16" height="16" style="width:16px;height:16px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>September 2019 – September 2022</span></div>
+  <div>{% include components/profile-icon.html name="location" %}<span>Vietnam</span></div>
+</div>
+
+I worked in automotive research and development, focusing on vehicle dynamics, mechanical system optimization, and structural strength assessment using computer-aided engineering (CAE).
 
 ## Key Responsibilities
 
-### Multibody Dynamics (MBD) Analysis and Optimization
+### 1. Multibody Dynamics (MBD) Analysis and Optimization
 
-- Full-vehicle dynamics analysis, with a focus on suspension systems
-- Mechanism optimization
+Multibody dynamics simulations were performed to evaluate and optimize the dynamic behavior of vehicles and mechanical systems, as well as to generate load conditions for subsequent finite element analyses.
 
-<img src="{{ '/images/work-experience/mbd-analysis.svg' | relative_url }}" alt="Illustrative schematic of Multibody Dynamics (MBD) Analysis and Optimization" style="display: block; width: 100%; max-width: 760px; height: auto;" loading="lazy">
+#### Full-Vehicle Dynamics Analysis
 
-<small>Illustrative schematic — not company project data.</small>
+Analysis of full-vehicle dynamic behavior, with particular emphasis on suspension systems and the dynamic loads acting on vehicle components.
 
----
+{% include components/research-video.html src="/images/work-experience/full_vehicle_MBD.mp4" caption="Full-vehicle dynamic simulation and evaluation of suspension loads." %}
 
-### Structural Strength Analysis
+#### Mechanism Analysis and Optimization
 
-- Chassis frame strength analysis
-- Mechanical mechanism strength analysis
+Evaluation and optimization of mechanical mechanisms to improve their operating characteristics, including the opening and closing forces of an engine compartment door.
 
-<img src="{{ '/images/work-experience/structural-strength.svg' | relative_url }}" alt="Illustrative schematic of Structural Strength Analysis" style="display: block; width: 100%; max-width: 760px; height: auto;" loading="lazy">
+{% include components/research-media-grid.html items=page.mechanism_media %}
 
-<small>Illustrative schematic — not company project data.</small>
+### 2. Structural Strength Analysis
+
+Finite element analyses were conducted to evaluate the structural strength of vehicle chassis frames and mechanical mechanisms under relevant loading conditions.
+
+#### Chassis Frame Analysis
+
+Structural assessment and design improvement of chassis frames using finite element models, including the evaluation of stress distributions under applied loads.
+
+{% include components/research-figure.html image="/images/work-experience/Chassis_analysis.svg" alt="Finite element stress contour of a vehicle chassis frame." caption="Finite element stress distribution of a vehicle chassis frame." %}
+
+#### Mechanical Mechanism Strength Analysis
+
+Structural strength assessment of mechanical components and mechanisms under operational loading conditions.
 
 ## Skills Developed
 
-- CAE model preparation and simulation setup
-- Vehicle dynamics and mechanism optimization
-- Structural finite element modeling and strength assessment
+- Full-vehicle dynamics and suspension system analysis
+- Mechanical system analysis and optimization
+- Dynamic load generation for structural simulations
+- Finite element modeling and structural strength assessment
 
 **Engineering Software**
 
