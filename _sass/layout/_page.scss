@@ -442,79 +442,81 @@
   text-transform: uppercase;
 }
 
-/* Home: aligned education and employment history. */
-.home-history {
-  &__entry {
-    display: grid;
-    grid-template-columns: 1.5em minmax(0, 1fr);
-    column-gap: 0.7em;
-    align-items: start;
-    line-height: 1.5;
-  }
-
-  &__entry + &__entry {
-    margin-top: 1.5em;
-  }
-
-  &__icon {
-    margin-top: 0.2em;
-    text-align: center;
-  }
-
-  &__body {
-    min-width: 0;
-  }
-
-  &__organization {
-    font-weight: 700;
-    margin-bottom: 0.35em;
-  }
-
-  &__detail {
-    font-size: 0.94em;
-  }
-
-  &__degree {
-    margin-top: 0.65em;
-    padding-left: 0;
-  }
-
-  &__qualification {
-    font-weight: 600;
-  }
-
-  &__date {
-    font-size: 0.85em;
-    color: var(--global-text-color-light, currentColor);
-    margin-top: 0.12em;
-  }
-
-  &__link {
-    margin-top: 0.4em;
-    font-size: 0.9em;
-  }
+/* Home only: compact, consistently aligned profile sections. */
+.page__content h2.home-section-heading {
+  font-size: 1.08em;
+  margin: 1.8em 0 0.9em;
+  padding: 0 0 0.65em;
+  text-align: left;
 }
-
-/* Home: research interests aligned with education and employment text. */
+.page__content .home-section-heading > a[href^="#"]:empty {
+  display: none;
+}
+.page__content .home-history,
+.page__content .home-interests {
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+.home-history__entry,
+.page__content .home-interests li {
+  display: grid;
+  grid-template-columns: 1.2em minmax(0, 1fr);
+  column-gap: 0.8em;
+  align-items: start;
+}
+.home-history__entry + .home-history__entry {
+  margin-top: 1.65em;
+}
+.home-history__icon,
+.home-interests__icon {
+  display: block;
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: 0.14em;
+  flex-shrink: 0;
+}
+.home-history__body {
+  min-width: 0;
+}
+.home-history__organization {
+  font-weight: 700;
+  margin-bottom: 0.3em;
+}
+.home-history__detail {
+  font-size: 0.94em;
+}
+.home-history__degree {
+  margin-top: 0.7em;
+}
+.home-history__qualification {
+  font-weight: 600;
+}
+.home-history__date {
+  font-size: 0.85em;
+  color: var(--global-text-color-light, currentColor);
+  margin-top: 0.12em;
+}
+.home-history__link {
+  margin-top: 0.3em;
+  font-size: 0.9em;
+}
 .page__content .home-interests {
   list-style: none;
   padding: 0;
   margin: 0;
-
-  li {
-    display: grid;
-    grid-template-columns: 1.5em minmax(0, 1fr);
-    column-gap: 0.7em;
-    align-items: baseline;
-    margin: 0 0 0.25em;
-  }
-
-  &__icon {
-    text-align: center;
-    font-size: 0.75em;
-  }
-
-  &__link {
-    margin: 0.4em 0 0 2.2em;
-  }
+}
+.page__content .home-interests li {
+  font-size: 1em;
+  margin: 0 0 0.3em;
+}
+.home-interests__icon {
+  width: 1em;
+  height: 1em;
+  margin-left: 0.1em;
+  margin-top: 0.25em;
+}
+.page__content .home-interests__link {
+  font-size: 0.9em;
+  padding-left: 2em;
+  margin-top: 0.45em;
 }

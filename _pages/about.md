@@ -16,21 +16,21 @@ Expected graduation: September 2027
 
 [View Curriculum Vitae →]({{ '/cv/' | relative_url }})
 
-## Research Interests
+<h2 class="home-section-heading">Research Interests</h2>
 
 <ul class="home-interests">
-  <li><i class="fas fa-chevron-right home-interests__icon" aria-hidden="true"></i><span>Solid Mechanics</span></li>
-  <li><i class="fas fa-chevron-right home-interests__icon" aria-hidden="true"></i><span>Topology Optimization</span></li>
-  <li><i class="fas fa-chevron-right home-interests__icon" aria-hidden="true"></i><span>Reduced-Order Modeling</span></li>
-  <li><i class="fas fa-chevron-right home-interests__icon" aria-hidden="true"></i><span>Machine Learning for Engineering</span></li>
+  <li><svg class="home-interests__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Solid Mechanics</span></li>
+  <li><svg class="home-interests__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Topology Optimization</span></li>
+  <li><svg class="home-interests__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Reduced-Order Modeling</span></li>
+  <li><svg class="home-interests__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Machine Learning for Engineering</span></li>
 </ul>
 <div class="home-interests__link"><a href="{{ '/research/' | relative_url }}">Explore my research →</a></div>
 
-## Education
+<h2 class="home-section-heading">Education</h2>
 
 <div class="home-history">
   <div class="home-history__entry">
-    <i class="fas fa-graduation-cap home-history__icon" aria-hidden="true"></i>
+    <svg class="home-history__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5"/></svg>
     <div class="home-history__body">
       <div class="home-history__organization">Yokohama National University, Japan</div>
       <div class="home-history__detail">
@@ -48,7 +48,7 @@ Expected graduation: September 2027
     </div>
   </div>
   <div class="home-history__entry">
-    <i class="fas fa-graduation-cap home-history__icon" aria-hidden="true"></i>
+    <svg class="home-history__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5v6"/><path d="M6 12v5c3.5 3 8.5 3 12 0v-5"/></svg>
     <div class="home-history__body">
       <div class="home-history__organization">Da Nang University of Science and Technology, Vietnam</div>
       <div class="home-history__detail">Bachelor's Degree in Mechanical Engineering</div>
@@ -57,11 +57,11 @@ Expected graduation: September 2027
   </div>
 </div>
 
-## Work Experience
+<h2 class="home-section-heading">Work Experience</h2>
 
 <div class="home-history">
   <div class="home-history__entry">
-    <i class="fas fa-briefcase home-history__icon" aria-hidden="true"></i>
+    <svg class="home-history__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M10 13v2h4v-2"/></svg>
     <div class="home-history__body">
       <div class="home-history__organization">THACO BUS Plant</div>
       <div class="home-history__detail">Research &amp; Development (R&amp;D) Department</div>
