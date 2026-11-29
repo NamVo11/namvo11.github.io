@@ -48,7 +48,7 @@ This research develops a numerical framework for multi-material topology optimiz
 
 The generalized Maxwell model represents the time-dependent constitutive response using relaxation moduli expressed as Prony series.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/maxwell-model.png" alt="Generalized Maxwell model with an elastic spring and multiple Maxwell branches" caption="Generalized Maxwell model (journal article, Fig. 1)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/maxwell-model.png" alt="Generalized Maxwell model with an elastic spring and multiple Maxwell branches" caption="Generalized Maxwell model." %}
 
 ### Multi-material interpolation
 
@@ -62,7 +62,7 @@ The finite element method and Newmark's β method are used to evaluate the struc
 
 The adjoint variable method accounts for stress history and time integration. The Method of Moving Asymptotes (MMA) updates the design variables under multiple material volume constraints. The investigated objectives include the L2-norm of dynamic compliance and the sum of squared displacements at target degrees of freedom.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/optimization-workflow.png" alt="Optimization workflow from initialization and filtering through transient analysis, sensitivity analysis and MMA updates" caption="Multi-material topology optimization workflow (JASNAOE presentation, 2025)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/optimization-workflow.png" alt="Optimization workflow from initialization and filtering through transient analysis, sensitivity analysis and MMA updates" caption="Multi-material topology optimization workflow." %}
 
 ## Numerical Results
 
@@ -70,19 +70,19 @@ The adjoint variable method accounts for stress history and time integration. Th
 
 Two- and three-dimensional examples demonstrate that the DMO-based formulation can produce well-defined material regions and reduce undesired material mixing, including problems with five and eight candidate viscoelastic materials. Three-dimensional designs are also obtained, as illustrated by the representative image above.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/five-eight-materials.png" alt="Optimized cantilever topologies with five and eight viscoelastic materials" caption="Optimized material distributions with (a) five and (b) eight viscoelastic materials (journal article, Fig. 13)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/five-eight-materials.png" alt="Optimized cantilever topologies with five and eight viscoelastic materials" caption="Optimized material distributions with (a) five and (b) eight viscoelastic materials." %}
 
 ### Influence of dynamic loading
 
 Optimized material distributions vary with loading duration. Inertial effects are particularly important under rapidly applied loads, while stiffness becomes increasingly important under more gradual loading. This highlights the importance of accounting for transient dynamics during structural optimization.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/loading-duration.png" alt="Three optimized cantilever topologies under different loading durations" caption="Dynamic optimal designs for loading durations of (a) 0.002 s, (b) 0.01 s, and (c) 0.5 s (journal article, Fig. 16)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/loading-duration.png" alt="Three optimized cantilever topologies under different loading durations" caption="Dynamic optimal designs for loading durations of (a) 0.002 s, (b) 0.01 s, and (c) 0.5 s." %}
 
 ### Vibration reduction
 
 Optimized structures containing elastic and viscoelastic materials are compared with structures containing only elastic materials. The displacement histories illustrate the ability of appropriately distributed viscoelastic materials to dissipate mechanical energy and suppress free vibration.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/vibration-reduction.png" alt="Two optimized vertical cantilevers and their horizontal displacement histories" caption="Material layouts and displacement responses: elastic–viscoelastic versus elastic-only designs (journal article, Figs. 28–29)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/vibration-reduction.png" alt="Two optimized vertical cantilevers and their horizontal displacement histories" caption="Material layouts and displacement responses: elastic–viscoelastic versus elastic-only designs." %}
 
 ## Engineering Applications
 
@@ -96,7 +96,7 @@ The topology optimization framework was investigated for the design of lateral f
 
 The investigated cases illustrate the trade-offs between displacement response, damping and inter-story drift. Extended transient analyses also show the decay of stored energy after excitation ceases, demonstrating the potential of viscoelastic materials for vibration control.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/building-energy.png" alt="Optimized lateral force-resisting layouts, excitation history, and energy histories" caption="Optimized building structures and energy histories from extended transient analysis (JASNAOE presentation, slide 24)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/building-energy.png" alt="Optimized lateral force-resisting layouts, excitation history, and energy histories" caption="Optimized building structures and energy histories from extended transient analysis." %}
 
 ### Topology optimization of layer-repeated building isolators
 
@@ -104,7 +104,7 @@ The investigated cases illustrate the trade-offs between displacement response, 
 
 This study investigates the optimization of laminated rubber–steel isolators under cyclic loading. A layer-repeated pattern formulation is introduced to reduce design complexity and support manufacturability-oriented configurations. A separate material interpolation strategy addresses the large stiffness contrast between rubber and steel, improving material discreteness and reducing undesirable hinge-like structures in the numerical examples.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/isolator-interpolation.png" alt="Common and separate interpolation results for a rubber-steel isolator" caption="Comparison of common and separate material interpolation (ACSMO 2026, slide 9)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/isolator-interpolation.png" alt="Common and separate interpolation results for a rubber-steel isolator" caption="Comparison of common and separate material interpolation (ACSMO 2026)." %}
 
 The optimized isolator exhibits wave-like material interfaces instead of conventional flat interfaces. For the investigated cyclic loading conditions, the cumulative dissipated energy increases by **8.5%** relative to the original layered design; the normalized dissipated energy increases slightly.
 
@@ -115,6 +115,6 @@ The optimized isolator exhibits wave-like material interfaces instead of convent
   <div><strong style="font-size: 1.25em;">+8.5%</strong><br><small>Dissipated energy</small></div>
 </div>
 
-{% include components/research-figure.html image="/images/research/viscoelastic/isolator-hysteresis.png" alt="Original and optimized isolator material layouts and force-displacement hysteresis curves" caption="Comparison of original and optimized layer-repeated isolators and hysteresis responses (ACSMO 2026, slide 11)." %}
+{% include components/research-figure.html image="/images/research/viscoelastic/isolator-hysteresis.png" alt="Original and optimized isolator material layouts and force-displacement hysteresis curves" caption="Comparison of original and optimized layer-repeated isolators and hysteresis responses (ACSMO 2026)." %}
 
 These results are numerical investigations; manufacturing and experimental validation are outside the scope of the reported studies.
