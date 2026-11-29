@@ -14,7 +14,7 @@ mechanism_media:
     caption: "Opening and closing force characteristics."
 ---
 
-## [THACO BUS Plant](https://thacoauto.vn/en/thaco-bus-plant)
+## [THACO AUTO](https://thacoauto.vn/en)
 
 **Research & Development (R&D) Department**
 
@@ -33,13 +33,13 @@ Multibody dynamics simulations were performed to evaluate and optimize the dynam
 
 #### Full-Vehicle Dynamics Analysis
 
-Analysis of full-vehicle dynamic behavior, with particular emphasis on suspension systems and the dynamic loads acting on vehicle components.
+Analysis of full-vehicle dynamic behavior, with particular emphasis on suspension systems and the dynamic loads acting on vehicle components. The dynamic response is used to perform the ride confort analysis and choose the suitable suspension components.
 
 {% include components/research-video.html src="/images/work-experience/full_vehicle_MBD.mp4" playback_rate=1.5 clip_end=12 caption="Full-vehicle dynamic simulation and evaluation of suspension loads." %}
 
 #### Mechanism Analysis and Optimization
 
-Evaluation and optimization of mechanical mechanisms to improve their operating characteristics, including the opening and closing forces of an engine compartment door.
+Evaluation and optimization of mechanical mechanisms to improve their operating characteristics, including the opening and closing forces of an engine compartment door. The gas spring is chosen suitablly and their joint's positions are optimized to ensure the suitable opening/closing force of users. 
 
 {% include components/research-media-grid.html items=page.mechanism_media %}
 
@@ -49,9 +49,9 @@ Finite element analyses were conducted to evaluate the structural strength of ve
 
 #### Chassis Frame Analysis
 
-Structural assessment and design improvement of chassis frames using finite element models, including the evaluation of stress distributions under applied loads.
+Structural assessment and design improvement of chassis frames using finite element models, including the evaluation of stress distributions under applied loads, obtained by the above-mentioned MBD analysis.
 
-{% include components/research-figure.html image="/images/work-experience/Chassis_analysis.svg" alt="Finite element stress contour of a vehicle chassis frame." caption="Finite element stress distribution of a vehicle chassis frame." %}
+{% include components/research-figure.html image="/images/work-experience/Chassis_analysis.gif" alt="Finite element stress contour of a vehicle chassis frame." caption="Structural analysis of a bus chassis frame." %}
 
 #### Mechanical Mechanism Strength Analysis
 
