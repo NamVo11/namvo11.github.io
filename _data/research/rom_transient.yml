@@ -1,0 +1,79 @@
+summary:
+  - {label: "Degrees of freedom", value: "1,195,920"}
+  - {label: "Overall speed-up", value: "2.82×"}
+  - {label: "Absolute objective difference", value: "0.023%"}
+  - {label: "Mean absolute density difference", value: "0.016%"}
+cantilever:
+  - {label: "Finite elements", value: "30,000"}
+  - {label: "Time steps", value: "100"}
+  - {label: "Maximum basis rank", value: "20"}
+bracket:
+  - {label: "Hexahedral elements", value: "375,962"}
+  - {label: "Degrees of freedom", value: "1,195,920"}
+  - {label: "Time steps", value: "200"}
+  - {label: "Volume fraction", value: "20%"}
+timing:
+  - {label: "Full-order model", value: "46.1 h"}
+  - {label: "Reduced-order model", value: "16.4 h"}
+  - {label: "Total speed-up", value: "2.82×"}
+solve_speedup:
+  - {label: "Primal solve speed-up", value: "10.44×"}
+  - {label: "Adjoint solve speed-up", value: "8.34×"}
+fom_ratio:
+  title: "Full-order solve ratio at 125 Hz"
+  unit: "%"
+  max: 20
+  series:
+    - {label: "Primal", color: "#527fae"}
+    - {label: "Adjoint", color: "#428b79"}
+  rows:
+    - {label: "ROM0", values: [19.33, 19.75]}
+    - {label: "ROM5", values: [5.69, 5.44]}
+    - {label: "ROM10", values: [2.22, 3.27]}
+speedup:
+  title: "Overall computational speed-up"
+  unit: "×"
+  max: 3
+  series:
+    - {label: "20 Hz", color: "#527fae"}
+    - {label: "125 Hz", color: "#428b79"}
+  rows:
+    - {label: "ROM0", values: [2.41, 1.41]}
+    - {label: "ROM5", values: [1.92, 2.05]}
+    - {label: "ROM10", values: [1.80, 2.02]}
+mesh:
+  title: "Overall speed-up across mesh resolutions (125 Hz, ROM5)"
+  unit: "×"
+  max: 2.5
+  series:
+    - {label: "Total speed-up", color: "#527fae"}
+  rows:
+    - {label: "30,000 elements", values: [2.05]}
+    - {label: "120,000 elements", values: [1.83]}
+    - {label: "270,000 elements", values: [1.71]}
+mesh_accuracy:
+  - {mesh: "300 × 100", objective: "0.19%", density: "8.57%"}
+  - {mesh: "600 × 200", objective: "1.13%", density: "6.59%"}
+  - {mesh: "900 × 300", objective: "0.94%", density: "14.32%"}
+acceptance:
+  - {label: "Primal analysis", ratio: 0.37, count: "224"}
+  - {label: "Adjoint analysis", ratio: 2.12, count: "1,283"}
+cost:
+  title: "Computational time breakdown"
+  max: 165995.1
+  unit: "s"
+  series:
+    - {label: "Factorization", color: "#909ca8"}
+    - {label: "Primal solve", color: "#527fae"}
+    - {label: "Adjoint solve", color: "#428b79"}
+    - {label: "Other operations", color: "#b79a73"}
+  rows:
+    - {label: "Full-order model", values: [43063.4, 49019.2, 50262.8, 23649.7], total: 165995.1}
+    - {label: "Reduced-order model", values: [25442.5, 4696.2, 6026.3, 22772.8], total: 58937.8}
+loading:
+  duration: 0.12
+  reference: 40
+  frequencies: [10, 20, 35, 50, 65, 70]
+  coefficients: [1.0, 0.8, 0.6, 0.4, 0.3, 0.3]
+  phase_x: [0.400, 1.150, 3.983, 0.913, 5.332, 2.785]
+  phase_z: [2.990, 4.711, 1.151, 4.658, 1.477, 5.525]

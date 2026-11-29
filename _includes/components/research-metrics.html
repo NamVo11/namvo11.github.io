@@ -1,0 +1,8 @@
+<div class="research-metrics" aria-label="{{ include.label | default: 'Key results' | escape }}">
+  {% for item in include.items %}
+  <div class="research-metric">
+    <span class="research-metric__value">{{ item.value | escape }}</span>
+    <span class="research-metric__label">{{ item.label | escape }}</span>
+  </div>
+  {% endfor %}
+</div>

@@ -1,0 +1,4 @@
+<figure class="research-visual research-diagram">
+  <img src="{{ include.image | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.width | default: 720 }}" height="{{ include.height | default: 360 }}" loading="lazy" style="width:100%;height:auto;max-width:{{ include.max_width | default: '720px' }};">
+  <figcaption>{{ include.caption | escape }}</figcaption>
+</figure>

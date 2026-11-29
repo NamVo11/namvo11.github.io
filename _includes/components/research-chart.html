@@ -1,0 +1,26 @@
+{% assign chart = include.chart %}
+<figure class="research-visual research-chart" data-research-chart>
+  <div class="research-visual__title">{{ chart.title | escape }}</div>
+  <div class="research-legend">
+    {% for series in chart.series %}
+    <button type="button" class="research-legend__button" data-series="{{ forloop.index0 }}" aria-pressed="true" disabled><span class="research-swatch" style="--series-color: {{ series.color }}"></span>{{ series.label | escape }}</button>
+    {% endfor %}
+  </div>
+  {% for row in chart.rows %}
+  <div class="research-chart__group">
+    <div class="research-chart__label">{{ row.label | escape }}</div>
+    <div class="research-chart__bars">
+      {% for value in row.values %}
+      {% assign idx = forloop.index0 %}
+      {% assign series = chart.series[idx] %}
+      {% assign width = value | times: 100.0 | divided_by: chart.max %}
+      <div class="research-chart__series" data-series-bar="{{ idx }}">
+        <div class="research-chart__track"><div class="research-chart__bar" style="--bar-width: {{ width }}%; --series-color: {{ series.color }}" title="{{ row.label | escape }} — {{ series.label | escape }}: {{ value }}{{ chart.unit }}"></div></div>
+        <span class="research-chart__value">{{ value }}{{ chart.unit }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <figcaption>{{ include.caption | escape }}</figcaption>
+</figure>

@@ -1,0 +1,18 @@
+{% assign check = site.static_files | where: "path", "/images/research/rom-transient/topology-fom-20.png" | first %}
+{% if check %}
+<figure class="research-visual">
+  <div class="research-topology-grid">
+    <span></span><strong>20 Hz</strong><strong>125 Hz</strong>
+    {% assign methods = "FOM,ROM0,ROM5,ROM10" | split: "," %}
+    {% for method in methods %}
+      <strong>{{ method }}</strong>
+      {% assign slug = method | downcase %}
+      {% assign frequencies = "20,125" | split: "," %}
+      {% for hz in frequencies %}
+      <img src="{{ '/images/research/rom-transient/topology-' | append: slug | append: '-' | append: hz | append: '.png' | relative_url }}" alt="{{ method }} optimized topology at {{ hz }} Hz" width="600" height="200" loading="lazy">
+      {% endfor %}
+    {% endfor %}
+  </div>
+  <figcaption>Optimized cantilever topologies for two excitation frequencies and three offline basis ranks.</figcaption>
+</figure>
+{% endif %}
