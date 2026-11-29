@@ -36,3 +36,25 @@
     "layout/archive",
     "layout/sidebar"
 ;
+
+/* Justify prose consistently across single pages and archive pages. */
+.page__content,
+.archive {
+  p,
+  li,
+  dd,
+  .archive__item-excerpt,
+  .publication-overview__preview,
+  .publication-overview__content,
+  .publication-citation {
+    text-align: justify;
+  }
+
+  /* Preserve alignment for tables, captions and compact metadata. */
+  table p,
+  table li,
+  .page__meta,
+  .publication-links {
+    text-align: inherit;
+  }
+}
