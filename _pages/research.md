@@ -27,10 +27,4 @@ Paper (under review)
 
 Exploring data-driven surrogate models for structural mechanics, with an emphasis on neural operators for finite element response prediction. The current project is a chassis-frame benchmark study evaluating displacement, stress, and strain predictions under varying thickness and loading conditions.
 
-<a href="{{ '/research/machine-learning/' | relative_url }}">
-  <img src="{{ '/images/research/machine-learning.svg' | relative_url }}" alt="Temporary schematic illustration for Machine Learning for Computational Engineering" style="display: block; width: 100%; max-width: 760px; height: auto;" loading="lazy">
-</a>
-
-<small>Illustrative placeholder — not a research result.</small>
-
 **Current benchmark:** [Neural Operator-Based Structural Response Prediction: A Chassis-Frame Benchmark Study]({{ '/research/machine-learning/chassis-frame/' | relative_url }})
