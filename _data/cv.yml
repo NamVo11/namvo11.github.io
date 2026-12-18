@@ -11,10 +11,10 @@ research:
     url: /research/rom-to/geometrically-nonlinear/
     status: "Ongoing research"
     description: "Development of Hyper-reduced order model for geometrically nonlinear topology optimization."
-  - title: "Machine Learning for Computational Engineering"
+  - title: "Machine Learning for Structural Mechanics"
     url: /research/machine-learning/
-    status: "Emerging research direction"
-    description: "Exploration of neural operators and physics-based learning for efficient structural simulations, with a particular interest in automotive crashworthiness."
+    status: "Engineering benchmark study in progress"
+    description: "Application and evaluation of a geometry-aware neural operator for chassis-frame structural response prediction using LS-DYNA-generated simulation data."
 skills:
   - title: "Computational Mechanics"
     description: "Finite element analysis · Structural dynamic analysis · Geometrically nonlinear analysis"
