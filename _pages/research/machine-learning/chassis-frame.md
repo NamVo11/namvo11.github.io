@@ -65,25 +65,25 @@ The prediction can be expressed as:
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(\mathbf s_0\)</span> represents the initial structural state, <span class="research-math-inline" markdown="0">\(\mathbf p\)</span> denotes the input parameters, and <span class="research-math-inline" markdown="0">\(\hat{\mathbf q}^{(k)}\)</span> represents the predicted structural response fields at the <span class="research-math-inline" markdown="0">\(k\)</span>-th evaluation step.
+Here, <span class="research-math-inline" markdown="0">\(\mathbf s_0\)</span> represents the initial structural configuration, <span class="research-math-inline" markdown="0">\(\mathbf p\)</span> denotes the global design and loading parameters, and <span class="research-math-inline" markdown="0">\(\hat{\mathbf q}^{(t)}\)</span> represents the predicted structural response fields at load step <span class="research-math-inline" markdown="0">\(t\)</span>.
 
-The model is trained by minimizing the **Mean Squared Error (MSE)** over all nodes, response components, and predicted steps:
+For each training sample, the model minimizes the **Mean Squared Error (MSE)** over all nodes, response components, and predicted load steps:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
 \mathcal L_{\mathrm{MSE}}
 =\frac{1}{NTD}
-\sum_{k=1}^{T}
+\sum_{t=1}^{T}
 \sum_{i=1}^{N}
 \sum_{j=1}^{D}
 \left(
-\hat{\tilde q}_{i,j}^{(k)}
--\tilde q_{i,j}^{(k)}
+\hat{\tilde q}_{i,j}^{(t)}
+-\tilde q_{i,j}^{(t)}
 \right)^2.
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted steps, and response components, respectively. The tilde indicates normalized response quantities.
+Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D=5\)</span> denote the numbers of nodes, predicted load steps, and response components (three displacement components, stress, and strain), respectively. The tilde denotes normalized response quantities, and the hat denotes predictions.
 
 Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations.
 
@@ -103,7 +103,7 @@ The finite element model consists of **34,316 nodes** and **33,012 shell element
 
 ### Dataset Generation
 
-A full-factorial Design of Experiments (DoE) was constructed by varying the thickness of a selected chassis section and the magnitudes of two opposing vertical loads.
+A full-factorial Design of Experiments (DoE) was constructed by varying the thickness of a selected chassis section and the signed values of two opposing vertical forces.
 
 | Design parameter | Range | Levels |
 |---|---|---|
@@ -127,7 +127,7 @@ The benchmark employs GeoTransolver from NVIDIA PhysicsNeMo, using the GALE–FL
 The neural network receives two groups of input parameters:
 
 - **Nodal inputs:** Initial coordinates (X, Y, Z) and nodal shell thickness.
-- **Global inputs:** Thickness of the selected chassis section and the magnitudes of the two applied forces.
+- **Global inputs:** Thickness of the selected chassis section and the signed values of the two applied vertical forces.
 
 For each node, the model predicts three displacement components (<span class="research-math-inline" markdown="0">\(u_x,u_y,u_z\)</span>), von Mises stress (<span class="research-math-inline" markdown="0">\(\sigma_{\mathrm{vm}}\)</span>), and equivalent strain (<span class="research-math-inline" markdown="0">\(\varepsilon_{\mathrm{eq}}\)</span>) across **10 load steps**, resulting in **50 output values per node**.
 
@@ -151,7 +151,7 @@ The model was trained for **1,000 epochs** using Mean Squared Error (MSE) loss o
 
 ### Evaluation
 
-**Nine held-out test samples**, each containing 10 predicted load steps, were evaluated against reference LS-DYNA results. Prediction accuracy was quantified using the **Relative L₂ Error (%)** for displacement, von Mises stress, and equivalent strain:
+Of the **10 held-out test cases**, **nine** had paired inference and reference outputs in the evaluated results. Each of these nine samples contributed 10 predicted load steps, giving 90 sample–step comparisons. Prediction accuracy was quantified using the **Relative L₂ Error (%)** for displacement, von Mises stress, and equivalent strain:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
@@ -160,18 +160,18 @@ E_{q,s}^{(t)}
 100\sqrt{
 \frac{
 \displaystyle\sum_{i=1}^{N}
-\left\|\hat{\mathbf q}_{s,i}^{(t)}-\mathbf q_{s,i}^{(t)}\right\|^2
+\left\|\hat{q}_{s,i}^{(t)}-q_{s,i}^{(t)}\right\|_2^2
 }{
 \displaystyle\sum_{i=1}^{N}
-\left\|\mathbf q_{s,i}^{(t)}\right\|^2
+\left\|q_{s,i}^{(t)}\right\|_2^2
 }
 }.
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(N\)</span> denotes the number of nodes, <span class="research-math-inline" markdown="0">\(s\)</span> denotes the test sample, and <span class="research-math-inline" markdown="0">\(t\)</span> denotes the load step. The predicted and reference responses are denoted by <span class="research-math-inline" markdown="0">\(\hat{\mathbf q}\)</span> and <span class="research-math-inline" markdown="0">\(\mathbf q\)</span>, respectively. Displacement error is evaluated using all three vector components; stress and strain errors are evaluated using their scalar fields.
+Here, <span class="research-math-inline" markdown="0">\(N\)</span> is the number of nodes, <span class="research-math-inline" markdown="0">\(s\)</span> identifies a test sample, and <span class="research-math-inline" markdown="0">\(t\)</span> identifies a load step. At each node, <span class="research-math-inline" markdown="0">\(q_{s,i}^{(t)}\in\mathbb{R}^{d_q}\)</span> denotes the reference response and <span class="research-math-inline" markdown="0">\(\hat q_{s,i}^{(t)}\)</span> its prediction. The response dimension is <span class="research-math-inline" markdown="0">\(d_q=3\)</span> for the displacement vector and <span class="research-math-inline" markdown="0">\(d_q=1\)</span> for von Mises stress or equivalent strain. Errors are calculated using physical response values, not normalized training targets.
 
-Two representative test samples are presented below, corresponding to the lowest and highest **mean displacement error over the 10 load steps** among the evaluated cases. The error curves, structural-response visualization panels, and DoE parameters are aligned by sample.
+Two representative test samples are presented below, corresponding to the lowest and highest **mean displacement error over the 10 load steps** among the evaluated cases. The error curves and DoE parameters are aligned by sample.
 
 <style>
 /* Chassis evaluation: per-sample plot, visualization, and DoE metrics. */
@@ -197,15 +197,19 @@ Two representative test samples are presented below, corresponding to the lowest
   border: 1px solid #d8dfe7;
   border-radius: 5px;
 }
-.chassis-evaluation-sample__details {
-  font-size: 0.85rem;
+.page__content .chassis-evaluation-sample__details {
+  font-size: 0.88rem;
   line-height: 1.6;
   margin: 0;
+  text-align: left;
 }
 .chassis-evaluation-sample__details strong {
-  display: inline-block;
+  display: block;
   margin-bottom: 0.2rem;
   font-size: 1rem;
+}
+.chassis-evaluation-sample__details .chassis-evaluation-sample__parameters {
+  display: block;
 }
 .chassis-evaluation-sample__details .chassis-evaluation-sample__metrics {
   display: block;
@@ -222,7 +226,7 @@ Two representative test samples are presented below, corresponding to the lowest
     </a>
     <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
     <p class="chassis-evaluation-sample__details"><strong>Sample 1 — Run176</strong>
-      <span>Thickness: 6.625 mm; negative Z force: −8,000 N; positive Z force: 8,000 N.</span>
+      <span class="chassis-evaluation-sample__parameters">Thickness: 6.625 mm; negative Z force: −8,000 N; positive Z force: 8,000 N.</span>
       <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.55%</b>; stress: <b>1.12%</b>; strain: <b>1.20%</b>.</span>
     </p>
   </section>
@@ -232,13 +236,13 @@ Two representative test samples are presented below, corresponding to the lowest
     </a>
     <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
     <p class="chassis-evaluation-sample__details"><strong>Sample 2 — Run123</strong>
-      <span>Thickness: 5.500 mm; negative Z force: −4,000 N; positive Z force: 6,000 N.</span>
+      <span class="chassis-evaluation-sample__parameters">Thickness: 5.500 mm; negative Z force: −4,000 N; positive Z force: 6,000 N.</span>
       <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.96%</b>; stress: <b>1.95%</b>; strain: <b>2.15%</b>.</span>
     </p>
   </section>
 </div>
 
-*Figure 2. Relative L₂ error curves and structural-response visualization panels for two representative samples. The reported percentages are mean errors across all 10 load steps.*
+*Figure 2. Relative L₂ error profiles for two representative samples. The percentages shown below each sample are averaged over 10 load steps.*
 
 The mean prediction error was also evaluated across all test samples **at each load step**:
 
@@ -276,7 +280,7 @@ where <span class="research-math-inline" markdown="0">\(T=10\)</span> is the num
 
 Run176 exhibits the lowest mean error for all three response fields, whereas Run123 has the highest mean error over load steps. Across the evaluated samples, the mean error of each sample remains below **1.0%** for displacement and **2.2%** for both stress and strain.
 
-Finally, the overall mean error is computed over **all samples and load steps**:
+Finally, the overall mean error is computed over **all samples and load steps**. This is the arithmetic mean of the individual sample–step Relative L₂ percentages, rather than a single Relative L₂ norm computed from all samples pooled together:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
