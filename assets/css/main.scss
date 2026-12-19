@@ -144,3 +144,18 @@
     font-size: 1em;
     color: inherit;
 }
+
+/* Linked research citations and reference targets. */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+.page__content .research-citation {
+    white-space: nowrap;
+}
+.page__content .research-references li[id^="ref-"] {
+    scroll-margin-top: 100px;
+}
+.page__content .research-references li[id^="ref-"]:target {
+    background-color: rgba(128, 128, 128, 0.12);
+    border-radius: 4px;
+}
