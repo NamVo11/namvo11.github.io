@@ -24,7 +24,13 @@ Machine learning-based surrogate models aim to approximate the relationship betw
 
 In a general structural analysis problem, the input and output can be expressed as:
 
-![Structural inputs, neural network, and structural responses]({{ '/images/research/chassis-frame/input-output.svg' | relative_url }})
+<div class="research-visual" style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0.65rem; margin:1.2rem 0; padding:1rem;" markdown="0">
+  <div style="border:1px solid #b8c2ce; border-radius:8px; padding:0.7rem 0.9rem; font-weight:600;">Structural Inputs</div>
+  <span style="font-size:1.4rem;" aria-hidden="true">→</span>
+  <div style="border:1px solid #b8c2ce; border-radius:8px; padding:0.7rem 0.9rem; font-weight:600;">Neural Network</div>
+  <span style="font-size:1.4rem;" aria-hidden="true">→</span>
+  <div style="border:1px solid #b8c2ce; border-radius:8px; padding:0.7rem 0.9rem; font-weight:600;">Structural Responses</div>
+</div>
 
 **Inputs** may include structural geometry, material properties, thickness distributions, boundary conditions, and applied loads.
 
@@ -52,16 +58,19 @@ The one-shot approach predicts the complete sequence of structural responses in 
 
 The prediction can be expressed as:
 
-$$
+<div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
+\[
 \left[\hat{\mathbf q}^{(1)},\ldots,\hat{\mathbf q}^{(T)}\right]
 =\mathcal G_{\theta}(\mathbf s_0,\mathbf p).
-$$
+\]
+</div>
 
-Here, \(\mathbf s_0\) represents the initial structural state, \(\mathbf p\) denotes the input parameters, and \(\hat{\mathbf q}^{(k)}\) represents the predicted structural response fields at the \(k\)-th evaluation step.
+Here, <span class="research-math-inline" markdown="0">\(\mathbf s_0\)</span> represents the initial structural state, <span class="research-math-inline" markdown="0">\(\mathbf p\)</span> denotes the input parameters, and <span class="research-math-inline" markdown="0">\(\hat{\mathbf q}^{(k)}\)</span> represents the predicted structural response fields at the <span class="research-math-inline" markdown="0">\(k\)</span>-th evaluation step.
 
 The model is trained by minimizing the **Mean Squared Error (MSE)** over all nodes, response components, and predicted steps:
 
-$$
+<div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
+\[
 \mathcal L_{\mathrm{MSE}}
 =\frac{1}{NTD}
 \sum_{k=1}^{T}
@@ -71,9 +80,10 @@ $$
 \hat{\tilde q}_{i,j}^{(k)}
 -\tilde q_{i,j}^{(k)}
 \right)^2.
-$$
+\]
+</div>
 
-Here, \(N\), \(T\), and \(D\) denote the numbers of nodes, predicted steps, and response components, respectively. The tilde indicates normalized response quantities.
+Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted steps, and response components, respectively. The tilde indicates normalized response quantities.
 
 Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations.
 
@@ -119,7 +129,7 @@ The neural network receives two groups of input parameters:
 - **Nodal inputs:** Initial coordinates (X, Y, Z) and nodal shell thickness.
 - **Global inputs:** Thickness of the selected chassis section and the magnitudes of the two applied forces.
 
-For each node, the model predicts three displacement components (\(u_x,u_y,u_z\)), von Mises stress (\(\sigma_{\mathrm{vm}}\)), and equivalent strain (\(\varepsilon_{\mathrm{eq}}\)) across **10 load steps**, resulting in **50 output values per node**.
+For each node, the model predicts three displacement components (<span class="research-math-inline" markdown="0">\(u_x,u_y,u_z\)</span>), von Mises stress (<span class="research-math-inline" markdown="0">\(\sigma_{\mathrm{vm}}\)</span>), and equivalent strain (<span class="research-math-inline" markdown="0">\(\varepsilon_{\mathrm{eq}}\)</span>) across **10 load steps**, resulting in **50 output values per node**.
 
 The deformed configurations can be reconstructed by adding the predicted displacement to the initial coordinates.
 
@@ -127,7 +137,7 @@ The deformed configurations can be reconstructed by adding the predicted displac
 
 The input coordinates and output response fields are normalized separately. Displacement components are standardized using their own mean and standard deviation, while stress and strain are independently normalized. All normalization statistics are computed from the training dataset and consistently applied during testing.
 
-The model is trained using **Mean Squared Error (MSE)** on normalized response fields, with the **AdamW optimizer**, a constant learning rate of \(10^{-4}\), and a training configuration of **1,000 epochs**.
+The model is trained using **Mean Squared Error (MSE)** on normalized response fields, with the **AdamW optimizer**, a constant learning rate of <span class="research-math-inline" markdown="0">\(10^{-4}\)</span>, and a training configuration of **1,000 epochs**.
 
 ## Results & Evaluation
 
@@ -164,5 +174,3 @@ The model is trained using **Mean Squared Error (MSE)** on normalized response f
 - Scientific data processing, model training, and numerical validation.
 
 **Tools & Libraries:** LS-DYNA · NVIDIA PhysicsNeMo · PhysicsNeMo Curator · Python · PyTorch · ParaView
-
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
