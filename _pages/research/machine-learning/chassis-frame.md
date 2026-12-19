@@ -1,6 +1,6 @@
 ---
 layout: research-detail
-title: "Neural Operator-Based Structural Response Prediction: A Chassis-Frame Benchmark Study"
+title: "Machine Learning-Based Structural Response Prediction: A Chassis-Frame Benchmark Study"
 permalink: /research/machine-learning/chassis-frame/
 author_profile: true
 research_parent: /research/machine-learning/
@@ -10,130 +10,159 @@ research_status: "Engineering benchmark study · Results and evaluation in prepa
 
 ## Overview & Motivation
 
-Finite element analysis (FEA) is a reliable tool for evaluating structural response, but repeated simulations over different designs and loading conditions can be computationally expensive. A data-driven surrogate model offers a complementary approach: it learns from numerical simulations and predicts structural response fields for new parameter combinations within a defined study domain.
+Finite element analysis (FEA) is widely used to evaluate structural responses under different loading and design conditions. However, repeated high-fidelity simulations can be computationally expensive, particularly in parametric studies and structural design optimization.
 
-This project investigates **neural operator-based structural response prediction** using an automotive chassis-frame model as an engineering benchmark. The goal is to evaluate how effectively a geometry-aware model can reproduce the nodal **displacement, von Mises stress, and equivalent strain** obtained from LS-DYNA simulations when shell thickness and applied loads vary.
+Machine learning-based surrogate models offer a complementary approach by learning the relationship between structural parameters and their corresponding mechanical responses from numerical simulation data.
 
-The benchmark is an **independently configured application and evaluation** of methods made available through NVIDIA PhysicsNeMo. It is not presented as a newly invented neural operator architecture or as an established community-standard benchmark.
+This study investigates the application of a geometry-aware neural operator to structural response prediction using an automotive chassis-frame model as a benchmark. The primary objective is to evaluate predictive accuracy and computational potential of machine learning-based surrogate modeling for structural analysis, using LS-DYNA simulation results as reference solutions.
 
 ## Background & Methodology
 
-### Learning structural-response operators
+### Machine Learning-Based Structural Response Prediction
 
-Conventional FEA solves governing equilibrium equations for each specified configuration and loading case. A surrogate instead approximates the mapping from the discretized geometry, material/design information, and loading parameters to the resulting response fields.
+Machine learning-based surrogate models aim to approximate the relationship between structural properties, loading conditions, and the resulting mechanical responses.
 
-For this study, the mapping is expressed conceptually as:
+In a general structural analysis problem, the input and output can be expressed as:
 
-<p style="text-align:center; font-family:Georgia,serif; font-size:1.12em;">
-Geometry + Thickness + Loads &nbsp; → &nbsp; Displacement, Stress, Strain
-</p>
+![Structural inputs, neural network, and structural responses]({{ '/images/research/chassis-frame/input-output.svg' | relative_url }})
 
-The training data and reference fields come from FEA rather than from direct enforcement of the governing equations inside the neural network loss. This is therefore a **supervised, data-driven surrogate**—not a physics-informed neural network with an explicit equilibrium-residual loss.
+**Inputs** may include structural geometry, material properties, thickness distributions, boundary conditions, and applied loads.
 
-Earlier research by Nabian et al. [1] examined mesh-based and physics-attention models for automotive crash-response surrogates, motivating the use of learned models for structural deformation histories. Akhare et al. [2] subsequently investigated geometry-aware operator learning and temporal prediction strategies for industrial-scale crash dynamics. Those studies motivate the approach here, while the chassis loading problem and benchmark configuration are distinct.
+**Outputs** may include displacement, stress, strain, and other response fields, potentially evaluated at multiple loading stages or time steps.
 
-### GeoTransolver and geometry-aware attention
+The neural network is trained using reference solutions obtained from numerical simulations, such as finite element analysis (FEA), to approximate structural responses for new input conditions.
 
-The model builds on **GeoTransolver**, an extension of Transolver that combines physics-aware attention over learned latent state slices with geometry/global-context information through **Geometry-Aware Latent Embeddings (GALE)** [2, 3].
+### GeoTransolver and Geometry-Aware Attention
 
-Conceptually, pointwise features are projected into a smaller collection of learned physical-state representations; attention exchanges information between these representations, and the updated information is projected back to the mesh nodes. Geometry-aware context helps associate these latent interactions with the underlying structure and operating conditions.
+Recent developments in neural operators have introduced transformer-based architectures capable of learning complex relationships between spatially distributed input and output fields.
 
-The configuration used here selects **GALE with FLARE-based self-attention** (`attention_type: GALE_FA`), often referred to as a GeoFLARE-style configuration. The attention mechanism and neural network backbone are **from the NVIDIA framework**, not proposed as new contributions of this project. The current chassis configuration uses geometric and global-condition context without enabling the optional local-feature extraction path (`include_local_features: false`).
+Transolver employs a **Physics-Attention** mechanism, in which input features are mapped into a reduced set of learned physical-state representations. Self-attention is performed over these representations, and the resulting information is projected back to the original mesh nodes.
 
-### One-shot temporal prediction
+This process can be summarized as **Slice → Attention → Deslice**. By performing attention over a reduced number of latent representations instead of directly across all mesh nodes, the model enables efficient information exchange over large computational domains.
 
-A one-shot strategy predicts all selected future response frames from the initial configuration and simulation parameters in a **single model evaluation**, rather than using each predicted frame to generate the next one. This differs from an autoregressive rollout, in which errors may propagate from step to step.
+GeoTransolver extends this concept by introducing **Geometry-Aware Latent Embeddings (GALE)**, which incorporate geometric information and global operating conditions into the attention mechanism. This helps preserve geometric and parameter-dependent context throughout the network [3].
 
-The present model predicts **10 response frames** following the initial state. For each mesh node, the five target quantities are three displacement components, von Mises stress, and equivalent strain. The resulting output comprises **50 channels per node** (10 frames × 5 fields). One-shot prediction is one of the temporal strategies evaluated in the original NVIDIA study [2].
+Furthermore, the **Fast Low-rank Attention Routing Engine (FLARE)** provides an efficient attention mechanism designed to reduce computational and memory requirements while preserving global information exchange [2].
+
+For this benchmark, I use the open-source **NVIDIA PhysicsNeMo** framework and its GeoTransolver implementation [2, 3], with the **GALE–FLARE attention configuration** (`GALE_FA`). The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
+
+### One-Shot Prediction
+
+The one-shot approach predicts the complete sequence of structural responses in a **single forward pass**, directly mapping the initial configuration and input parameters to the response fields at all predefined evaluation steps [2].
+
+The prediction can be expressed as:
+
+$$
+\left[\hat{\mathbf q}^{(1)},\ldots,\hat{\mathbf q}^{(T)}\right]
+=\mathcal G_{\theta}(\mathbf s_0,\mathbf p).
+$$
+
+Here, \(\mathbf s_0\) represents the initial structural state, \(\mathbf p\) denotes the input parameters, and \(\hat{\mathbf q}^{(k)}\) represents the predicted structural response fields at the \(k\)-th evaluation step.
+
+The model is trained by minimizing the **Mean Squared Error (MSE)** over all nodes, response components, and predicted steps:
+
+$$
+\mathcal L_{\mathrm{MSE}}
+=\frac{1}{NTD}
+\sum_{k=1}^{T}
+\sum_{i=1}^{N}
+\sum_{j=1}^{D}
+\left(
+\hat{\tilde q}_{i,j}^{(k)}
+-\tilde q_{i,j}^{(k)}
+\right)^2.
+$$
+
+Here, \(N\), \(T\), and \(D\) denote the numbers of nodes, predicted steps, and response components, respectively. The tilde indicates normalized response quantities.
+
+Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations.
+
+The NVIDIA study [2] demonstrated that one-shot prediction offers a favorable balance between accuracy and computational efficiency, with lower training overhead than iterative prediction strategies in the investigated crash benchmarks. These findings motivate the strategy here but are not performance results of the present chassis benchmark.
+
+Whereas the NVIDIA crash studies predict transient responses, the current chassis application predicts **successive load steps of an implicit static analysis**.
 
 ## Benchmark Configuration
 
-### Finite element model and design variables
+### Finite Element Model and Loading Conditions
 
-The benchmark uses a shell-based chassis-frame FE model simulated with **LS-DYNA**. A full-factorial design of experiments (DoE) changes the thickness of one selected shell section and the magnitudes of two opposing point loads applied in the global Z direction.
+The benchmark considers an automotive chassis frame subjected to torsional loading. Two opposing vertical forces are applied to induce torsional deformation of the structure.
 
-| Parameter | Investigated levels |
-|---|---|
-| Shell thickness (section 2) | 4.0–7.0 mm, 9 levels |
-| Negative Z-direction point load | −8,000 to −4,000 N, 5 levels |
-| Positive Z-direction point load | +4,000 to +8,000 N, 5 levels |
-| Total parameter combinations | 9 × 5 × 5 = **225 simulation cases** |
+The finite element model consists of **34,316 nodes** and **33,012 shell elements**.
 
-The parametric study varies **one shell section** and **two specified loads**, not the complete chassis geometry or arbitrary boundary conditions. This scope matters when interpreting subsequent generalization results.
+![Chassis finite element model, boundary conditions, and applied loads]({{ '/images/research/chassis-frame/chassis-model.svg' | relative_url }})
 
-### Dataset and prediction task
+### Dataset Generation
 
-Each simulation contributes **11 stored states**, including the initial reference state. Ten subsequent states are used as prediction targets. The dataset is organized into **215 training cases and 10 held-out test cases**. The test cases are excluded from training-statistics computation.
+A full-factorial Design of Experiments (DoE) was constructed by varying the thickness of a selected chassis section and the magnitudes of two opposing vertical loads.
 
-The response variables are represented as nodal fields for supervised learning. The evaluation will assess whether a single trained model can predict the response of chassis cases with parameter combinations that were not used for fitting.
+| Design parameter | Range | Levels |
+|---|---|---|
+| Shell thickness | 4.0–7.0 mm | 9 |
+| Negative Z-direction force | −8,000 to −4,000 N | 5 |
+| Positive Z-direction force | 4,000 to 8,000 N | 5 |
+| **Total combinations** | | **225** |
 
-## Implementation
+For each parameter combination, an **implicit nonlinear static analysis** was performed using **LS-DYNA**, with the applied loading divided into **10 load steps**, producing 11 output states including the initial configuration.
 
-### Simulation-to-learning pipeline
+The simulation results were subsequently converted from LS-DYNA D3Plot files into VTP format for neural network training and evaluation.
 
-The implementation follows this workflow:
+The resulting dataset consists of **225 simulation cases**, divided into **215 training cases** and **10 held-out test cases**.
 
-**Parametric LS-DYNA input generation** → **FEA simulations** → **D3Plot-to-VTP conversion** → **PhysicsNeMo data preparation** → **GeoTransolver/GALE-FA training** → **Prediction and comparison against FEA**.
+### Neural Network Configuration and Prediction Targets
 
-Simulation inputs are generated from a base LS-DYNA keyword deck. The generated cases vary shell thickness and both applied loads. The resulting D3Plot states are converted to VTP files using an adapted PhysicsNeMo Curator pipeline, preserving the nodal geometry and response data required by the surrogate.
+The benchmark employs GeoTransolver from NVIDIA PhysicsNeMo, using the GALE–FLARE attention mechanism and a one-shot prediction strategy. The network is configured with **6 layers and 128 latent slices**.
 
-### Neural network inputs and targets
+**Network Inputs and Outputs**
 
-| Data | Variables |
-|---|---|
-| Per-node inputs | Initial coordinates (X, Y, Z) and nodal shell thickness |
-| Global inputs | Selected shell thickness, negative Z force, positive Z force |
-| Per-node outputs at each future frame | Displacement (uₓ, uᵧ, u_z), von Mises stress, equivalent strain |
+The neural network receives two groups of input parameters:
 
-The **initial coordinates are used as geometric inputs**, while the model's first three output channels represent **displacement**, not deformed coordinates. Physical deformed positions can be reconstructed afterward as **x(t) = X + u(t)**.
+- **Nodal inputs:** Initial coordinates (X, Y, Z) and nodal shell thickness.
+- **Global inputs:** Thickness of the selected chassis section and the magnitudes of the two applied forces.
 
-### Normalization and training objective
+For each node, the model predicts three displacement components (\(u_x,u_y,u_z\)), von Mises stress (\(\sigma_{\mathrm{vm}}\)), and equivalent strain (\(\varepsilon_{\mathrm{eq}}\)) across **10 load steps**, resulting in **50 output values per node**.
 
-The input coordinates and the predicted physical quantities are normalized **separately**. In particular, displacement is computed relative to the initial FE configuration, and its training-set mean and standard deviation are calculated separately for each Cartesian component:
+The deformed configurations can be reconstructed by adding the predicted displacement to the initial coordinates.
 
-<p style="text-align:center; font-family:Georgia,serif; font-size:1.12em;">
-u<sub>k</sub>(t) = x<sub>k</sub>(t) − X<sub>k</sub>, &nbsp;
-ũ<sub>k</sub> = (u<sub>k</sub> − μ<sub>u,k</sub>)/s<sub>u,k</sub>.
-</p>
+**Data Normalization and Training**
 
-Von Mises stress and equivalent strain are also standardized with their **own** training-set statistics. These statistics are reused for test inference, avoiding information leakage from the held-out cases.
+The input coordinates and output response fields are normalized separately. Displacement components are standardized using their own mean and standard deviation, while stress and strain are independently normalized. All normalization statistics are computed from the training dataset and consistently applied during testing.
 
-The model is trained with an **unweighted mean squared error (MSE)** across all five normalized output channels, all predicted frames, and all mesh nodes. Thus, the optimization is based on the scale of each **response field**, rather than using the spread of the initial chassis coordinates to scale displacement errors.
-
-### Training and inference settings
-
-The chassis configuration specifies a **six-layer GeoTransolver with 128 learned slices**, GALE-FA attention, and a one-shot 10-frame output. Training is configured with **AdamW**, a constant learning rate of **1 × 10⁻⁴**, and up to **1,000 epochs**, with checkpoints saved every 50 epochs. These are implementation settings, **not claims about final model accuracy or convergence**.
-
-At inference, normalized predictions are converted back to physical units, and predicted displacement is combined with the initial geometry when deformed coordinates are needed. VTP outputs support field-by-field comparison with their LS-DYNA references.
+The model is trained using **Mean Squared Error (MSE)** on normalized response fields, with the **AdamW optimizer**, a constant learning rate of \(10^{-4}\), and a training configuration of **1,000 epochs**.
 
 ## Results & Evaluation
 
-*In preparation. Quantitative and visual comparisons across the held-out test cases will be added here after the evaluation is finalized.*
+*To be completed after finalizing quantitative and visual comparisons against the held-out test cases.*
 
 ## Discussion & Limitations
 
-*To be completed together with the results, including prediction accuracy, outliers, parameter-range generalization, and computational cost where measurements are available.*
+*To be completed based on the evaluation results, including prediction accuracy, observed outliers, parameter-range generalization, and computational cost where measurements are available.*
 
 ## References
 
-1. M. A. Nabian, S. Chavare, D. Akhare, R. Ranade, R. Cherukuri, and S. Tadepalli, **“Automotive Crash Dynamics Modeling Accelerated with Machine Learning,”** 2025. [arXiv:2510.15201](https://arxiv.org/abs/2510.15201).
-2. D. Akhare, M. A. Nabian, C. Adams, S. Chavare, and S. Choudhry, **“High-Fidelity Industrial Crash Dynamics Prediction via Geometry-Aware Operator Learning with Memory-Efficient Low-Rank Attention,”** 2026. [arXiv:2605.27758](https://arxiv.org/abs/2605.27758).
-3. C. Adams, R. Ranade, R. Cherukuri, and S. Choudhry, **“GeoTransolver: Learning Physics on Irregular Domains using Multi-scale Geometry Aware Physics Attention Transformer,”** 2025. [arXiv:2512.20399](https://arxiv.org/abs/2512.20399).
+1. M. A. Nabian, S. Chavare, D. Akhare, R. Ranade, R. Cherukuri, and S. Tadepalli (2025), **"Automotive Crash Dynamics Modeling Accelerated with Machine Learning."** [arXiv:2510.15201](https://arxiv.org/abs/2510.15201).
+2. D. Akhare, M. A. Nabian, C. Adams, S. Chavare, and S. Choudhry (2026), **"High-Fidelity Industrial Crash Dynamics Prediction via Geometry-Aware Operator Learning with Memory-Efficient Low-Rank Attention."** [arXiv:2605.27758](https://arxiv.org/abs/2605.27758).
+3. C. Adams, R. Ranade, R. Cherukuri, and S. Choudhry (2025), **"GeoTransolver: Learning Physics on Irregular Domains Using Multi-scale Geometry Aware Physics Attention Transformer."** [arXiv:2512.20399](https://arxiv.org/abs/2512.20399).
 
 ## Source Code
 
-- **Original NVIDIA framework:** [NVIDIA PhysicsNeMo](https://github.com/NVIDIA/physicsnemo) · [Structural mechanics / crash surrogate example](https://github.com/NVIDIA/physicsnemo/tree/main/examples/structural_mechanics/crash).
-- **Chassis benchmark implementation:** [NamVo11/Myphysicsnemo · Crash2026 · chassis_frame](https://github.com/NamVo11/Myphysicsnemo/tree/Crash2026/examples/structural_mechanics/chassis_frame).
-- **Parametric FE dataset generation:** [LS-DYNA chassis dataset generator](https://github.com/NamVo11/Myphysicsnemo/tree/Crash2026/examples/structural_mechanics/LS_dataset_gen/chassis_frame).
-- **FEA data conversion:** [NamVo11/MyCurator · chassis D3Plot-to-VTP](https://github.com/NamVo11/MyCurator/tree/Mycurator/examples/cae/chassis_d3plot_vtp).
+**Original NVIDIA Framework**
 
-The neural operator architecture originates from NVIDIA PhysicsNeMo. The parametric chassis benchmark, dataset-generation scripts, data processing adaptations, and evaluation workflow are maintained separately in the linked project repositories.
+- [NVIDIA PhysicsNeMo](https://github.com/NVIDIA/physicsnemo)
+- [NVIDIA Structural Mechanics / Crash Example](https://github.com/NVIDIA/physicsnemo/tree/main/examples/structural_mechanics/crash)
+
+**Chassis-Frame Benchmark Implementation**
+
+- [Myphysicsnemo — Chassis-Frame Project](https://github.com/NamVo11/Myphysicsnemo/tree/Crash2026/examples/structural_mechanics/chassis_frame)
+- [LS-DYNA Parametric Dataset Generation](https://github.com/NamVo11/Myphysicsnemo/tree/Crash2026/examples/structural_mechanics/LS_dataset_gen/chassis_frame)
+- [MyCurator — LS-DYNA D3Plot to VTP Conversion](https://github.com/NamVo11/MyCurator/tree/Mycurator/examples/cae/chassis_d3plot_vtp)
 
 ## Related Skills
 
-- Parametric finite element simulation and LS-DYNA dataset preparation.
-- Neural operator modeling and geometry-aware attention for structural response prediction.
-- Scientific data processing, multi-field normalization, and PyTorch training workflows.
-- Numerical validation of predicted structural-response fields against FEA reference solutions.
+- Parametric finite element analysis and structural response evaluation.
+- Neural operator modeling and geometry-aware attention.
+- Machine learning-based surrogate modeling for structural mechanics.
+- Scientific data processing, model training, and numerical validation.
 
 **Tools & Libraries:** LS-DYNA · NVIDIA PhysicsNeMo · PhysicsNeMo Curator · Python · PyTorch · ParaView
+
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
