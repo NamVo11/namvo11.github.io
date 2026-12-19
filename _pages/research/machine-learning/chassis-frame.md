@@ -295,9 +295,9 @@ E_{q,s}^{(t)}.
 
 | Structural response | Overall mean error (%) | Maximum sample–step error (%) |
 |---|---:|---:|
-| Displacement | **0.68** | 1.48 |
-| Von Mises stress | **1.45** | 3.55 |
-| Equivalent strain | **1.57** | 2.77 |
+| Displacement | **0.68** | 1.48 (Run123, Step 1) |
+| Von Mises stress | **1.45** | 3.55 (Run219, Step 1) |
+| Equivalent strain | **1.57** | 2.77 (Run219, Step 1) |
 
 *Table 1. Overall Relative L₂ error statistics for 9 test samples and 10 load steps. The maximum denotes the largest global field error of an individual sample–step pair, not a maximum nodal error.*
 
