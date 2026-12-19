@@ -171,13 +171,13 @@ E_{q,s}^{(t)}
 
 Here, <span class="research-math-inline" markdown="0">\(N\)</span> denotes the number of nodes, <span class="research-math-inline" markdown="0">\(s\)</span> denotes the test sample, and <span class="research-math-inline" markdown="0">\(t\)</span> denotes the load step. The predicted and reference responses are denoted by <span class="research-math-inline" markdown="0">\(\hat{\mathbf q}\)</span> and <span class="research-math-inline" markdown="0">\(\mathbf q\)</span>, respectively. Displacement error is evaluated using all three vector components; stress and strain errors are evaluated using their scalar fields.
 
-Three representative test samples are presented below, corresponding to the lowest, median, and highest **mean displacement error over the 10 load steps** among the evaluated cases. The error curves, structural-response visualization panels, and DoE parameters are aligned by sample.
+Two representative test samples are presented below, corresponding to the lowest and highest **mean displacement error over the 10 load steps** among the evaluated cases. The error curves, structural-response visualization panels, and DoE parameters are aligned by sample.
 
 <style>
 /* Chassis evaluation: per-sample plot, visualization, and DoE metrics. */
 .chassis-evaluation-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.15rem;
   align-items: start;
   margin: 1.15rem 0 0.5rem;
@@ -227,28 +227,18 @@ Three representative test samples are presented below, corresponding to the lowe
     </p>
   </section>
   <section class="chassis-evaluation-sample">
-    <a href="{{ '/images/research/chassis-frame/results/run012.png' | relative_url }}">
-      <img class="chassis-evaluation-sample__plot" src="{{ '/images/research/chassis-frame/results/run012.png' | relative_url }}" alt="Run012 Relative L2 errors for displacement, stress and strain at 10 load steps" loading="lazy">
-    </a>
-    <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
-    <p class="chassis-evaluation-sample__details"><strong>Sample 2 — Run012</strong>
-      <span>Thickness: 4.000 mm; negative Z force: −6,000 N; positive Z force: 7,000 N.</span>
-      <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.61%</b>; stress: <b>1.35%</b>; strain: <b>1.42%</b>.</span>
-    </p>
-  </section>
-  <section class="chassis-evaluation-sample">
     <a href="{{ '/images/research/chassis-frame/results/run123.png' | relative_url }}">
       <img class="chassis-evaluation-sample__plot" src="{{ '/images/research/chassis-frame/results/run123.png' | relative_url }}" alt="Run123 Relative L2 errors for displacement, stress and strain at 10 load steps" loading="lazy">
     </a>
     <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
-    <p class="chassis-evaluation-sample__details"><strong>Sample 3 — Run123</strong>
+    <p class="chassis-evaluation-sample__details"><strong>Sample 2 — Run123</strong>
       <span>Thickness: 5.500 mm; negative Z force: −4,000 N; positive Z force: 6,000 N.</span>
       <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.96%</b>; stress: <b>1.95%</b>; strain: <b>2.15%</b>.</span>
     </p>
   </section>
 </div>
 
-*Figure 2. Relative L₂ error curves and structural-response visualization panels for three representative samples. The reported percentages are mean errors across all 10 load steps.*
+*Figure 2. Relative L₂ error curves and structural-response visualization panels for two representative samples. The reported percentages are mean errors across all 10 load steps.*
 
 The mean prediction error was also evaluated across all test samples **at each load step**:
 
