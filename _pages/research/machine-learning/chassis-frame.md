@@ -93,7 +93,7 @@ The finite element model consists of **34,316 nodes** and **33,012 shell element
   <img src="{{ '/images/research/chassis-frame/chassis_BC.svg' | relative_url }}"
        alt="Chassis finite element model, boundary conditions, and applied loads"
        style="width: 100%; height: auto; display: block;">
-  <figcaption>Fig.1 FE model and boundary conditions.</figcaption>
+  <figcaption>Figure 1. FE model and boundary conditions.</figcaption>
 </figure>
 
 ### Dataset Generation
@@ -140,7 +140,7 @@ The model was trained for **1,000 epochs** using Mean Squared Error (MSE) loss o
   <img src="{{ '/images/research/chassis-frame/results/training-loss.png' | relative_url }}"
        alt="Training loss over 1,000 epochs"
        style="width: 100%; height: auto; display: block;">
-  <figcaption> Fig.2 Training MSE loss versus epoch. </figcaption>
+  <figcaption>Figure 2. Training MSE loss versus epoch.</figcaption>
 </figure>
 
 ### Evaluation
@@ -181,14 +181,6 @@ Two representative test samples are presented below, corresponding to the lowest
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 5px;
-}
-.chassis-evaluation-sample__animation {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  margin: 0.7rem 0 0.85rem;
-  background: #ffffff;
-  border: 1px solid #d8dfe7;
   border-radius: 5px;
 }
 .page__content .chassis-evaluation-sample__details {
@@ -258,9 +250,7 @@ Two representative test samples are presented below, corresponding to the lowest
 
   </div>
 
-  <figcaption>
-    Figure 2. Relative L₂ error profiles for two representative samples. The percentages shown below each sample are averaged over 10 load steps.
-  </figcaption>
+  <figcaption>Figure 3. Relative L₂ error profiles for two representative samples. The percentages shown below each sample are averaged over 10 load steps.</figcaption>
 </figure>
 
 The mean prediction error was also evaluated across all test samples **at each load step**:
@@ -275,9 +265,12 @@ The mean prediction error was also evaluated across all test samples **at each l
 
 where <span class="research-math-inline" markdown="0">\(M=9\)</span> is the number of evaluated test samples.
 
-![Mean Relative L2 Error over samples at each load step]({{ '/images/research/chassis-frame/results/mean-over-sample.png' | relative_url }})
-
-*Figure 3. Mean Relative L₂ Error across the nine samples at each load step.*
+<figure style="width: 80%; margin: 0 auto;">
+  <img src="{{ '/images/research/chassis-frame/results/mean-over-sample.png' | relative_url }}"
+       alt="Mean Relative L2 Error over samples at each load step"
+       style="width: 100%; height: auto; display: block;">
+  <figcaption>Figure 4. Mean Relative L₂ Error across the nine samples at each load step.</figcaption>
+</figure>
 
 The mean displacement error decreases from **1.25%** at load step 1 to **0.56%** at load step 10. The mean von Mises stress error similarly decreases from **2.39%** to **1.14%**, while mean equivalent strain errors range from **1.39%** to **1.86%** across the loading steps.
 
@@ -293,9 +286,12 @@ To compare accuracy among design and loading conditions, the error was further a
 
 where <span class="research-math-inline" markdown="0">\(T=10\)</span> is the number of predicted load steps.
 
-![Mean Relative L2 Error over load steps for each sample]({{ '/images/research/chassis-frame/results/mean-over-step.png' | relative_url }})
-
-*Figure 4. Mean Relative L₂ Error over load steps for each test sample.*
+<figure style="width: 80%; margin: 0 auto;">
+  <img src="{{ '/images/research/chassis-frame/results/mean-over-step.png' | relative_url }}"
+       alt="Mean Relative L2 Error over load steps for each sample"
+       style="width: 100%; height: auto; display: block;">
+  <figcaption>Figure 5. Mean Relative L₂ Error over load steps for each test sample.</figcaption>
+</figure>
 
 Run176 exhibits the lowest mean error for all three response fields, whereas Run123 has the highest mean error over load steps. Across the evaluated samples, the mean error of each sample remains below **1.0%** for displacement and **2.2%** for both stress and strain.
 
