@@ -5,7 +5,7 @@ permalink: /research/machine-learning/chassis-frame/
 author_profile: true
 research_parent: /research/machine-learning/
 research_parent_title: Machine Learning for Structural Mechanics
-research_status: "Engineering benchmark study · Results and evaluation in preparation"
+research_status: "Engineering benchmark study · Quantitative evaluation"
 ---
 
 ## Overview & Motivation
@@ -141,11 +141,179 @@ The model is trained using **Mean Squared Error (MSE)** on normalized response f
 
 ## Results & Evaluation
 
-*To be completed after finalizing quantitative and visual comparisons against the held-out test cases.*
+### Training Evolution
+
+The model was trained for **1,000 epochs** using Mean Squared Error (MSE) loss on normalized structural response fields. The training loss decreased from approximately **2.05 × 10⁻¹** at the first epoch to **2.83 × 10⁻⁴** at the final epoch, with fluctuations during the later stages of training.
+
+![Training loss over 1,000 epochs]({{ '/images/research/chassis-frame/results/training-loss.png' | relative_url }})
+
+*Figure 1. Training MSE loss versus epoch.*
+
+### Evaluation
+
+**Nine held-out test samples**, each containing 10 predicted load steps, were evaluated against reference LS-DYNA results. Prediction accuracy was quantified using the **Relative L₂ Error (%)** for displacement, von Mises stress, and equivalent strain:
+
+<div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
+\[
+E_{q,s}^{(t)}
+=
+100\sqrt{
+\frac{
+\displaystyle\sum_{i=1}^{N}
+\left\|\hat{\mathbf q}_{s,i}^{(t)}-\mathbf q_{s,i}^{(t)}\right\|^2
+}{
+\displaystyle\sum_{i=1}^{N}
+\left\|\mathbf q_{s,i}^{(t)}\right\|^2
+}
+}.
+\]
+</div>
+
+Here, <span class="research-math-inline" markdown="0">\(N\)</span> denotes the number of nodes, <span class="research-math-inline" markdown="0">\(s\)</span> denotes the test sample, and <span class="research-math-inline" markdown="0">\(t\)</span> denotes the load step. The predicted and reference responses are denoted by <span class="research-math-inline" markdown="0">\(\hat{\mathbf q}\)</span> and <span class="research-math-inline" markdown="0">\(\mathbf q\)</span>, respectively. Displacement error is evaluated using all three vector components; stress and strain errors are evaluated using their scalar fields.
+
+Three representative test samples are presented below, corresponding to the lowest, median, and highest **mean displacement error over the 10 load steps** among the evaluated cases. The error curves, structural-response visualization panels, and DoE parameters are aligned by sample.
+
+<style>
+/* Chassis evaluation: per-sample plot, visualization, and DoE metrics. */
+.chassis-evaluation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: start;
+  margin: 1.15rem 0 0.5rem;
+}
+.chassis-evaluation-sample { min-width: 0; }
+.chassis-evaluation-sample__plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.chassis-evaluation-sample__animation {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin: 0.7rem 0 0.85rem;
+  background: #ffffff;
+  border: 1px solid #d8dfe7;
+  border-radius: 5px;
+}
+.chassis-evaluation-sample__details {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.chassis-evaluation-sample__details strong {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  font-size: 1rem;
+}
+.chassis-evaluation-sample__details .chassis-evaluation-sample__metrics {
+  display: block;
+  margin-top: 0.38rem;
+}
+@media (max-width: 900px) {
+  .chassis-evaluation-grid { grid-template-columns: 1fr; max-width: 540px; margin-left: auto; margin-right: auto; }
+}
+</style>
+<div class="chassis-evaluation-grid" markdown="0">
+  <section class="chassis-evaluation-sample">
+    <a href="{{ '/images/research/chassis-frame/results/run176.png' | relative_url }}">
+      <img class="chassis-evaluation-sample__plot" src="{{ '/images/research/chassis-frame/results/run176.png' | relative_url }}" alt="Run176 Relative L2 errors for displacement, stress and strain at 10 load steps" loading="lazy">
+    </a>
+    <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
+    <p class="chassis-evaluation-sample__details"><strong>Sample 1 — Run176</strong>
+      <span>Thickness: 6.625 mm; negative Z force: −8,000 N; positive Z force: 8,000 N.</span>
+      <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.55%</b>; stress: <b>1.12%</b>; strain: <b>1.20%</b>.</span>
+    </p>
+  </section>
+  <section class="chassis-evaluation-sample">
+    <a href="{{ '/images/research/chassis-frame/results/run012.png' | relative_url }}">
+      <img class="chassis-evaluation-sample__plot" src="{{ '/images/research/chassis-frame/results/run012.png' | relative_url }}" alt="Run012 Relative L2 errors for displacement, stress and strain at 10 load steps" loading="lazy">
+    </a>
+    <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
+    <p class="chassis-evaluation-sample__details"><strong>Sample 2 — Run012</strong>
+      <span>Thickness: 4.000 mm; negative Z force: −6,000 N; positive Z force: 7,000 N.</span>
+      <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.61%</b>; stress: <b>1.35%</b>; strain: <b>1.42%</b>.</span>
+    </p>
+  </section>
+  <section class="chassis-evaluation-sample">
+    <a href="{{ '/images/research/chassis-frame/results/run123.png' | relative_url }}">
+      <img class="chassis-evaluation-sample__plot" src="{{ '/images/research/chassis-frame/results/run123.png' | relative_url }}" alt="Run123 Relative L2 errors for displacement, stress and strain at 10 load steps" loading="lazy">
+    </a>
+    <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
+    <p class="chassis-evaluation-sample__details"><strong>Sample 3 — Run123</strong>
+      <span>Thickness: 5.500 mm; negative Z force: −4,000 N; positive Z force: 6,000 N.</span>
+      <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.96%</b>; stress: <b>1.95%</b>; strain: <b>2.15%</b>.</span>
+    </p>
+  </section>
+</div>
+
+*Figure 2. Relative L₂ error curves and structural-response visualization panels for three representative samples. The reported percentages are mean errors across all 10 load steps.*
+
+The mean prediction error was also evaluated across all test samples **at each load step**:
+
+<div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
+\[
+\overline E_q^{(t)}
+=
+\frac{1}{M}\sum_{s=1}^{M}E_{q,s}^{(t)},
+\]
+</div>
+
+where <span class="research-math-inline" markdown="0">\(M=9\)</span> is the number of evaluated test samples.
+
+![Mean Relative L2 Error over samples at each load step]({{ '/images/research/chassis-frame/results/mean-over-sample.png' | relative_url }})
+
+*Figure 3. Mean Relative L₂ Error across the nine samples at each load step.*
+
+The mean displacement error decreases from **1.25%** at load step 1 to **0.56%** at load step 10. The mean von Mises stress error similarly decreases from **2.39%** to **1.14%**, while mean equivalent strain errors range from **1.39%** to **1.86%** across the loading steps.
+
+To compare accuracy among design and loading conditions, the error was further averaged **over all load steps for each sample**:
+
+<div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
+\[
+\overline E_{q,s}
+=
+\frac{1}{T}\sum_{t=1}^{T}E_{q,s}^{(t)},
+\]
+</div>
+
+where <span class="research-math-inline" markdown="0">\(T=10\)</span> is the number of predicted load steps.
+
+![Mean Relative L2 Error over load steps for each sample]({{ '/images/research/chassis-frame/results/mean-over-step.png' | relative_url }})
+
+*Figure 4. Mean Relative L₂ Error over load steps for each test sample.*
+
+Run176 exhibits the lowest mean error for all three response fields, whereas Run123 has the highest mean error over load steps. Across the evaluated samples, the mean error of each sample remains below **1.0%** for displacement and **2.2%** for both stress and strain.
+
+Finally, the overall mean error is computed over **all samples and load steps**:
+
+<div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
+\[
+\overline E_q
+=
+\frac{1}{MT}
+\sum_{s=1}^{M}
+\sum_{t=1}^{T}
+E_{q,s}^{(t)}.
+\]
+</div>
+
+| Structural response | Overall mean error (%) | Maximum sample–step error (%) |
+|---|---:|---:|
+| Displacement | **0.68** | 1.48 |
+| Von Mises stress | **1.45** | 3.55 |
+| Equivalent strain | **1.57** | 2.77 |
+
+*Table 1. Overall Relative L₂ error statistics for 9 test samples and 10 load steps. The maximum denotes the largest global field error of an individual sample–step pair, not a maximum nodal error.*
+
+The results demonstrate low global field errors for the evaluated chassis-frame configurations. Displacement achieves the lowest overall mean error (**0.68%**), followed by von Mises stress (**1.45%**) and equivalent strain (**1.57%**). The largest sample–step errors are **1.48%** (displacement, Run123 at step 1), **3.55%** (stress, Run219 at step 1), and **2.77%** (strain, Run219 at step 1).
 
 ## Discussion & Limitations
 
-*To be completed based on the evaluation results, including prediction accuracy, observed outliers, parameter-range generalization, and computational cost where measurements are available.*
+The results support accurate global prediction of displacement, stress, and strain fields for the evaluated design and loading conditions. However, Relative L₂ error measures accuracy across the entire mesh and does not directly establish the accuracy of localized stress concentrations or peak nodal values.
+
+All evaluated cases fall within the specified DoE parameter ranges; extrapolation to unseen thicknesses or loading magnitudes outside these ranges has not been assessed. Moreover, the reported accuracy metrics do not establish computational speed-up relative to LS-DYNA, as a like-for-like runtime comparison has not been included in this evaluation.
 
 ## References
 
