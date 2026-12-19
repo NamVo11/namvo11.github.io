@@ -93,9 +93,7 @@ The finite element model consists of **34,316 nodes** and **33,012 shell element
   <img src="{{ '/images/research/chassis-frame/chassis_BC.svg' | relative_url }}"
        alt="Chassis finite element model, boundary conditions, and applied loads"
        style="width: 100%; height: auto; display: block;">
-  <figcaption style="text-align: center; margin-top: 8px;">
-    FE model and boundary conditions.
-  </figcaption>
+  <figcaption>Fig.1 FE model and boundary conditions.</figcaption>
 </figure>
 
 ### Dataset Generation
@@ -142,9 +140,7 @@ The model was trained for **1,000 epochs** using Mean Squared Error (MSE) loss o
   <img src="{{ '/images/research/chassis-frame/results/training-loss.png' | relative_url }}"
        alt="Training loss over 1,000 epochs"
        style="width: 100%; height: auto; display: block;">
-  <figcaption style="text-align: center; margin-top: 8px; font-family: Arial, sans-serif; font-style: italic;">
-    Figure 1. Training MSE loss versus epoch.
-  </figcaption>
+  <figcaption> Fig.2 Training MSE loss versus epoch. </figcaption>
 </figure>
 
 ### Evaluation
@@ -217,30 +213,55 @@ Two representative test samples are presented below, corresponding to the lowest
   .chassis-evaluation-grid { grid-template-columns: 1fr; max-width: 540px; margin-left: auto; margin-right: auto; }
 }
 </style>
-<div class="chassis-evaluation-grid" markdown="0">
-  <section class="chassis-evaluation-sample">
-    <a href="{{ '/images/research/chassis-frame/results/run176.png' | relative_url }}">
-      <img class="chassis-evaluation-sample__plot" src="{{ '/images/research/chassis-frame/results/run176.png' | relative_url }}" alt="Run176 Relative L2 errors for displacement, stress and strain at 10 load steps" loading="lazy">
-    </a>
-    <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
-    <p class="chassis-evaluation-sample__details"><strong>Sample 1 — Run176</strong>
-      <span class="chassis-evaluation-sample__parameters">Thickness: 6.625 mm; negative Z force: −8,000 N; positive Z force: 8,000 N.</span>
-      <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.55%</b>; stress: <b>1.12%</b>; strain: <b>1.20%</b>.</span>
-    </p>
-  </section>
-  <section class="chassis-evaluation-sample">
-    <a href="{{ '/images/research/chassis-frame/results/run123.png' | relative_url }}">
-      <img class="chassis-evaluation-sample__plot" src="{{ '/images/research/chassis-frame/results/run123.png' | relative_url }}" alt="Run123 Relative L2 errors for displacement, stress and strain at 10 load steps" loading="lazy">
-    </a>
-    <div class="chassis-evaluation-sample__animation" aria-hidden="true"></div>
-    <p class="chassis-evaluation-sample__details"><strong>Sample 2 — Run123</strong>
-      <span class="chassis-evaluation-sample__parameters">Thickness: 5.500 mm; negative Z force: −4,000 N; positive Z force: 6,000 N.</span>
-      <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.96%</b>; stress: <b>1.95%</b>; strain: <b>2.15%</b>.</span>
-    </p>
-  </section>
-</div>
+<figure style="width: 100%; margin: 0 auto;">
+  <div class="chassis-evaluation-grid" markdown="0">
 
-*Figure 2. Relative L₂ error profiles for two representative samples. The percentages shown below each sample are averaged over 10 load steps.*
+    <section class="chassis-evaluation-sample">
+      <a href="{{ '/images/research/chassis-frame/results/run176.png' | relative_url }}">
+        <img class="chassis-evaluation-sample__plot"
+             src="{{ '/images/research/chassis-frame/results/run176.png' | relative_url }}"
+             alt="Run176 Relative L2 errors for displacement, stress and strain at 10 load steps"
+             loading="lazy">
+      </a>
+
+      <img src="{{ '/images/research/chassis-frame/stress_176.svg' | relative_url }}"
+           alt="Stress distribution for Run176"
+           style="width: 100%; height: auto; display: block;"
+           loading="lazy">
+
+      <p class="chassis-evaluation-sample__details">
+        <strong>Sample 1 — Run176</strong>
+        <span class="chassis-evaluation-sample__parameters">Thickness: 6.625 mm; negative Z force: −8,000 N; positive Z force: 8,000 N.</span>
+        <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.55%</b>; stress: <b>1.12%</b>; strain: <b>1.20%</b>.</span>
+      </p>
+    </section>
+
+    <section class="chassis-evaluation-sample">
+      <a href="{{ '/images/research/chassis-frame/results/run123.png' | relative_url }}">
+        <img class="chassis-evaluation-sample__plot"
+             src="{{ '/images/research/chassis-frame/results/run123.png' | relative_url }}"
+             alt="Run123 Relative L2 errors for displacement, stress and strain at 10 load steps"
+             loading="lazy">
+      </a>
+
+      <img src="{{ '/images/research/chassis-frame/stress_123.svg' | relative_url }}"
+           alt="Stress distribution for Run123"
+           style="width: 100%; height: auto; display: block;"
+           loading="lazy">
+
+      <p class="chassis-evaluation-sample__details">
+        <strong>Sample 2 — Run123</strong>
+        <span class="chassis-evaluation-sample__parameters">Thickness: 5.500 mm; negative Z force: −4,000 N; positive Z force: 6,000 N.</span>
+        <span class="chassis-evaluation-sample__metrics">Mean errors — displacement: <b>0.96%</b>; stress: <b>1.95%</b>; strain: <b>2.15%</b>.</span>
+      </p>
+    </section>
+
+  </div>
+
+  <figcaption>
+    Figure 2. Relative L₂ error profiles for two representative samples. The percentages shown below each sample are averaged over 10 load steps.
+  </figcaption>
+</figure>
 
 The mean prediction error was also evaluated across all test samples **at each load step**:
 
