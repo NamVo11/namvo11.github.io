@@ -216,10 +216,12 @@ Two representative test samples are presented below, corresponding to the lowest
              loading="lazy">
       </a>
 
-      <img src="{{ '/images/research/chassis-frame/stress_176.svg' | relative_url }}"
-           alt="Stress distribution for Run176"
-           style="width: 100%; height: auto; display: block;"
-           loading="lazy">
+      <a href="{{ '/images/research/chassis-frame/stress_176.svg' | relative_url }}">
+        <img src="{{ '/images/research/chassis-frame/stress_176.svg' | relative_url }}"
+             alt="Stress distribution for Run176"
+             style="width: 100%; height: auto; display: block;"
+             loading="lazy">
+      </a>
 
       <p class="chassis-evaluation-sample__details">
         <strong>Sample 1 — Run176</strong>
@@ -236,10 +238,12 @@ Two representative test samples are presented below, corresponding to the lowest
              loading="lazy">
       </a>
 
-      <img src="{{ '/images/research/chassis-frame/stress_123.png' | relative_url }}"
-           alt="Stress distribution for Run123"
-           style="width: 100%; height: auto; display: block;"
-           loading="lazy">
+      <a href="{{ '/images/research/chassis-frame/stress_123.png' | relative_url }}">
+        <img src="{{ '/images/research/chassis-frame/stress_123.png' | relative_url }}"
+             alt="Stress distribution for Run123"
+             style="width: 100%; height: auto; display: block;"
+             loading="lazy">
+      </a>
 
       <p class="chassis-evaluation-sample__details">
         <strong>Sample 2 — Run123</strong>
