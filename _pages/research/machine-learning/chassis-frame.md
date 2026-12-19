@@ -236,7 +236,7 @@ Two representative test samples are presented below, corresponding to the lowest
              loading="lazy">
       </a>
 
-      <img src="{{ '/images/research/chassis-frame/stress_123.svg' | relative_url }}"
+      <img src="{{ '/images/research/chassis-frame/stress_123.png' | relative_url }}"
            alt="Stress distribution for Run123"
            style="width: 100%; height: auto; display: block;"
            loading="lazy">
