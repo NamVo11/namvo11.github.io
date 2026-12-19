@@ -42,15 +42,15 @@ The neural network is trained using reference solutions obtained from numerical 
 
 Recent developments in neural operators have introduced transformer-based architectures capable of learning complex relationships between spatially distributed input and output fields.
 
-Transolver employs a **Physics-Attention** mechanism, in which input features are mapped into a reduced set of learned physical-state representations. Self-attention is performed over these representations, and the resulting information is projected back to the original mesh nodes. This process can be summarized as **Slice → Attention → Deslice**. By performing attention over a reduced number of latent representations instead of directly across all mesh nodes, the model enables efficient information exchange over large computational domains.
+Transolver [1] employs a **Physics-Attention** mechanism, in which input features are mapped into a reduced set of learned physical-state representations. Self-attention is performed over these representations, and the resulting information is projected back to the original mesh nodes. This process can be summarized as **Slice → Attention → Deslice**. By performing attention over a reduced number of latent representations instead of directly across all mesh nodes, the model enables efficient information exchange over large computational domains.
 
-GeoTransolver extends this concept by introducing **Geometry-Aware Latent Embeddings (GALE)**, which incorporate geometric information and global operating conditions into the attention mechanism. This helps preserve geometric and parameter-dependent context throughout the network [3]. Furthermore, the **Fast Low-rank Attention Routing Engine (FLARE)** provides an efficient attention mechanism designed to reduce computational and memory requirements while preserving global information exchange [2].
+GeoTransolver extends this concept by introducing **Geometry-Aware Latent Embeddings (GALE)**, which incorporate geometric information and global operating conditions into the attention mechanism. This helps preserve geometric and parameter-dependent context throughout the network [4]. Furthermore, the **Fast Low-rank Attention Routing Engine (FLARE)** provides an efficient attention mechanism designed to reduce computational and memory requirements while preserving global information exchange [3].
 
-For this benchmark, I use the open-source **NVIDIA PhysicsNeMo** framework and its GeoTransolver implementation [2, 3], with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
+For this benchmark, I use the open-source **NVIDIA PhysicsNeMo** framework and its GeoTransolver implementation [3, 4], with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
 
 ### One-Shot Prediction
 
-The one-shot approach predicts the complete sequence of structural responses in a **single forward pass**, directly mapping the initial configuration and input parameters to the response fields at all predefined evaluation steps [2].
+The one-shot approach predicts the complete sequence of structural responses in a **single forward pass**, directly mapping the initial configuration and input parameters to the response fields at all predefined evaluation steps [3].
 
 The prediction can be expressed as:
 
@@ -79,7 +79,7 @@ For each training sample, the model minimizes the **Mean Squared Error (MSE)** o
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted load steps, and response components, respectively. The notations <span class="research-math-inline" markdown="0">\(\tilde{(\cdot)}\)</span> and <span class="research-math-inline" markdown="0">\(\hat{(\cdot)}\)</span> denote normalized and predicted response quantities, respectively. Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations [2].
+Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted load steps, and response components, respectively. The notations <span class="research-math-inline" markdown="0">\(\tilde{(\cdot)}\)</span> and <span class="research-math-inline" markdown="0">\(\hat{(\cdot)}\)</span> denote normalized and predicted response quantities, respectively. Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations [3].
 
 ## Benchmark Configuration
 
@@ -330,9 +330,10 @@ All evaluated cases fall within the specified DoE parameter ranges; extrapolatio
 
 ## References
 
-1. M. A. Nabian, S. Chavare, D. Akhare, R. Ranade, R. Cherukuri, and S. Tadepalli (2025), **"Automotive Crash Dynamics Modeling Accelerated with Machine Learning."** [arXiv:2510.15201](https://arxiv.org/abs/2510.15201).
-2. D. Akhare, M. A. Nabian, C. Adams, S. Chavare, and S. Choudhry (2026), **"High-Fidelity Industrial Crash Dynamics Prediction via Geometry-Aware Operator Learning with Memory-Efficient Low-Rank Attention."** [arXiv:2605.27758](https://arxiv.org/abs/2605.27758).
-3. C. Adams, R. Ranade, R. Cherukuri, and S. Choudhry (2025), **"GeoTransolver: Learning Physics on Irregular Domains Using Multi-scale Geometry Aware Physics Attention Transformer."** [arXiv:2512.20399](https://arxiv.org/abs/2512.20399).
+1. H. Wu, H. Luo, H. Wang, J. Wang, and M. Long (2024), **"Transolver: A Fast Transformer Solver for PDEs on General Geometries."** [arXiv:2402.02366](https://arxiv.org/abs/2402.02366).
+2. M. A. Nabian, S. Chavare, D. Akhare, R. Ranade, R. Cherukuri, and S. Tadepalli (2025), **"Automotive Crash Dynamics Modeling Accelerated with Machine Learning."** [arXiv:2510.15201](https://arxiv.org/abs/2510.15201).
+3. D. Akhare, M. A. Nabian, C. Adams, S. Chavare, and S. Choudhry (2026), **"High-Fidelity Industrial Crash Dynamics Prediction via Geometry-Aware Operator Learning with Memory-Efficient Low-Rank Attention."** [arXiv:2605.27758](https://arxiv.org/abs/2605.27758).
+4. C. Adams, R. Ranade, R. Cherukuri, and S. Choudhry (2025), **"GeoTransolver: Learning Physics on Irregular Domains Using Multi-scale Geometry Aware Physics Attention Transformer."** [arXiv:2512.20399](https://arxiv.org/abs/2512.20399).
 
 ## Source Code
 
