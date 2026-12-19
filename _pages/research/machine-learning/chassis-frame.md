@@ -32,9 +32,9 @@ In a general structural analysis problem, the input and output can be expressed 
   <div style="border:1px solid #b8c2ce; border-radius:8px; padding:0.7rem 0.9rem; font-weight:600;">Structural Responses</div>
 </div>
 
-**Inputs** may include structural geometry, material properties, thickness distributions, boundary conditions, and applied loads.
+**Structural Inputs** may include structural geometry, material properties, thickness distributions, boundary conditions, and applied loads.
 
-**Outputs** may include displacement, stress, strain, and other response fields, potentially evaluated at multiple loading stages or time steps.
+**Structural Responses** may include displacement, stress, strain, and other response fields, potentially evaluated at multiple loading stages or time steps.
 
 The neural network is trained using reference solutions obtained from numerical simulations, such as finite element analysis (FEA), to approximate structural responses for new input conditions.
 
@@ -42,15 +42,11 @@ The neural network is trained using reference solutions obtained from numerical 
 
 Recent developments in neural operators have introduced transformer-based architectures capable of learning complex relationships between spatially distributed input and output fields.
 
-Transolver employs a **Physics-Attention** mechanism, in which input features are mapped into a reduced set of learned physical-state representations. Self-attention is performed over these representations, and the resulting information is projected back to the original mesh nodes.
+Transolver employs a **Physics-Attention** mechanism, in which input features are mapped into a reduced set of learned physical-state representations. Self-attention is performed over these representations, and the resulting information is projected back to the original mesh nodes. This process can be summarized as **Slice → Attention → Deslice**. By performing attention over a reduced number of latent representations instead of directly across all mesh nodes, the model enables efficient information exchange over large computational domains.
 
-This process can be summarized as **Slice → Attention → Deslice**. By performing attention over a reduced number of latent representations instead of directly across all mesh nodes, the model enables efficient information exchange over large computational domains.
+GeoTransolver extends this concept by introducing **Geometry-Aware Latent Embeddings (GALE)**, which incorporate geometric information and global operating conditions into the attention mechanism. This helps preserve geometric and parameter-dependent context throughout the network [3]. Furthermore, the **Fast Low-rank Attention Routing Engine (FLARE)** provides an efficient attention mechanism designed to reduce computational and memory requirements while preserving global information exchange [2].
 
-GeoTransolver extends this concept by introducing **Geometry-Aware Latent Embeddings (GALE)**, which incorporate geometric information and global operating conditions into the attention mechanism. This helps preserve geometric and parameter-dependent context throughout the network [3].
-
-Furthermore, the **Fast Low-rank Attention Routing Engine (FLARE)** provides an efficient attention mechanism designed to reduce computational and memory requirements while preserving global information exchange [2].
-
-For this benchmark, I use the open-source **NVIDIA PhysicsNeMo** framework and its GeoTransolver implementation [2, 3], with the **GALE–FLARE attention configuration** (`GALE_FA`). The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
+For this benchmark, I use the open-source **NVIDIA PhysicsNeMo** framework and its GeoTransolver implementation [2, 3], with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
 
 ### One-Shot Prediction
 
@@ -65,7 +61,7 @@ The prediction can be expressed as:
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(\mathbf s_0\)</span> represents the initial structural configuration, <span class="research-math-inline" markdown="0">\(\mathbf p\)</span> denotes the global design and loading parameters, and <span class="research-math-inline" markdown="0">\(\hat{\mathbf q}^{(t)}\)</span> represents the predicted structural response fields at load step <span class="research-math-inline" markdown="0">\(t\)</span>.
+Here, <span class="research-math-inline" markdown="0">\(\mathbf s_0\)</span> represents the initial structural configuration, <span class="research-math-inline" markdown="0">\(\mathbf p\)</span> denotes the global design features, and <span class="research-math-inline" markdown="0">\(\hat{\mathbf q}^{(t)}\)</span> represents the predicted structural response fields at load step <span class="research-math-inline" markdown="0">\(t\)</span>.
 
 For each training sample, the model minimizes the **Mean Squared Error (MSE)** over all nodes, response components, and predicted load steps:
 
@@ -83,13 +79,7 @@ For each training sample, the model minimizes the **Mean Squared Error (MSE)** o
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D=5\)</span> denote the numbers of nodes, predicted load steps, and response components (three displacement components, stress, and strain), respectively. The tilde denotes normalized response quantities, and the hat denotes predictions.
-
-Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations.
-
-The NVIDIA study [2] demonstrated that one-shot prediction offers a favorable balance between accuracy and computational efficiency, with lower training overhead than iterative prediction strategies in the investigated crash benchmarks. These findings motivate the strategy here but are not performance results of the present chassis benchmark.
-
-Whereas the NVIDIA crash studies predict transient responses, the current chassis application predicts **successive load steps of an implicit static analysis**.
+Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted load steps, and response components, respectively. The notations <span class="research-math-inline" markdown="0">\(\tilde{(\cdot)}\)</span> and <span class="research-math-inline" markdown="0">\(\hat{(\cdot)}\)</span> denote normalized and predicted response quantities, respectively. Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations [2].
 
 ## Benchmark Configuration
 
@@ -99,7 +89,14 @@ The benchmark considers an automotive chassis frame subjected to torsional loadi
 
 The finite element model consists of **34,316 nodes** and **33,012 shell elements**.
 
-![Chassis finite element model, boundary conditions, and applied loads]({{ '/images/research/chassis-frame/chassis-model.svg' | relative_url }})
+<figure style="width: 80%; margin: 0 auto;">
+  <img src="{{ '/images/research/chassis-frame/chassis_BC.svg' | relative_url }}"
+       alt="Chassis finite element model, boundary conditions, and applied loads"
+       style="width: 100%; height: auto; display: block;">
+  <figcaption style="text-align: center; margin-top: 8px;">
+    FE model and boundary conditions.
+  </figcaption>
+</figure>
 
 ### Dataset Generation
 
@@ -112,11 +109,7 @@ A full-factorial Design of Experiments (DoE) was constructed by varying the thic
 | Positive Z-direction force | 4,000 to 8,000 N | 5 |
 | **Total combinations** | | **225** |
 
-For each parameter combination, an **implicit nonlinear static analysis** was performed using **LS-DYNA**, with the applied loading divided into **10 load steps**, producing 11 output states including the initial configuration.
-
-The simulation results were subsequently converted from LS-DYNA D3Plot files into VTP format for neural network training and evaluation.
-
-The resulting dataset consists of **225 simulation cases**, divided into **215 training cases** and **10 held-out test cases**.
+For each parameter combination, an **implicit nonlinear static analysis** was performed using **LS-DYNA**, with the applied loading divided into **10 load steps**, producing 11 output states including the initial configuration. The simulation results were subsequently converted from LS-DYNA D3Plot files into VTP format for neural network training and evaluation. The resulting dataset consists of **225 simulation cases**, divided into **216 training cases** and **9 test cases**.
 
 ### Neural Network Configuration and Prediction Targets
 
@@ -145,9 +138,14 @@ The model is trained using **Mean Squared Error (MSE)** on normalized response f
 
 The model was trained for **1,000 epochs** using Mean Squared Error (MSE) loss on normalized structural response fields. The training loss decreased from approximately **2.05 × 10⁻¹** at the first epoch to **2.83 × 10⁻⁴** at the final epoch, with fluctuations during the later stages of training.
 
-![Training loss over 1,000 epochs]({{ '/images/research/chassis-frame/results/training-loss.png' | relative_url }})
-
-*Figure 1. Training MSE loss versus epoch.*
+<figure style="width: 80%; margin: 0 auto;">
+  <img src="{{ '/images/research/chassis-frame/results/training-loss.png' | relative_url }}"
+       alt="Training loss over 1,000 epochs"
+       style="width: 100%; height: auto; display: block;">
+  <figcaption style="text-align: center; margin-top: 8px; font-family: Arial, sans-serif; font-style: italic;">
+    Figure 1. Training MSE loss versus epoch.
+  </figcaption>
+</figure>
 
 ### Evaluation
 
