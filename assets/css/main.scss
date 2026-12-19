@@ -134,3 +134,13 @@
 @media (max-width: 480px) {
   .page__content .cv-languages { gap: .4em .7em; font-size: .9em; }
 }
+
+/* Default figure caption style. */
+.page__content figcaption {
+    text-align: center;
+    margin-top: 8px;
+    font-family: inherit;
+    font-style: italic;
+    font-size: 1em;
+    color: inherit;
+}
