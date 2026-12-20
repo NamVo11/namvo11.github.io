@@ -35,7 +35,7 @@ This research develops a numerical framework for multi-material topology optimiz
 
 ## Research Contributions
 
-- Extension of discrete material optimization (DMO) to transient viscoelastic topology optimization, enabling material selection independent of the order of candidate materials.
+- Extension of discrete material optimization (DMO) to transient viscoelastic topology optimization, reducing sensitivity to the ordering of candidate materials.
 - Derivation of transient adjoint sensitivities accounting for the history-dependent constitutive response of viscoelastic materials.
 - Numerical investigation of the influence of material properties, loading duration, and energy dissipation on optimal structural designs.
 
@@ -54,7 +54,7 @@ The generalized Maxwell model represents the time-dependent constitutive respons
 
 ### Multi-material interpolation
 
-DMO is combined with RAMP penalization to interpolate material properties and promote distinct material phases. Unlike the extended RAMP formulation investigated in this work, DMO avoids dependence on the order of candidate materials.
+The DMO formulation incorporates RAMP penalization to interpolate material properties and favor distinct material phases. Extended RAMP is used as a comparison method to examine the influence of candidate-material ordering.
 
 ### Transient dynamic analysis
 
@@ -62,7 +62,7 @@ The finite element method and Newmark's β method are used to evaluate the struc
 
 ### Sensitivity analysis and optimization
 
-The adjoint variable method accounts for stress history and time integration. The Method of Moving Asymptotes (MMA) updates the design variables under multiple material volume constraints. The investigated objectives is the **L2-norm of dynamic compliance**.
+The adjoint variable method accounts for the history-dependent viscoelastic response and time integration. The Method of Moving Asymptotes (MMA) updates the design variables subject to material volume fraction constraints. The cantilever examples minimize the **L2 norm of dynamic compliance**, while the building application considers different objectives described below.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/optimization-workflow.png"
@@ -75,18 +75,18 @@ The adjoint variable method accounts for stress history and time integration. Th
 
 ## Numerical Results
 
-### Multi-material design and scalability
+### Multi-material design examples
 
-The problem of a cantilever beam considers multiple material phases, including a void phase, with two different material arrangements in the interpolation scheme (Orders A and B). Topology optimization is performed using both the extended RAMP and DMO formulations at a haft-cycle sin loading with duration of 0.3 s. Compared with extended RAMP, DMO reduces undesired material mixing and produces clearly defined material regions for both material orders in the investigated examples.
+A cantilever beam is optimized with two viscoelastic material phases and a void phase. Orders A and B refer to two different orderings of the candidate materials in the interpolation scheme, rather than different spatial arrangements. Both extended RAMP and DMO are tested under a half-cycle sinusoidal load with a duration of 0.3 s. In these examples, DMO produces clearer material regions with less undesired mixing for both orderings.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/ramp-dmo-comparison.png"
     alt="Comparison of extended RAMP and DMO for two material orders under the same loading duration"
-    caption="Comparison of extended RAMP and DMO for Orders A and B at a haft-cycle sin loading with duration of 0.3 s."
+    caption="Comparison of extended RAMP and DMO for Orders A and B under a half-cycle sinusoidal load (0.3 s)."
     width="760px"
 %}
 
-With the DMO, the framework also accommodates five and eight candidate viscoelastic materials and three-dimensional design problems.
+The DMO-based approach is also applied to cantilevers with five and eight viscoelastic materials, as well as a three-dimensional cantilever with three viscoelastic materials.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/five-eight-materials.png"
@@ -97,15 +97,16 @@ With the DMO, the framework also accommodates five and eight candidate viscoelas
 
 {% include components/research-figure.html
     image="/images/research/multimaterial-3d.png"
-    alt="3D cantilver beam"
-    caption="3D cantilver beam."
+    alt="Optimized three-dimensional cantilever with three viscoelastic material phases, shown from two viewpoints"
+    caption="Optimized three-dimensional cantilever with three viscoelastic materials, shown from two viewpoints."
     width="70%"
 %}
 
+The three-dimensional example illustrates the application of the framework beyond planar material layouts.
 
 ### Influence of dynamic loading
 
-Next, we consider the above problem at a single-cycle sin loading with different durations. Under rapidly applied loads, material placement is strongly influenced by inertial effects, whereas under more gradual loading, stiffness enhancement becomes increasingly important. These results highlight the limitations of neglecting inertia in topology optimization under transient loading.
+In a related cantilever example, the duration of a single-cycle sinusoidal load is varied. Short loading durations increase the influence of inertia on the optimal layout, whereas longer durations favor stiffness-driven load paths. The resulting changes in topology illustrate the importance of transient effects when optimizing structures under dynamic loading.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/loading-duration.png"
@@ -114,14 +115,25 @@ Next, we consider the above problem at a single-cycle sin loading with different
     width="760px"
 %}
 
-### Lateral force-resisting systems of high-rise buildings
+### Vibration reduction with viscoelastic materials
 
-The proposed framework is applied to the design of lateral force-resisting systems in buildings subjected to seismic excitation. A four-story building model was considered, with a design domain comprising three viscoelastic material phases and a non-design domain consisting of an elastic material. Three optimization problems with volume fraction constraints and different objective functions were investigated: displacement minimization, energy dissipation maximization, and peak inter-story drift ratio minimization.
+A comparison between a viscoelastic–elastic design and an elastic-only design illustrates the role of material damping. The former shows a decaying displacement response, while the latter continues to oscillate over the time interval shown.
+
+{% include components/research-figure.html
+    image="/images/research/viscoelastic/vibration-reduction.png"
+    alt="Optimized viscoelastic–elastic and elastic-only designs with their displacement histories"
+    caption="Optimized material layouts and displacement histories for viscoelastic–elastic and elastic-only designs."
+    width="100%"
+%}
+
+### Seismic design of a four-story building
+
+The proposed framework is applied to the design of lateral force-resisting systems in a four-story building subjected to seismic excitation. The design domain comprises three viscoelastic material phases, while the non-design domain consists of an elastic material. Three optimization problems are investigated under material volume fraction constraints: displacement minimization, energy dissipation maximization, and peak inter-story drift ratio minimization.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/high_rise_building.png"
-    alt="Optimized lateral force-resisting layouts for three optimization objectives"
-    caption="High-rise building model"
+    alt="Four-story building structural model and applied acceleration history"
+    caption="Four-story building model and applied seismic acceleration history."
     width="600px"
 %}
 
@@ -205,20 +217,24 @@ The proposed framework is applied to the design of lateral force-resisting syste
 </figure>
 
 
-In the investigated cases, maximizing dissipated energy provides better displacement and damping performance, while minimizing peak inter-story drift ratio reduces peak drift. These results illustrate the trade-offs introduced by different design objectives.
+The three objectives produce different material layouts and structural responses. The displacement histories for the energy dissipation maximization and peak inter-story drift ratio minimization designs are compared below to illustrate their different floor-wise motions.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/building-drift1.png"
-    alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives"
-    caption="Inter-story drift ratio histories  obtained by energy dissipation maximization."
-    width="60%"
+    alt="Floor displacement histories for the energy dissipation maximization design"
+    caption="Floor displacement histories for the energy dissipation maximization design."
+    width="85%"
 %}
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/building-drift2.png"
-    alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives"
-    caption="Inter-story drift ratio histories obtained by peak drift minimization."
-    width="60%"
+    alt="Floor displacement histories for the peak inter-story drift ratio minimization design"
+    caption="Floor displacement histories for the peak inter-story drift ratio minimization design."
+    width="85%"
 %}
 
-The optimized structure obtained through energy dissipation maximization exhibits pronounced differences in displacement responses among floors, whereas the structure optimized for peak inter-story drift ratio minimization shows more uniform floor-wise displacement responses, indicating smaller relative displacements between adjacent floors.
+The energy dissipation maximization design exhibits pronounced differences in displacement responses among floors. By contrast, the peak inter-story drift ratio minimization design shows more closely aligned floor displacement histories, indicating reduced relative motion between adjacent floors in these examples.
+
+### Key findings
+
+The examples highlight how candidate-material interpolation, loading duration, and the choice of objective function influence optimized layouts and dynamic responses. They also illustrate the potential of distributing viscoelastic materials to attenuate vibrations and tailor seismic response.
