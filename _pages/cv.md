@@ -7,6 +7,8 @@ redirect_from:
   - /resume
 ---
 
+<p class="cv-download"><a class="btn btn--primary" href="{{ '/files/Vo_Trong_Nam_CV.pdf' | relative_url }}" download="Vo_Trong_Nam_CV.pdf">Download CV (PDF)</a></p>
+
 <h2 class="home-section-heading" id="profile">Profile</h2>
 
 {{ site.data.profile.intro | escape }}
