@@ -39,15 +39,41 @@ async function main() {
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 
-    // The CV content and its styles are local. External assets are not needed for printing.
-    await page.route('**/*', (route) => {
+    // Jekyll renders stylesheet URLs against the public domain. Serve those
+    // same-site assets from _site so the offline PDF gets the REAL web styles.
+    // External CDN resources remain blocked for reproducibility.
+    const publicOrigin = new URL(publicSite).origin;
+    const mimeTypes = {
+      '.css': 'text/css', '.js': 'application/javascript', '.svg': 'image/svg+xml',
+      '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+      '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2'
+    };
+    await page.route('**/*', async (route) => {
       const url = new URL(route.request().url());
       if (url.hostname === '127.0.0.1') return route.continue();
-      return route.abort();
+      if (url.origin !== publicOrigin) return route.abort();
+
+      const localAsset = path.resolve(site, '.' + decodeURIComponent(url.pathname));
+      if (!localAsset.startsWith(site + path.sep)) return route.abort();
+      try {
+        const body = await fs.readFile(localAsset);
+        await route.fulfill({
+          status: 200,
+          body,
+          contentType: mimeTypes[path.extname(localAsset).toLowerCase()] || 'application/octet-stream'
+        });
+      } catch (_) {
+        await route.abort();
+      }
     });
 
-    await page.goto(localURL, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.goto(localURL, { waitUntil: 'load', timeout: 45000 });
     await page.locator('.page__content #profile').waitFor({ timeout: 10000 });
+    const styledEducation = await page.evaluate(() => {
+      const entry = document.querySelector('.page__content .home-history__entry');
+      return entry && getComputedStyle(entry).display === 'grid';
+    });
+    if (!styledEducation) throw new Error('CV stylesheet failed to load; PDF would lose web formatting');
 
     // Links embedded in PDFs must resolve on the public site, not 127.0.0.1.
     const links = await page.evaluate((siteURL) => {
@@ -101,7 +127,17 @@ async function main() {
       '  .page__content .cv-skills .cv-entry { margin-bottom: 5pt !important; }',
       '  .page__content .cv-languages { margin: 4pt 0 8pt !important; }',
       '  .page__content .home-history__entry, .page__content .cv-entry, .page__content .cv-subentry, .page__content .cv-publications > li { break-inside: avoid-page !important; page-break-inside: avoid !important; }',
-      '  .page__content .home-history__icon { display: none !important; }',
+      '  /* Match the Education hierarchy used on the website, scaled for A4. */',
+      '  .page__content .home-history { margin: 5pt 0 11pt !important; }',
+      '  .page__content .home-history__entry { display: grid !important; grid-template-columns: 15pt minmax(0,1fr) !important; column-gap: 7pt !important; align-items: start !important; margin: 0 !important; padding: 0 !important; break-inside: avoid-page !important; page-break-inside: avoid !important; }',
+      '  .page__content .home-history__entry + .home-history__entry { margin-top: 11pt !important; padding-top: 8pt !important; border-top: 1px solid #dce4ed !important; }',
+      '  .page__content .home-history__icon { display: block !important; width: 12pt !important; height: 12pt !important; max-width: 12pt !important; max-height: 12pt !important; margin-top: 2pt !important; color: #385f81 !important; }',
+      '  .page__content .home-history__body { min-width: 0 !important; }',
+      '  .page__content .home-history__organization { font-size: 10pt !important; line-height: 1.3 !important; font-weight: 700 !important; margin: 0 0 3pt !important; }',
+      '  .page__content .home-history__detail { font-size: 9.25pt !important; line-height: 1.3 !important; margin: 0 0 2pt !important; }',
+      '  .page__content .home-history__degree { margin: 6pt 0 0 !important; }',
+      '  .page__content .home-history__qualification { font-size: 9.4pt !important; line-height: 1.25 !important; font-weight: 600 !important; }',
+      '  .page__content .home-history__date { font-size: 8.25pt !important; line-height: 1.3 !important; margin: 1pt 0 0 !important; color: #566474 !important; }',
       '  a, a:visited { color: #225881 !important; text-decoration: none !important; }',
       '  * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }',
       '}',
@@ -109,6 +145,8 @@ async function main() {
 
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => document.fonts.ready);
+    // Some theme elements animate into view. Allow them to settle before printing.
+    await page.waitForTimeout(1100);
     await fs.mkdir(path.dirname(output), { recursive: true });
     const bytes = await page.pdf({
       path: output,
