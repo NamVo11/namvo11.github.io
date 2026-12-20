@@ -61,6 +61,7 @@ The adjoint variable method accounts for stress history and time integration. Th
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/optimization-workflow.png"
+    version="68516dc"
     alt="Optimization workflow from initialization and filtering through transient analysis, sensitivity analysis and MMA updates"
     caption="Multi-material topology optimization workflow."
     width="80%"
