@@ -11,13 +11,35 @@ My research focuses on computational solid mechanics and topology optimization, 
 
 Development of multi-material topology optimization methods for structures undergoing transient dynamic loading. The research focuses on optimizing the spatial distribution of viscoelastic materials to improve structural dynamic performance.
 
-<div style="width: 60%; margin: 0 auto;">
-{% include components/research-cover.html
-    url="/research/multimaterial-to/"
-    image="/images/research/multimaterial-3d.png"
-    fallback="/images/research/multimaterial-to.svg"
-    alt="Optimized three-dimensional multi-material cantilever, shown from two viewpoints"
-%}
+<div style="width: clamp(280px, 60%, 760px); max-width: 100%; margin: 0 auto;">
+  <div class="building-designs-item">
+
+    <!-- Optimized topology -->
+    <a href="{{ '/research/multimaterial-to/' | relative_url }}"
+       style="display: block; width: 100%; text-align: center;"
+       aria-label="View multi-material topology optimization research">
+      <img
+        src="{{ '/images/research/viscoelastic/optimized_building3.png' | relative_url }}"
+        alt="Optimized building for peak inter-story drift ratio minimization"
+        style="width: 57%; height: auto; margin: 0 auto;"
+        loading="lazy">
+    </a>
+
+    <!-- Structural response animation -->
+    <a href="{{ '/research/multimaterial-to/' | relative_url }}"
+       style="display: block; width: 100%; text-align: center;"
+       aria-label="View multi-material topology optimization research">
+      <video
+        autoplay muted loop playsinline preload="metadata"
+        style="width: 92%; height: auto; margin: 0 auto; pointer-events: none;"
+        aria-label="Structural response animation for peak inter-story drift ratio minimization">
+        <source
+          src="{{ '/images/research/viscoelastic/anim3.mp4' | relative_url }}"
+          type="video/mp4">
+      </video>
+    </a>
+
+  </div>
 </div>
 
 [Paper](https://doi.org/10.1016/j.finel.2026.104556)
