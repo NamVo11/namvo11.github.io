@@ -27,5 +27,5 @@
   <table><thead><tr><th>Component</th>{% for row in chart.rows %}<th>{{ row.label | escape }}</th>{% endfor %}</tr></thead><tbody>
   {% for series in chart.series %}{% assign idx = forloop.index0 %}<tr><td>{{ series.label | escape }}</td>{% for row in chart.rows %}<td>{{ row.values[idx] }}</td>{% endfor %}</tr>{% endfor %}
   </tbody></table></details>
-  <figcaption>All bars use a common absolute time scale; segment labels are hours.</figcaption>
+  <figcaption></figcaption>
 </figure>

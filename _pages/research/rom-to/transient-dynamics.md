@@ -18,14 +18,15 @@ research_tools:
   - "Intel MKL/PARDISO"
   - "OpenMP"
 ---
-
+<!--
 {% assign rom = site.data.research.rom_transient %}
 
 {% include components/research-metrics.html items=rom.summary %}
+-->
 
 ## Overview & Motivation
 
-Transient dynamic topology optimization requires repeated structural and sensitivity analyses over numerous time steps and optimization iterations. The computational cost becomes particularly significant for large-scale finite element models.
+Transient dynamic topology optimization requires repeated structural and sensitivity analyses over numerous time steps and optimization iterations. The repeated solution of large-scale linear systems constitutes a major computational bottleneck, making the computational cost particularly significant for large-scale finite element models.
 
 {% include components/research-figure.html
     image="/images/research/rom-transient/motivation.svg"
@@ -117,7 +118,7 @@ The combined strategy retains previously acquired information while adapting to 
 
 ### Efficient numerical implementation
 
-For a fixed design within each optimization iteration, the initial and effective system matrices can each be factorized once when first needed and reused for subsequent time steps and, where applicable, adjoint sensitivity solves. This avoids redundant matrix factorizations and reduces computational cost.
+For a fixed design within each optimization iteration, the initial and effective system matrices can each be factorized once and reused for subsequent time steps and adjoint sensitivity solves. This avoids redundant matrix factorizations and reduces computational cost.
 
 ## Numerical Results
 
@@ -138,7 +139,7 @@ A two-dimensional cantilever beam is considered under excitation frequencies of 
 
 {% include components/research-acceptance.html
     chart=rom.fom_ratio
-    caption="Full-order and accepted reduced-order solve ratios at 125 Hz for the three offline basis configurations (100% per bar)."
+    caption="Full-order and accepted reduced-order solve ratios at 125 Hz for the three offline basis configurations."
 %}
 
 {% include components/research-chart.html
@@ -208,7 +209,7 @@ The optimized topology obtained using ROM5 agrees closely with the original FOM 
 
 {% include components/research-acceptance.html
     items=rom.acceptance
-    caption="Full-order and accepted reduced-order solve ratios for the primal and adjoint analyses of the three-dimensional bracket (100% per bar)."
+    caption="Full-order and accepted reduced-order solve ratios for the primal and adjoint analyses of the three-dimensional bracket."
 %}
 
 {% include components/research-figure.html
