@@ -21,7 +21,7 @@ Development of multi-material topology optimization methods for structures under
       <img
         src="{{ '/images/research/viscoelastic/optimized_building3.png' | relative_url }}"
         alt="Optimized building for peak inter-story drift ratio minimization"
-        style="width: 57%; height: auto; margin: 0 auto;"
+        style="width: 35%; height: auto; margin: 0 auto;"
         loading="lazy">
     </a>
 
@@ -31,7 +31,7 @@ Development of multi-material topology optimization methods for structures under
        aria-label="View multi-material topology optimization research">
       <video
         autoplay muted loop playsinline preload="metadata"
-        style="width: 92%; height: auto; margin: 0 auto; pointer-events: none;"
+        style="width: 58%; height: auto; margin: 0 auto; pointer-events: none;"
         aria-label="Structural response animation for peak inter-story drift ratio minimization">
         <source
           src="{{ '/images/research/viscoelastic/anim3.mp4' | relative_url }}"
