@@ -50,6 +50,16 @@ mesh:
     - {label: "30,000 elements", values: [2.05]}
     - {label: "120,000 elements", values: [1.83]}
     - {label: "270,000 elements", values: [1.71]}
+mesh_fom_ratio:
+  title: "Full-order solve ratio across mesh resolutions (125 Hz, ROM5)"
+  series:
+    - {label: "Primal"}
+    - {label: "Adjoint"}
+  rows:
+    - {label: "300 × 100", values: [5.69, 5.44]}
+    - {label: "600 × 200", values: [7.48, 6.82]}
+    - {label: "900 × 300", values: [8.13, 7.59]}
+
 mesh_accuracy:
   - {mesh: "300 × 100 (125 Hz)", objective: "0.19%", density: "8.57%"}
   - {mesh: "600 × 200", objective: "1.13%", density: "6.59%"}
