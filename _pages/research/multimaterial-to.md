@@ -115,16 +115,6 @@ In a related cantilever example, the duration of a single-cycle sinusoidal load 
     width="760px"
 %}
 
-### Vibration reduction with viscoelastic materials
-
-A comparison between a viscoelastic–elastic design and an elastic-only design illustrates the role of material damping. The former shows a decaying displacement response, while the latter continues to oscillate over the time interval shown.
-
-{% include components/research-figure.html
-    image="/images/research/viscoelastic/vibration-reduction.png"
-    alt="Optimized viscoelastic–elastic and elastic-only designs with their displacement histories"
-    caption="Optimized material layouts and displacement histories for viscoelastic–elastic and elastic-only designs."
-    width="100%"
-%}
 
 ### Seismic design of a four-story building
 
