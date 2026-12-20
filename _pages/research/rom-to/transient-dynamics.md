@@ -16,7 +16,6 @@ research_skills:
   - "Projection-based reduced-order modeling (POD and incremental SVD)"
   - "Large-scale sparse linear algebra and numerical solver development"
   - "Parallel computing and computational performance optimization"
-  - "Numerical accuracy assessment and performance benchmarking"
 research_tools:
   - "C++"
   - "Eigen"
@@ -40,18 +39,13 @@ This research develops an adaptive reduced-order modeling (ROM) framework that c
 
 - Development of a combined offline–online reduced basis update strategy to accommodate temporal response variations and structural changes during topology optimization.
 - Independent integration of ROM into primal and adjoint analyses with residual-based adaptive basis enrichment.
-- Efficient ROM/FOM implementation through conditional matrix factorization and reuse of system matrices.
 - Investigation of the relationship between reduced basis rank, solution accuracy, model size, and computational efficiency.
 
 ## Methodology
 
 ### Projection-based reduced-order modeling
 
-The full-order linear system is approximated in a lower-dimensional subspace using Galerkin projection. The reduced basis is constructed from previously computed solutions, allowing a much smaller system to be solved.
-
-**Reduced basis**
-
-The reduced basis <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Φ</mi><mo>=</mo><mo>[</mo><msub><mi mathvariant="bold">φ</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi mathvariant="bold">φ</mi><mi>r</mi></msub><mo>]</mo><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>N</mi><mo>×</mo><mi>r</mi></mrow></msup></mrow></math>, with <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>≪</mo><mi>N</mi></mrow></math>, consists of basis vectors representing dominant patterns of previously computed full-order solutions. Each vector <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="bold">φ</mi><mi>i</mi></msub></math> is a full-order vector, while the reduced coordinates <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">θ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>r</mi></msup></mrow></math> provide the coefficients for approximating the solution. In this work, the basis is constructed using POD and enriched through incremental SVD.
+The full-order linear system is approximated in a lower-dimensional subspace using Galerkin projection. The reduced basis <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Φ</mi><mo>=</mo><mo>[</mo><msub><mi mathvariant="bold">φ</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi mathvariant="bold">φ</mi><mi>r</mi></msub><mo>]</mo><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>N</mi><mo>×</mo><mi>r</mi></mrow></msup></mrow></math>, with <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>≪</mo><mi>N</mi></mrow></math>, consists of basis vectors representing dominant patterns of previously computed full-order solutions. Each vector <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="bold">φ</mi><mi>i</mi></msub></math> is a full-order vector, while the reduced coordinates <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">θ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>r</mi></msup></mrow></math> provide the coefficients for approximating the solution. In this work, the basis is constructed using POD and enriched through incremental SVD.
 
 {% include components/research-diagram.html
     image="/images/research/rom-transient/galerkin-projection.svg"
@@ -62,6 +56,7 @@ The reduced basis <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Φ<
     max_width="760px"
 %}
 
+<!--
 <div class="research-visual research-rank" data-rom-rank>
   <div class="research-visual__title">Explore the reduced system dimension</div>
   <div class="research-rank__line"><label for="rom-rank">Reduced basis rank</label><strong data-rank-value>20</strong></div>
@@ -77,40 +72,54 @@ The reduced basis <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Φ<
   </div>
   <div class="research-note">Illustrative dimensional comparison, not a prediction of computational speed-up or memory savings.</div>
 </div>
+-->
 
-### Integration into primal and adjoint analyses
+### ROM/FOM solution procedure in topology optimization
 
 The same ROM/FOM solution procedure is independently applied to the primal and adjoint systems using separate reduced bases. A relative residual indicator evaluates each reduced solution. If the prescribed criterion is not satisfied, the full-order solution is computed and incorporated into the reduced basis before continuing the time integration.
 
-{% include components/research-diagram.html image="/images/research/rom-transient/rom-fom.svg" alt="Residual decision determines acceptance of a reduced solution or full-order solve and incremental basis update" caption="Residual-based adaptive ROM/FOM solution procedure." width=680 height=320 %}
+{% include components/research-figure.html
+    image="/images/research/rom-transient/rom-fom1.svg"
+    alt="Residual decision determines acceptance of a reduced solution or full-order solve and incremental basis update"
+    caption="Residual-based adaptive ROM/FOM solution procedure."
+    width="50%"
+%}
 
-<div style="text-align:center;font-family:serif;font-size:1.05em;margin:1em 0;">e<sub>ROM</sub> = ‖Aỹ − b‖<sub>2</sub> / ‖b‖<sub>2</sub></div>
+<!--
+<div style="text-align:center; font-family:serif; font-size:1.05em; margin:1em 0;">
+  e<sub>ROM</sub> =
+  <span style="display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center;">
+    <span style="border-bottom:1px solid currentColor; padding:0 5px;">
+      ‖<strong>Aỹ</strong> − <strong>b</strong>‖<sub>2</sub>
+    </span>
+    <span style="padding:0 5px;">
+      ‖<strong>b</strong>‖<sub>2</sub>
+    </span>
+  </span>
+</div>
+-->
 
 ### Combined offline–online basis update strategy
 
-The proposed strategy addresses changes in structural properties between optimization iterations and variations in the transient response within each iteration.
+The proposed strategy addresses changes in structural properties between optimization iterations and variations in the transient response within each iteration. it includes:
 
-**Offline basis construction:** Proper Orthogonal Decomposition (POD) is performed between consecutive optimization iterations using the entire preceding solution trajectory, including accepted ROM and FOM solutions.
+- **Offline basis construction:** Proper Orthogonal Decomposition (POD) is performed between consecutive optimization iterations using the entire preceding solution trajectory, including accepted ROM and FOM solutions.
 
-**Online basis enrichment:** During the current transient analysis, the inherited basis is adaptively enriched through incremental singular value decomposition (ISVD) whenever an additional full-order solution is required.
-
-{% include components/research-diagram.html image="/images/research/rom-transient/basis-update.svg" alt="Time-step trajectories linked by offline POD with online incremental SVD at selected full-order solves" caption="Combined offline–online basis update strategy. Solve locations are illustrative." width=680 height=340 %}
+- **Online basis enrichment:** Initialized as the offline basis constructed at the preceding optimization itertion. During the current transient analysis, the basis is adaptively enriched through incremental singular value decomposition (ISVD) whenever an additional full-order solution is required.
 
 The combined strategy retains previously acquired information while adapting to newly encountered structural responses, without a separate pre-training stage.
 
+{% include components/research-diagram.html image="/images/research/rom-transient/basis-update1.svg" alt="Time-step trajectories linked by offline POD with online incremental SVD at selected full-order solves" caption="Combined offline–online basis update strategy." width=680 height=340 %}
+
 ### Efficient numerical implementation
 
-To achieve practical computational savings, the ROM/FOM procedure is integrated with an efficient sparse direct solver.
-
-- **Conditional factorization:** Factorize full-order matrices only when the corresponding FOM solve is required.
-- **Factorization reuse:** Reuse available factorizations across time steps and between primal and adjoint analyses when applicable.
-- **Reduced matrix reuse:** Avoid repeated system matrix projections while the reduced basis and system matrix remain unchanged.
+For linear elastic problems, the system matrix remains unchanged throughout the time steps, allowing its factorization to be performed only once and reused for subsequent time steps and adjoint sensitivity analysis, thereby avoiding redundant matrix factorizations and significantly reducing computational cost.
 
 ## Numerical Results
 
 ### Influence of offline basis rank
 
-A two-dimensional cantilever beam is subjected to different excitation frequencies. The objective is to minimize the L2-norm of dynamic compliance under a material volume constraint. Three ROM configurations (ROM0, ROM5 and ROM10) use offline ranks of 0, 5 and 10 with the same maximum basis rank.
+A two-dimensional cantilever beam subjected to different excitation frequencies 20 Hz and 125 Hz is considered. The objective is to minimize the L2-norm of dynamic compliance under a material volume constraint of 0.4. Three ROM configurations (ROM0, ROM5 and ROM10) use offline ranks of 0, 5 and 10 with the same maximum basis rank of 20.
 
 {% include components/research-metrics.html items=rom.cantilever %}
 
@@ -130,23 +139,25 @@ At 20 Hz, the transient responses are effectively represented even without an of
 
 ### Influence of model size and computational cost
 
-Finer meshes are used to examine the computational efficiency of the framework. Although ROM reduces primal and adjoint solution times, the overall speed-up also depends on the cost of matrix factorization, projection, and basis updates.
-
+For the frequency of 125 Hz, finer meshes are used to examine the computational efficiency of the framework. Although ROM reduces primal and adjoint solution times, the overall speed-up also depends on the cost of matrix factorization, projection, and basis updates.
+For larger models, rejected ROM solves incur greater relative computational overhead. Higher ROM acceptance rates therefore become increasingly important for achieving computational savings. 
 {% include components/research-chart.html chart=rom.mesh caption="The overall speed-up decreases with mesh refinement in these examples." %}
+
+The absolute objective difference	and mean absolute density difference are shown in the following table.
 
 | Mesh | Absolute objective difference | Mean absolute density difference |
 | --- | ---: | ---: |
 {% for item in rom.mesh_accuracy %}| {{ item.mesh }} | {{ item.objective }} | {{ item.density }} |
 {% endfor %}
 
+<!--
 {% include components/research-figure.html
     image="/images/research/rom-transient/solve-cost.png"
     alt="Relative costs of accepted and rejected ROM solves for three mesh resolutions"
     caption="Computational cost of accepted and rejected ROM solves relative to an original FOM solve."
     width="500px"
 %}
-
-For larger models, rejected ROM solves incur greater relative computational overhead. Higher ROM acceptance rates therefore become increasingly important for achieving computational savings. Different material distributions may also correspond to local optima with comparable objective values.
+-->
 
 ## Large-Scale Computational Performance
 
