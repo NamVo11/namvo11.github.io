@@ -51,7 +51,12 @@ Finite element analyses were conducted to evaluate the structural strength of ve
 
 Finite element models were used to assess and improve chassis frame designs by evaluating stress distributions under loads obtained from the MBD simulations.
 
-{% include components/research-figure.html image="/images/work-experience/Chassis_analysis.gif" alt="Finite element stress contour of a vehicle chassis frame." caption="Structural analysis of a bus chassis frame." %}
+{% include components/research-figure.html
+    image="/images/work-experience/Chassis_analysis.gif"
+    alt="Finite element stress contour of a vehicle chassis frame."
+    caption="Structural analysis of a bus chassis frame."
+    width="760px"
+%}
 
 #### Mechanical Mechanism Strength Analysis
 
