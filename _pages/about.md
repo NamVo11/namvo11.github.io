@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-**Solid Mechanics · Topology Optimization**
+**Computational Solid Mechanics · Topology Optimization**
 
 {{ site.data.profile.intro | escape }}
 
@@ -19,10 +19,10 @@ Expected graduation: {{ site.data.profile.expected_graduation | escape }}
 <h2 class="home-section-heading">Research Interests</h2>
 
 <ul class="home-interests">
-  <li><svg class="home-interests__icon" width="14" height="14" style="width:14px;height:14px;max-width:14px;max-height:14px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Solid Mechanics</span></li>
+  <li><svg class="home-interests__icon" width="14" height="14" style="width:14px;height:14px;max-width:14px;max-height:14px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Computational Solid Mechanics</span></li>
   <li><svg class="home-interests__icon" width="14" height="14" style="width:14px;height:14px;max-width:14px;max-height:14px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Topology Optimization</span></li>
   <li><svg class="home-interests__icon" width="14" height="14" style="width:14px;height:14px;max-width:14px;max-height:14px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Reduced-Order Modeling</span></li>
-  <li><svg class="home-interests__icon" width="14" height="14" style="width:14px;height:14px;max-width:14px;max-height:14px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Machine Learning for Structural Mechanics</span></li>
+  <li><svg class="home-interests__icon" width="14" height="14" style="width:14px;height:14px;max-width:14px;max-height:14px;flex:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg><span>Machine Learning for Computational Mechanics</span></li>
 </ul>
 <div class="home-interests__link"><a href="{{ '/research/' | relative_url }}">Explore my research →</a></div>
 
