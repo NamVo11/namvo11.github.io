@@ -124,7 +124,7 @@ For a fixed design within each optimization iteration, the initial and effective
 
 ### Influence of offline basis rank
 
-A two-dimensional cantilever beam discretized with a 300 × 100 mesh (30,000 finite elements) is considered under excitation frequencies of 20 and 125 Hz. The objective is to minimize the L2-norm of dynamic compliance under a material volume constraint of 0.4. Three ROM configurations (ROM0, ROM5 and ROM10) use offline ranks of 0, 5 and 10 with the same maximum basis rank of 20.
+A two-dimensional cantilever beam discretized with a 300 × 100 mesh is considered under excitation frequencies of 20 and 125 Hz. The objective is to minimize the L2-norm of dynamic compliance under a material volume constraint of 0.4. Three ROM configurations (ROM0, ROM5 and ROM10) use offline ranks of 0, 5 and 10 with the same maximum basis rank of 20.
 
 {% include components/research-metrics.html items=rom.cantilever %}
 
