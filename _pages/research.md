@@ -26,12 +26,12 @@ Development of multi-material topology optimization methods for structures under
 
 Development of reduced-order modeling techniques to improve the computational efficiency of large-scale topology optimization. The research focuses on adaptive model reduction and hyper-reduction strategies for transient dynamic and geometrically nonlinear problems.
 
-<figure style="width: 100%; margin: 0 auto;">
-  <a href="{{ '/research/rom-to/' | relative_url }}">
-    <img src="{{ '/images/research/rom-bracket.png' | relative_url }}"
-         style="width: 100%; height: auto; display: block;">
-  </a>
-</figure>
+{% include components/research-figure.html
+    image="/images/research/rom-bracket.png"
+    alt="Optimized three-dimensional bracket"
+    width="100%"
+    link="/research/rom-to/"
+%}
 
 Paper (under review)
 
@@ -39,12 +39,11 @@ Paper (under review)
 
 Exploring data-driven surrogate models for structural mechanics, with an emphasis on neural operators for predicting displacement, stress, and strain fields in structural analyses.
 
-<figure style="width: 80%; margin: 0 auto;">
-  <a href="{{ '/research/machine-learning/' | relative_url }}">
-    <img src="{{ '/images/research/chassis-frame/stress_176.png' | relative_url }}"
-         alt="Chassis-frame finite element model"
-         style="width: 100%; height: auto; display: block;">
-  </a>
-</figure>
+{% include components/research-figure.html
+    image="/images/research/chassis-frame/stress_176.png"
+    alt="Chassis-frame finite element stress visualization"
+    width="80%"
+    link="/research/machine-learning/"
+%}
 
 
