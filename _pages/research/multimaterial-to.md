@@ -92,7 +92,7 @@ Here, <span class="research-math-inline" markdown="0">\(b=0\)</span> denotes the
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(\rho_b^e\)</span> is the physical density before RAMP penalization and <span class="research-math-inline" markdown="0">\(q\)</span> is the penalty parameter. Extended RAMP is used as a comparison method to examine the influence of candidate-material ordering.
+Here, <span class="research-math-inline" markdown="0">\(\rho_b^e\)</span> is the physical density before RAMP penalization and <span class="research-math-inline" markdown="0">\(q\)</span> is the penalty parameter. Extended RAMP <span class="research-citation">[<a href="#ref-4">4</a>]</span> is used as a comparison method to examine the influence of candidate-material ordering.
 
 ### Transient dynamic analysis
 
@@ -305,4 +305,5 @@ The examples highlight how candidate-material interpolation, loading duration, a
   <li id="ref-1">M. Stolpe and K. Svanberg (2001), <strong>"An alternative interpolation scheme for minimum compliance topology optimization."</strong> <em>Structural and Multidisciplinary Optimization</em>, 22, 116–124. <a href="https://doi.org/10.1007/s001580100129">DOI: 10.1007/s001580100129</a>.</li>
   <li id="ref-2">J. Stegmann and E. Lund (2005), <strong>"Discrete material optimization of general composite shell structures."</strong> <em>International Journal for Numerical Methods in Engineering</em>, 62(14), 2009–2027. <a href="https://doi.org/10.1002/nme.1259">DOI: 10.1002/nme.1259</a>.</li>
   <li id="ref-3">N. M. Newmark (1959), <strong>"A method of computation for structural dynamics."</strong> <em>Journal of the Engineering Mechanics Division</em>, 85(3), 67–94. <a href="https://doi.org/10.1061/JMCEA3.0000098">DOI: 10.1061/JMCEA3.0000098</a>.</li>
+  <li id="ref-4">T. Gao and W. Zhang (2010), <strong>"Topology optimization involving thermo-elastic stress loads."</strong> <em>Structural and Multidisciplinary Optimization</em>, 42, 725–738. <a href="https://doi.org/10.1007/s00158-010-0527-5">DOI: 10.1007/s00158-010-0527-5</a>.</li>
 </ol>
