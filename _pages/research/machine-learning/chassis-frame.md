@@ -87,12 +87,12 @@ The benchmark considers an automotive chassis frame subjected to torsional loadi
 
 The finite element model consists of **33,738 nodes** and **32,738 shell elements**.
 
-<figure style="width: 80%; margin: 0 auto;">
-  <img src="{{ '/images/research/chassis-frame/chassis_BC.svg' | relative_url }}"
-       alt="Chassis finite element model, boundary conditions, and applied loads"
-       style="width: 100%; height: auto; display: block;">
-  <figcaption>Figure 1. FE model and boundary conditions.</figcaption>
-</figure>
+{% include components/research-figure.html
+   image="/images/research/chassis-frame/chassis_BC.svg"
+   alt="Chassis finite element model, boundary conditions, and applied loads"
+   caption="Figure 1. FE model and boundary conditions."
+   width="80%"
+%}
 
 ### Dataset Generation
 
@@ -132,12 +132,12 @@ The model is trained using **Mean Squared Error (MSE)** on normalized response f
 
 The training loss decreased from approximately **2.05 × 10⁻¹** at the first epoch to **2.83 × 10⁻⁴** at the final epoch, with fluctuations during the later stages of training.
 
-<figure style="width: 80%; margin: 0 auto;">
-  <img src="{{ '/images/research/chassis-frame/results/training-loss.png' | relative_url }}"
-       alt="Training loss over 1,000 epochs"
-       style="width: 100%; height: auto; display: block;">
-  <figcaption>Figure 2. Training MSE loss versus epoch.</figcaption>
-</figure>
+{% include components/research-figure.html
+   image="/images/research/chassis-frame/results/training-loss.png"
+   alt="Training loss over 1,000 epochs"
+   caption="Figure 2. Training MSE loss versus epoch."
+   width="80%"
+%}
 
 ### Evaluation
 
@@ -263,12 +263,12 @@ The mean prediction error was also evaluated across all test samples at each loa
 
 where <span class="research-math-inline" markdown="0">\(M=9\)</span> is the number of evaluated test samples.
 
-<figure style="width: 80%; margin: 0 auto;">
-  <img src="{{ '/images/research/chassis-frame/results/mean-over-sample.png' | relative_url }}"
-       alt="Mean Relative L2 Error over samples at each load step"
-       style="width: 100%; height: auto; display: block;">
-  <figcaption>Figure 4. Mean Relative L₂ Error across the nine samples at each load step.</figcaption>
-</figure>
+{% include components/research-figure.html
+   image="/images/research/chassis-frame/results/mean-over-sample.png"
+   alt="Mean Relative L2 Error over samples at each load step"
+   caption="Figure 4. Mean Relative L₂ Error across the nine samples at each load step."
+   width="80%"
+%}
 
 The mean displacement error decreases from **1.25%** at load step 1 to **0.56%** at load step 10. The mean von Mises stress error similarly decreases from **2.39%** to **1.14%**, while mean equivalent strain errors range from **1.39%** to **1.86%** across the loading steps.
 
@@ -284,12 +284,12 @@ To compare accuracy among design and loading conditions, the error was further a
 
 where <span class="research-math-inline" markdown="0">\(T=10\)</span> is the number of predicted load steps.
 
-<figure style="width: 80%; margin: 0 auto;">
-  <img src="{{ '/images/research/chassis-frame/results/mean-over-step.png' | relative_url }}"
-       alt="Mean Relative L2 Error over load steps for each sample"
-       style="width: 100%; height: auto; display: block;">
-  <figcaption>Figure 5. Mean Relative L₂ Error over load steps for each test sample.</figcaption>
-</figure>
+{% include components/research-figure.html
+   image="/images/research/chassis-frame/results/mean-over-step.png"
+   alt="Mean Relative L2 Error over load steps for each sample"
+   caption="Figure 5. Mean Relative L₂ Error over load steps for each test sample."
+   width="80%"
+%}
 
 Run176 exhibits the lowest mean error for all three response fields, whereas Run123 has the highest mean error over load steps. Across the evaluated samples, the mean error of each sample remains below **1.0%** for displacement and **2.2%** for both stress and strain.
 
