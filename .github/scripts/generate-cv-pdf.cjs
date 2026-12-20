@@ -175,7 +175,7 @@ async function main() {
       '  .page__content .cv-entry { margin-bottom: 7pt !important; line-height: 1.35 !important; }',
       '  .page__content .cv-entry p { font-size: 9.5pt !important; line-height: 1.35 !important; }',
       '  .page__content .cv-entry__meta, .page__content .cv-entry__tools { font-size: 9pt !important; }',
-      '  .page__content .cv-subentry { margin: 5pt 0 0 !important; }',
+      '  .page__content .cv-subentry { margin: 2pt 0 0 !important; }',
       '  .page__content .cv-skills .cv-entry { margin-bottom: 5pt !important; }',
       '  .page__content .cv-languages { margin: 4pt 0 8pt !important; }',
       '  /* Keep short CV items together, but allow the long Work Experience entry to cross a page boundary. */',
