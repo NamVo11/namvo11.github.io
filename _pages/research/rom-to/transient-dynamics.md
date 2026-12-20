@@ -60,18 +60,21 @@ The full-order linear system is projected onto a low-dimensional subspace using 
     <div style="flex:1 1 240px; min-width:0; text-align:center;">
       <div style="font-size:0.88em; font-weight:600;">Full-order equation</div>
       <div class="research-math-display" style="overflow-x:auto; margin:0.25em 0;" markdown="0">
-\[
-\mathbf A\mathbf y=\mathbf b
-\]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="A y equals b">
+  <mrow><mi mathvariant="bold">A</mi><mi mathvariant="bold">y</mi><mo>=</mo><mi mathvariant="bold">b</mi></mrow>
+</math>
       </div>
     </div>
     <div style="flex:1 1 240px; min-width:0; text-align:center;">
       <div style="font-size:0.88em; font-weight:600;">Reduced-order equation</div>
       <div class="research-math-display" style="overflow-x:auto; margin:0.25em 0;" markdown="0">
-\[
-(\Phi^{\mathsf T}\mathbf A\Phi)\boldsymbol\theta
-=\Phi^{\mathsf T}\mathbf b
-\]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Phi transpose A Phi times theta equals Phi transpose b">
+  <mrow>
+    <mo>(</mo><msup><mi>Φ</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">A</mi><mi>Φ</mi><mo>)</mo>
+    <mi mathvariant="bold">θ</mi><mo>=</mo>
+    <msup><mi>Φ</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">b</mi>
+  </mrow>
+</math>
       </div>
     </div>
   </div>
@@ -79,22 +82,28 @@ The full-order linear system is projected onto a low-dimensional subspace using 
   <div style="text-align:center; margin:0.2em 0 0.75em;">
     <span style="font-size:0.88em; font-weight:600;">Solution approximation</span>
     <div class="research-math-display" style="overflow-x:auto; margin:0.2em 0;" markdown="0">
-\[
-\mathbf y\approx\Phi\boldsymbol\theta
-\]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="y is approximately Phi theta">
+  <mrow><mi mathvariant="bold">y</mi><mo>≈</mo><mi>Φ</mi><mi mathvariant="bold">θ</mi></mrow>
+</math>
     </div>
   </div>
 
   <div style="border-top:1px solid var(--global-border-color, #d8dde1); padding-top:0.7em;">
     <strong>Reduced basis</strong>
     <div class="research-math-display" style="text-align:center; overflow-x:auto; margin:0.45em 0;" markdown="0">
-\[
-\Phi=[\,\boldsymbol\phi_1,\ldots,\boldsymbol\phi_r\,]
-\in\mathbb R^{N\times r},\qquad r\ll N
-\]
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Phi equals a matrix of r basis vectors, with N rows and r columns, where r is much smaller than N">
+  <mrow>
+    <mi>Φ</mi><mo>=</mo><mo>[</mo>
+    <msub><mi mathvariant="bold">φ</mi><mn>1</mn></msub><mo>,</mo>
+    <mo>…</mo><mo>,</mo><msub><mi mathvariant="bold">φ</mi><mi>r</mi></msub>
+    <mo>]</mo><mo>∈</mo>
+    <msup><mi mathvariant="double-struck">R</mi><mrow><mi>N</mi><mo>×</mo><mi>r</mi></mrow></msup>
+    <mo>,</mo><mspace width="1em"/><mi>r</mi><mo>≪</mo><mi>N</mi>
+  </mrow>
+</math>
     </div>
     <p style="font-size:0.9em; margin:0.5em 0 0;">
-      Each basis vector <span class="research-math-inline" markdown="0">\(\boldsymbol\phi_i\)</span> captures a dominant pattern in previously computed full-order solutions. The reduced coordinates <span class="research-math-inline" markdown="0">\(\boldsymbol\theta\in\mathbb R^r\)</span> combine these patterns to approximate the full-order solution. The basis is constructed using POD and enriched through incremental SVD.
+      Each basis vector <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="phi subscript i"><msub><mi mathvariant="bold">φ</mi><mi>i</mi></msub></math> captures a dominant pattern in previously computed full-order solutions. The reduced coordinates <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="theta belongs to R to the power r"><mrow><mi mathvariant="bold">θ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>r</mi></msup></mrow></math> combine these patterns to approximate the full-order solution. The basis is constructed using POD and enriched through incremental SVD.
     </p>
   </div>
 
