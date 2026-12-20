@@ -4,7 +4,7 @@ summary:
   - {label: "Absolute objective difference", value: "0.023%"}
   - {label: "Mean absolute density difference", value: "0.016%"}
 cantilever:
-  - {label: "Finite elements", value: "30,000"}
+  - {label: "Mesh resolution", value: "300 × 100"}
   - {label: "Time steps", value: "100"}
   - {label: "Maximum basis rank", value: "20"}
 bracket:
@@ -51,12 +51,11 @@ mesh:
     - {label: "120,000 elements", values: [1.83]}
     - {label: "270,000 elements", values: [1.71]}
 mesh_fom_ratio:
-  title: "Full-order solve ratio across mesh resolutions (125 Hz, ROM5)"
+  title: "Full-order solve ratios for finer meshes (125 Hz, ROM5)"
   series:
     - {label: "Primal"}
     - {label: "Adjoint"}
   rows:
-    - {label: "300 × 100", values: [5.69, 5.44]}
     - {label: "600 × 200", values: [7.48, 6.82]}
     - {label: "900 × 300", values: [8.13, 7.59]}
 
