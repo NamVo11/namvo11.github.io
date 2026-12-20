@@ -46,7 +46,7 @@ Transolver <span class="research-citation">[<a href="#ref-1">1</a>]</span> emplo
 
 GeoTransolver extends this concept by introducing **Geometry-Aware Latent Embeddings (GALE)**, which incorporate geometric information and global operating conditions into the attention mechanism. This helps preserve geometric and parameter-dependent context throughout the network <span class="research-citation">[<a href="#ref-2">2</a>]</span>. Furthermore, the **Fast Low-rank Attention Routing Engine (FLARE)** provides an efficient attention mechanism designed to reduce computational and memory requirements while preserving global information exchange <span class="research-citation">[<a href="#ref-4">4</a>]</span>.
 
-For this benchmark, I use the open-source **NVIDIA PhysicsNeMo** framework <span class="research-citation">[<a href="#ref-5">5</a>]</span> and its GeoTransolver implementation <span class="research-citation">[<a href="#ref-2">2</a>, <a href="#ref-4">4</a>]</span>, with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
+For this benchmark, I use the open-source <span class="research-citation"><a href="#ref-5">NVIDIA PhysicsNeMo framework</a></span> and its GeoTransolver implementation <span class="research-citation">[<a href="#ref-2">2</a>, <a href="#ref-4">4</a>]</span>, with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
 
 ### One-Shot Prediction
 
