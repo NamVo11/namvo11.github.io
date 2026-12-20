@@ -32,9 +32,9 @@ research_tools:
 
 Transient dynamic topology optimization requires repeated structural and sensitivity analyses over numerous time steps and optimization iterations. The computational cost becomes particularly significant for large-scale finite element models.
 
-This research develops an adaptive reduced-order modeling (ROM) framework that combines information from preceding optimization iterations with newly computed solutions during the current transient analysis. The objective is to accelerate large-scale topology optimization while maintaining sufficient accuracy in structural responses and optimization results.
-
 {% include components/research-diagram.html image="/images/research/rom-transient/motivation.svg" alt="Forward primal and backward adjoint analyses repeated during optimization" caption="Repeated large-scale linear system solves in transient dynamic topology optimization." width=680 height=330 %}
+
+This research develops an adaptive reduced-order modeling (ROM) framework that combines information from preceding optimization iterations with newly computed solutions during the current transient analysis. The objective is to accelerate large-scale topology optimization by speeding up the solution of linear systems while maintaining sufficient accuracy in structural responses and optimization results.
 
 ## Research Contributions
 
@@ -47,7 +47,7 @@ This research develops an adaptive reduced-order modeling (ROM) framework that c
 
 ### Projection-based reduced-order modeling
 
-The full-order linear system is projected onto a low-dimensional subspace using Galerkin projection. The reduced basis represents dominant characteristics of previously computed solutions, allowing a much smaller system to be solved.
+The full-order linear system is projected onto a low-dimensional subspace using Galerkin projection. The reduced basis represents dominant characteristics of **previously computed solutions**, allowing a much smaller system to be solved.
 
 {% include components/research-diagram.html image="/images/research/rom-transient/projection.svg" alt="High-dimensional sparse system projected onto a small dense reduced system" caption="Galerkin projection onto a reduced subspace; matrix sizes are schematic." width=680 height=235 %}
 
