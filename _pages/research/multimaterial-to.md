@@ -51,7 +51,7 @@ E(t)=E_{\infty}+\sum_{j=1}^{N_p}E_j\exp\!\left(-\frac{t}{\tau_j}\right).
 \]
 </div>
 
-Here, \(E_{\infty}\) is the long-term elastic modulus, and each Maxwell branch has modulus \(E_j\) and relaxation time \(\tau_j=\eta_j/E_j\).
+Here, <span class="research-math-inline" markdown="0">\(E_{\infty}\)</span> is the long-term elastic modulus, and each Maxwell branch has modulus <span class="research-math-inline" markdown="0">\(E_j\)</span> and relaxation time <span class="research-math-inline" markdown="0">\(\tau_j=\eta_j/E_j\)</span>.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/maxwell-model.png"
@@ -62,7 +62,7 @@ Here, \(E_{\infty}\) is the long-term elastic modulus, and each Maxwell branch h
 
 ### Multi-material interpolation
 
-The DMO formulation combines material interpolation with RAMP penalization. For a material property \(\psi\), the contribution of each candidate material is controlled by an interpolation weight:
+The DMO formulation combines material interpolation with RAMP penalization. For a material property <span class="research-math-inline" markdown="0">\(\psi\)</span>, the contribution of each candidate material is controlled by an interpolation weight:
 
 <div class="research-equation" style="width: 100%; overflow-x: auto;">
 \[
@@ -76,7 +76,7 @@ W_0^e &= 1-\sum_{b=1}^{N_m}W_b^e.
 \]
 </div>
 
-Here, \(b=0\) denotes the void phase, \(N_m\) is the number of candidate solid materials, and \(\bar{\rho}_b^e\) is the RAMP-penalized density of material \(b\) in element \(e\). For two solid materials and a void phase, the interpolation can be written explicitly as:
+Here, <span class="research-math-inline" markdown="0">\(b=0\)</span> denotes the void phase, <span class="research-math-inline" markdown="0">\(N_m\)</span> is the number of candidate solid materials, and <span class="research-math-inline" markdown="0">\(\bar{\rho}_b^e\)</span> is the RAMP-penalized density of material <span class="research-math-inline" markdown="0">\(b\)</span> in element <span class="research-math-inline" markdown="0">\(e\)</span>. For two solid materials and a void phase, the interpolation can be written explicitly as:
 
 <div class="research-equation" style="width: 100%; overflow-x: auto;">
 \[
@@ -92,7 +92,7 @@ Here, \(b=0\) denotes the void phase, \(N_m\) is the number of candidate solid m
 \]
 </div>
 
-Here, \(\rho_b^e\) is the physical density before RAMP penalization and \(q\) is the penalty parameter. Extended RAMP is used as a comparison method to examine the influence of candidate-material ordering.
+Here, <span class="research-math-inline" markdown="0">\(\rho_b^e\)</span> is the physical density before RAMP penalization and <span class="research-math-inline" markdown="0">\(q\)</span> is the penalty parameter. Extended RAMP is used as a comparison method to examine the influence of candidate-material ordering.
 
 ### Transient dynamic analysis
 
@@ -105,7 +105,7 @@ The transient structural response is evaluated using the finite element equation
 \]
 </div>
 
-Here, \(\mathbf{M}\) is the global mass matrix, \(\mathbf{a}(t)\) is the acceleration vector, and \(\mathbf{F}^{\mathrm{int}}(t)\) and \(\mathbf{F}^{\mathrm{ext}}(t)\) are the internal and external force vectors. Viscoelastic damping is included through the history-dependent internal forces. Newmark's \(\beta\) method is used for time integration.
+Here, <span class="research-math-inline" markdown="0">\(\mathbf{M}\)</span> is the global mass matrix, <span class="research-math-inline" markdown="0">\(\mathbf{a}(t)\)</span> is the acceleration vector, and <span class="research-math-inline" markdown="0">\(\mathbf{F}^{\mathrm{int}}(t)\)</span> and <span class="research-math-inline" markdown="0">\(\mathbf{F}^{\mathrm{ext}}(t)\)</span> are the internal and external force vectors. Viscoelastic damping is included through the history-dependent internal forces. Newmark's <span class="research-math-inline" markdown="0">\(\beta\)</span> method is used for time integration.
 
 ### Sensitivity analysis and optimization
 
@@ -132,7 +132,7 @@ For the cantilever examples, the **L2 norm of dynamic compliance** is minimized 
 \]
 </div>
 
-Here, \(\bar{\bar{\rho}}_b^e\) denotes the physical density used in the volume constraint, \(v^e\) is the element volume, and \(V_{\mathrm{frac},b}\) is the prescribed volume fraction for material \(b\). Adjoint sensitivities account for the viscoelastic stress history and time integration, while the Method of Moving Asymptotes (MMA) updates the design variables. The building examples use different objectives, described below.
+Here, <span class="research-math-inline" markdown="0">\(\bar{\bar{\rho}}_b^e\)</span> denotes the physical density used in the volume constraint, <span class="research-math-inline" markdown="0">\(v^e\)</span> is the element volume, and <span class="research-math-inline" markdown="0">\(V_{\mathrm{frac},b}\)</span> is the prescribed volume fraction for material <span class="research-math-inline" markdown="0">\(b\)</span>. Adjoint sensitivities account for the viscoelastic stress history and time integration, while the Method of Moving Asymptotes (MMA) updates the design variables. The building examples use different objectives, described below.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/optimization-workflow.png"
