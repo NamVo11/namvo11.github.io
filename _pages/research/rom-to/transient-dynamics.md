@@ -6,10 +6,6 @@ author_profile: true
 research_parent: /research/rom-to/
 research_parent_title: Reduced-Order Modeling
 research_status: "Manuscript under review"
-research_image: /images/research/rom-bracket.png
-research_image_fallback: /images/research/rom-to.svg
-research_image_alt: "Optimized three-dimensional bracket shown from three viewpoints"
-research_image_caption: "Optimized 3D bracket under transient dynamic loading."
 research_references:
   - rom-transient
 research_skills:
@@ -121,7 +117,7 @@ The combined strategy retains previously acquired information while adapting to 
 
 ### Efficient numerical implementation
 
-For linear elastic problems, the system matrix remains unchanged throughout the time steps, allowing its factorization to be performed only once and reused for subsequent time steps and adjoint sensitivity analysis, thereby avoiding redundant matrix factorizations and significantly reducing computational cost.
+For a fixed design within each optimization iteration, the initial and effective system matrices can each be factorized once when first needed and reused for subsequent time steps and, where applicable, adjoint sensitivity solves. This avoids redundant matrix factorizations and reduces computational cost.
 
 ## Numerical Results
 
@@ -140,9 +136,9 @@ A two-dimensional cantilever beam is considered under excitation frequencies of 
 
 {% include components/research-topologies.html %}
 
-{% include components/research-chart.html
+{% include components/research-acceptance.html
     chart=rom.fom_ratio
-    caption="Full-order solve ratios at 125 Hz. The bar lengths use a 0–20% scale for readability; displayed percentages are the actual ratios."
+    caption="Full-order and accepted reduced-order solve ratios at 125 Hz for the three offline basis configurations (100% per bar)."
 %}
 
 {% include components/research-chart.html
@@ -154,8 +150,7 @@ At 20 Hz, the transient responses are effectively represented even without an of
 
 ### Influence of model size and computational cost
 
-At 125 Hz, finer meshes are used to examine the computational efficiency of the framework. Although ROM reduces primal and adjoint solution times, the overall speed-up also depends on the cost of matrix factorization, projection, and basis updates.
-For larger models, rejected ROM solves incur greater relative computational overhead. Higher ROM acceptance rates therefore become increasingly important for achieving computational savings.
+At 125 Hz, finer meshes are used to examine the computational efficiency of the framework. The overall speed-up decreases from 2.05× to 1.71× with mesh refinement, reflecting the balance between reduced full-order solve costs and the overhead of factorization, reduced-system projection, and basis updates.
 
 {% include components/research-chart.html
     chart=rom.mesh
@@ -211,7 +206,10 @@ The proposed framework is applied to a three-dimensional bracket subjected to co
 
 The optimized topology obtained using ROM5 agrees closely with the original FOM result. The absolute difference in final objective value is 0.023%, and the mean absolute density difference is 0.016%.
 
-{% include components/research-acceptance.html items=rom.acceptance %}
+{% include components/research-acceptance.html
+    items=rom.acceptance
+    caption="Full-order and accepted reduced-order solve ratios for the primal and adjoint analyses of the three-dimensional bracket (100% per bar)."
+%}
 
 {% include components/research-figure.html
     image="/images/research/rom-transient/fom-history.png"
