@@ -98,7 +98,6 @@ async function main() {
       const author = document.querySelector('.author__name');
       const avatar = document.querySelector('.author__avatar img');
       const bio = document.querySelector('.author__bio');
-      const university = document.querySelectorAll('.author__desktop')[1];
       const email = document.querySelector('.author__urls a[href^="mailto:"]');
       const github = document.querySelector('.author__urls a[href^="https://github.com/"]');
       const title = document.querySelector('.page__inner-wrap > header');
@@ -117,23 +116,24 @@ async function main() {
       };
       addText('cv-pdf-name', author.textContent);
       addText('cv-pdf-position', bio?.textContent);
-      addText('cv-pdf-institution', university?.textContent);
 
+      if (!email || !github) throw new Error('Missing public email or GitHub URL in author profile');
       const contact = document.createElement('div');
       contact.className = 'cv-pdf-contact';
-      if (email) {
-        const emailLink = document.createElement('a');
-        emailLink.href = email.href;
-        emailLink.textContent = email.href.replace(/^mailto:/, '');
-        contact.append(emailLink);
-      }
-      if (github) {
-        if (contact.childNodes.length) contact.append(document.createTextNode('  ·  '));
-        const githubLink = document.createElement('a');
-        githubLink.href = github.href;
-        githubLink.textContent = github.href.replace(/^https?:\/\//, '');
-        contact.append(githubLink);
-      }
+      const addContact = (label, text, href) => {
+        const item = document.createElement('div');
+        item.className = 'cv-pdf-contact__item';
+        const name = document.createElement('strong');
+        name.textContent = label + ': ';
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = text;
+        item.append(name, link);
+        contact.append(item);
+      };
+      addContact('Email', email.href.replace(/^mailto:/, ''), email.href);
+      addContact('GitHub', github.href, github.href);
+      addContact('Website', siteURL + '/', siteURL + '/');
       details.append(contact);
       pdfHeader.append(details);
 
@@ -163,8 +163,9 @@ async function main() {
       '  .cv-pdf-header__details { flex: 1 1 auto !important; min-width: 0 !important; }',
       '  .cv-pdf-name { font-size: 18pt !important; font-weight: 700 !important; line-height: 1.2 !important; margin: 0 0 4pt !important; }',
       '  .cv-pdf-position { font-size: 10.2pt !important; font-weight: 600 !important; line-height: 1.3 !important; margin: 0 0 2pt !important; }',
-      '  .cv-pdf-institution { font-size: 9.3pt !important; line-height: 1.3 !important; margin: 0 0 4pt !important; }',
-      '  .cv-pdf-contact { font-size: 8.7pt !important; line-height: 1.4 !important; overflow-wrap: anywhere !important; }',
+      '  .cv-pdf-contact { font-size: 8.6pt !important; line-height: 1.4 !important; overflow-wrap: anywhere !important; margin: 5pt 0 0 !important; }',
+      '  .cv-pdf-contact__item { margin: 1pt 0 !important; }',
+      '  .cv-pdf-contact__item strong { font-weight: 600 !important; }',
       '  .cv-pdf-header__photo { flex: 0 0 auto !important; }',
       '  .cv-pdf-avatar { display: block !important; width: 72pt !important; height: 90pt !important; object-fit: cover !important; object-position: center top !important; border-radius: 4pt !important; }',
       '  .page__content h2, .page__content .home-section-heading { font-size: 11.5pt !important; margin: 12pt 0 5pt !important; padding: 0 0 2pt !important; border-bottom: 1px solid #dbe2ea !important; break-after: avoid-page !important; page-break-after: avoid !important; }',
@@ -199,7 +200,15 @@ async function main() {
     await page.evaluate(async () => {
       const img = document.querySelector('.cv-pdf-avatar');
       const name = document.querySelector('.cv-pdf-name');
+      const contacts = Array.from(document.querySelectorAll('.cv-pdf-contact__item a'));
       if (!img || !name || !name.textContent.trim()) throw new Error('PDF author header was not constructed');
+      if (contacts.length !== 3 || contacts.some(a => !a.textContent.trim() || !a.href)) {
+        throw new Error('PDF is missing a printable contact address or clickable link');
+      }
+      if (document.querySelector('.cv-pdf-institution')) throw new Error('Redundant institution remains in the PDF header');
+      if (document.querySelector('.page__content #profile')?.nextElementSibling?.textContent?.includes('Expected graduation:')) {
+        throw new Error('Duplicate graduation line is still present under CV profile');
+      }
       await img.decode();
       if (!img.complete || img.naturalWidth < 10) throw new Error('PDF portrait failed to load');
       if (getComputedStyle(document.querySelector('.page__title')).display !== 'none') {
