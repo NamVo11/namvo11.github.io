@@ -49,13 +49,57 @@ This research develops an adaptive reduced-order modeling (ROM) framework that c
 
 The full-order linear system is projected onto a low-dimensional subspace using Galerkin projection. The reduced basis represents dominant characteristics of **previously computed solutions**, allowing a much smaller system to be solved.
 
-{% include components/research-diagram.html image="/images/research/rom-transient/projection.svg" alt="High-dimensional sparse system projected onto a small dense reduced system" caption="Galerkin projection onto a reduced subspace; matrix sizes are schematic." width=680 height=235 %}
+<figure class="research-visual research-diagram" markdown="0">
+  <img
+    src="{{ '/images/research/rom-transient/projection.svg' | relative_url }}"
+    alt="Galerkin projection from a full-order sparse system to a smaller reduced-order system"
+    width="680" height="235" loading="lazy"
+    style="display:block; width:100%; max-width:680px; height:auto; margin:0 auto;">
 
-<div class="research-visual" style="text-align:center;">
-  <div class="research-visual__title">Full-order and reduced-order systems</div>
-  <div style="font-family:serif;font-size:1.15em;line-height:1.8;">A y = b<br>y ≈ Φ θ<br>Φ<sup>T</sup> A Φ θ = Φ<sup>T</sup> b</div>
-  <div class="research-note">Φ ∈ ℝ<sup>N × r</sup>, θ ∈ ℝ<sup>r</sup>, r ≪ N</div>
-</div>
+  <div style="display:flex; flex-wrap:wrap; gap:0.5em 1.2em; align-items:start; margin-top:0.6em;">
+    <div style="flex:1 1 240px; min-width:0; text-align:center;">
+      <div style="font-size:0.88em; font-weight:600;">Full-order equation</div>
+      <div class="research-math-display" style="overflow-x:auto; margin:0.25em 0;" markdown="0">
+\[
+\mathbf A\mathbf y=\mathbf b
+\]
+      </div>
+    </div>
+    <div style="flex:1 1 240px; min-width:0; text-align:center;">
+      <div style="font-size:0.88em; font-weight:600;">Reduced-order equation</div>
+      <div class="research-math-display" style="overflow-x:auto; margin:0.25em 0;" markdown="0">
+\[
+(\Phi^{\mathsf T}\mathbf A\Phi)\boldsymbol\theta
+=\Phi^{\mathsf T}\mathbf b
+\]
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin:0.2em 0 0.75em;">
+    <span style="font-size:0.88em; font-weight:600;">Solution approximation</span>
+    <div class="research-math-display" style="overflow-x:auto; margin:0.2em 0;" markdown="0">
+\[
+\mathbf y\approx\Phi\boldsymbol\theta
+\]
+    </div>
+  </div>
+
+  <div style="border-top:1px solid var(--global-border-color, #d8dde1); padding-top:0.7em;">
+    <strong>Reduced basis</strong>
+    <div class="research-math-display" style="text-align:center; overflow-x:auto; margin:0.45em 0;" markdown="0">
+\[
+\Phi=[\,\boldsymbol\phi_1,\ldots,\boldsymbol\phi_r\,]
+\in\mathbb R^{N\times r},\qquad r\ll N
+\]
+    </div>
+    <p style="font-size:0.9em; margin:0.5em 0 0;">
+      Each basis vector <span class="research-math-inline" markdown="0">\(\boldsymbol\phi_i\)</span> captures a dominant pattern in previously computed full-order solutions. The reduced coordinates <span class="research-math-inline" markdown="0">\(\boldsymbol\theta\in\mathbb R^r\)</span> combine these patterns to approximate the full-order solution. The basis is constructed using POD and enriched through incremental SVD.
+    </p>
+  </div>
+
+  <figcaption>Galerkin projection onto a reduced subspace.</figcaption>
+</figure>
 
 <div class="research-visual research-rank" data-rom-rank>
   <div class="research-visual__title">Explore the reduced system dimension</div>
