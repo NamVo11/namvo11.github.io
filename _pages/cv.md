@@ -93,7 +93,7 @@ redirect_from:
   {% endfor %}
 </div>
 
-[View all presentations →]({{ '/talks/' | relative_url }})
+<!--[View all presentations →]({{ '/talks/' | relative_url }}) -->
 
 <h2 class="home-section-heading" id="languages">Languages</h2>
 
