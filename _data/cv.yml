@@ -1,20 +1,20 @@
 research:
   - title: "Multi-Material Topology Optimization of Viscoelastic Structures"
     url: /research/multimaterial-to/
-    status: "Published research and engineering application studies"
+    status: ""
     description: "Research on systematic extension of discrete material optimization (DMO)–based multi-material topology optimization to transient problems involving viscoelastic materials, with applications to structural vibration reduction and seismic engineering."
   - title: "Reduced-Order Modeling for Transient Dynamic Topology Optimization"
     url: /research/rom-to/transient-dynamics/
-    status: "Manuscript under review"
+    status: ""
     description: "Development of an adaptive offline–online basis update strategy for reduced-order model (ROM) to accelerate large-scale transient dynamic topology optimization while maintaining numerical accuracy."
   - title: "Reduced-Order Modeling for Geometrically Nonlinear Topology Optimization"
     url: /research/rom-to/geometrically-nonlinear/
-    status: "Ongoing research"
+    status: ""
     description: "Development of Hyper-reduced order model for geometrically nonlinear topology optimization."
   - title: "Machine Learning for Structural Mechanics"
     url: /research/machine-learning/
-    status: "Engineering benchmark study in progress"
-    description: "Application and evaluation of a geometry-aware neural operator for chassis-frame structural response prediction using LS-DYNA-generated simulation data."
+    status: ""
+    description: "Exploring data-driven surrogate models for structural mechanics, with an emphasis on neural operators for predicting displacement, stress, and strain fields in structural analyses."
 skills:
   - title: "Computational Solid Mechanics"
     description: "Finite element analysis · Structural dynamic analysis · Geometrically nonlinear analysis"
