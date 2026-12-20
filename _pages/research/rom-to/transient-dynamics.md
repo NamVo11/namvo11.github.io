@@ -158,14 +158,14 @@ The 300 × 100 cantilever case presented above serves as the baseline. At 125 Hz
     caption="Full-order and accepted reduced-order solve ratios at 125 Hz (ROM5) for the two finer meshes; the 300 × 100 baseline is reported above."
 %}
 
-For the two finer meshes, the FOM-solve ratios remain comparable (7.48% versus 8.13% in the primal analysis and 6.82% versus 7.59% in the adjoint analysis), while the ROM optimization time increases from 2,479.8 s to 6,504.4 s. Thus, similar FOM-solve ratios do not imply similar total computation times: full-order solves and associated operations such as matrix factorization, reduced-system projection, and basis updates become more costly as the model size increases.
+For the two finer meshes, the FOM-solve ratios increase only moderately: from 7.48% to 8.13% for the primal analysis and from 6.82% to 7.59% for the adjoint analysis. Therefore, the proportion of required full-order solves remains relatively low as the mesh is refined.
 
 {% include components/research-chart.html
     chart=rom.mesh
     caption="Overall computational speed-up at 125 Hz (ROM5), including the 300 × 100 baseline presented above."
 %}
 
-The overall speed-up decreases from 2.05× for the 300 × 100 baseline to 1.83× and 1.71× for the 600 × 200 and 900 × 300 meshes, respectively.
+The overall speed-up, measured against the corresponding FOM optimization at each mesh resolution, decreases from 2.05× for the 300 × 100 baseline to 1.83× for the 600 × 200 mesh and 1.71× for the 900 × 300 mesh. Despite the relatively similar FOM-solve ratios of the two finer meshes, the reduced speed-up reflects the increasing relative cost of rejected ROM solves, particularly online basis updates and reduced-system matrix recomputation, together with computational costs that ROM does not eliminate, such as matrix factorization and other optimization operations.
 
 The absolute objective difference and mean absolute density difference are reported below.
 
