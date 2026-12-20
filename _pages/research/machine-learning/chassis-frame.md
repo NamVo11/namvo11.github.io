@@ -46,13 +46,11 @@ Transolver <span class="research-citation">[<a href="#ref-1">1</a>]</span> emplo
 
 GeoTransolver extends this concept by introducing **Geometry-Aware Latent Embeddings (GALE)**, which incorporate geometric information and global operating conditions into the attention mechanism. This helps preserve geometric and parameter-dependent context throughout the network <span class="research-citation">[<a href="#ref-2">2</a>]</span>. Furthermore, the **Fast Low-rank Attention Routing Engine (FLARE)** provides an efficient attention mechanism designed to reduce computational and memory requirements while preserving global information exchange <span class="research-citation">[<a href="#ref-4">4</a>]</span>.
 
-For this benchmark, I use the open-source **NVIDIA PhysicsNeMo** framework and its GeoTransolver implementation <span class="research-citation">[<a href="#ref-3">3</a>, <a href="#ref-4">4</a>]</span>, with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
+For this benchmark, I use the open-source <span class="research-citation"><a href="#ref-5">NVIDIA PhysicsNeMo framework</a></span> and its GeoTransolver implementation <span class="research-citation">[<a href="#ref-2">2</a>, <a href="#ref-4">4</a>]</span>, with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
 
 ### One-Shot Prediction
 
-The one-shot approach predicts the complete sequence of structural responses in a **single forward pass**, directly mapping the initial configuration and input parameters to the response fields at all predefined evaluation steps <span class="research-citation">[<a href="#ref-3">3</a>]</span>.
-
-The prediction can be expressed as:
+The one-shot approach predicts the complete sequence of structural responses in a single forward pass, directly mapping the initial configuration and input parameters to the response fields at all predefined evaluation steps <span class="research-citation">[<a href="#ref-4">4</a>]</span>. The prediction can be expressed as:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
@@ -79,7 +77,7 @@ For each training sample, the model minimizes the **Mean Squared Error (MSE)** o
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted load steps, and response components, respectively. The notations <span class="research-math-inline" markdown="0">\(\tilde{(\cdot)}\)</span> and <span class="research-math-inline" markdown="0">\(\hat{(\cdot)}\)</span> denote normalized and predicted response quantities, respectively. Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations <span class="research-citation">[<a href="#ref-3">3</a>]</span>.
+Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted load steps, and response components, respectively. The notations <span class="research-math-inline" markdown="0">\(\tilde{(\cdot)}\)</span> and <span class="research-math-inline" markdown="0">\(\hat{(\cdot)}\)</span> denote normalized and predicted response quantities, respectively. Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations <span class="research-citation">[<a href="#ref-3">4</a>]</span>.
 
 ## Benchmark Configuration
 
@@ -87,7 +85,7 @@ Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class=
 
 The benchmark considers an automotive chassis frame subjected to torsional loading. Two opposing vertical forces are applied to induce torsional deformation of the structure.
 
-The finite element model consists of **34,316 nodes** and **33,012 shell elements**.
+The finite element model consists of **33,738 nodes** and **32,738 shell elements**.
 
 <figure style="width: 80%; margin: 0 auto;">
   <img src="{{ '/images/research/chassis-frame/chassis_BC.svg' | relative_url }}"
@@ -98,7 +96,7 @@ The finite element model consists of **34,316 nodes** and **33,012 shell element
 
 ### Dataset Generation
 
-A full-factorial Design of Experiments (DoE) was constructed by varying the thickness of a selected chassis section and the signed values of two opposing vertical forces.
+A full-factorial Design of Experiments (DoE) was constructed by varying the thickness of the longitudinal members and the values of two opposing vertical forces.
 
 | Design parameter | Range | Levels |
 |---|---|---|
@@ -120,9 +118,7 @@ The neural network receives two groups of input parameters:
 - **Nodal inputs:** Initial coordinates (X, Y, Z) and nodal shell thickness.
 - **Global inputs:** Thickness of the selected chassis section and the signed values of the two applied vertical forces.
 
-For each node, the model predicts three displacement components (<span class="research-math-inline" markdown="0">\(u_x,u_y,u_z\)</span>), von Mises stress (<span class="research-math-inline" markdown="0">\(\sigma_{\mathrm{vm}}\)</span>), and equivalent strain (<span class="research-math-inline" markdown="0">\(\varepsilon_{\mathrm{eq}}\)</span>) across **10 load steps**, resulting in **50 output values per node**.
-
-The deformed configurations can be reconstructed by adding the predicted displacement to the initial coordinates.
+For each node, the model predicts three displacement components (<span class="research-math-inline" markdown="0">\(u_x,u_y,u_z\)</span>), von Mises stress (<span class="research-math-inline" markdown="0">\(\sigma_{\mathrm{vm}}\)</span>), and equivalent strain (<span class="research-math-inline" markdown="0">\(\varepsilon_{\mathrm{eq}}\)</span>) across **10 load steps**, resulting in **50 output values per node**. The original element-wise thickness, strain, and stress fields are mapped to the nodes.
 
 **Data Normalization and Training**
 
@@ -134,7 +130,7 @@ The model is trained using **Mean Squared Error (MSE)** on normalized response f
 
 ### Training Evolution
 
-The model was trained for **1,000 epochs** using Mean Squared Error (MSE) loss on normalized structural response fields. The training loss decreased from approximately **2.05 × 10⁻¹** at the first epoch to **2.83 × 10⁻⁴** at the final epoch, with fluctuations during the later stages of training.
+The training loss decreased from approximately **2.05 × 10⁻¹** at the first epoch to **2.83 × 10⁻⁴** at the final epoch, with fluctuations during the later stages of training.
 
 <figure style="width: 80%; margin: 0 auto;">
   <img src="{{ '/images/research/chassis-frame/results/training-loss.png' | relative_url }}"
@@ -145,7 +141,7 @@ The model was trained for **1,000 epochs** using Mean Squared Error (MSE) loss o
 
 ### Evaluation
 
-Of the **10 held-out test cases**, **nine** had paired inference and reference outputs in the evaluated results. Each of these nine samples contributed 10 predicted load steps, giving 90 sample–step comparisons. Prediction accuracy was quantified using the **Relative L₂ Error (%)** for displacement, von Mises stress, and equivalent strain:
+Each of these 9 test samples contributed 10 predicted load steps, giving 90 sample–step comparisons. Prediction accuracy was quantified using the **Relative L₂ Error (%)** for displacement, von Mises stress, and equivalent strain:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
@@ -163,9 +159,7 @@ E_{q,s}^{(t)}
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(N\)</span> is the number of nodes, <span class="research-math-inline" markdown="0">\(s\)</span> identifies a test sample, and <span class="research-math-inline" markdown="0">\(t\)</span> identifies a load step. At each node, <span class="research-math-inline" markdown="0">\(q_{s,i}^{(t)}\in\mathbb{R}^{d_q}\)</span> denotes the reference response and <span class="research-math-inline" markdown="0">\(\hat q_{s,i}^{(t)}\)</span> its prediction. The response dimension is <span class="research-math-inline" markdown="0">\(d_q=3\)</span> for the displacement vector and <span class="research-math-inline" markdown="0">\(d_q=1\)</span> for von Mises stress or equivalent strain. Errors are calculated using physical response values, not normalized training targets.
-
-Two representative test samples are presented below, corresponding to the lowest and highest **mean displacement error over the 10 load steps** among the evaluated cases. The error curves and DoE parameters are aligned by sample.
+Here, <span class="research-math-inline" markdown="0">\(N\)</span> is the number of nodes, <span class="research-math-inline" markdown="0">\(s\)</span> identifies a test sample, and <span class="research-math-inline" markdown="0">\(t\)</span> identifies a load step. At each node, <span class="research-math-inline" markdown="0">\(q_{s,i}^{(t)}\in\mathbb{R}^{d_q}\)</span> denotes the reference response and <span class="research-math-inline" markdown="0">\(\hat q_{s,i}^{(t)}\)</span> its prediction. The response dimension is <span class="research-math-inline" markdown="0">\(d_q=3\)</span> for the displacement vector and <span class="research-math-inline" markdown="0">\(d_q=1\)</span> for von Mises stress or equivalent strain. Errors are calculated using physical response values, not normalized training targets. Two representative test samples are presented below; the error curves and DoE parameters are aligned by sample.
 
 <style>
 /* Chassis evaluation: per-sample plot, visualization, and DoE metrics. */
@@ -216,8 +210,8 @@ Two representative test samples are presented below, corresponding to the lowest
              loading="lazy">
       </a>
 
-      <a href="{{ '/images/research/chassis-frame/stress_176.svg' | relative_url }}">
-        <img src="{{ '/images/research/chassis-frame/stress_176.svg' | relative_url }}"
+      <a href="{{ '/images/research/chassis-frame/stress_176.png' | relative_url }}">
+        <img src="{{ '/images/research/chassis-frame/stress_176.png' | relative_url }}"
              alt="Stress distribution for Run176"
              style="width: 100%; height: auto; display: block;"
              loading="lazy">
@@ -257,7 +251,7 @@ Two representative test samples are presented below, corresponding to the lowest
   <figcaption>Figure 3. Relative L₂ error profiles for two representative samples. The percentages shown below each sample are averaged over 10 load steps.</figcaption>
 </figure>
 
-The mean prediction error was also evaluated across all test samples **at each load step**:
+The mean prediction error was also evaluated across all test samples at each load step:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
@@ -278,7 +272,7 @@ where <span class="research-math-inline" markdown="0">\(M=9\)</span> is the numb
 
 The mean displacement error decreases from **1.25%** at load step 1 to **0.56%** at load step 10. The mean von Mises stress error similarly decreases from **2.39%** to **1.14%**, while mean equivalent strain errors range from **1.39%** to **1.86%** across the loading steps.
 
-To compare accuracy among design and loading conditions, the error was further averaged **over all load steps for each sample**:
+To compare accuracy among design and loading conditions, the error was further averaged over all load steps for each sample:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
@@ -299,7 +293,7 @@ where <span class="research-math-inline" markdown="0">\(T=10\)</span> is the num
 
 Run176 exhibits the lowest mean error for all three response fields, whereas Run123 has the highest mean error over load steps. Across the evaluated samples, the mean error of each sample remains below **1.0%** for displacement and **2.2%** for both stress and strain.
 
-Finally, the overall mean error is computed over **all samples and load steps**. This is the arithmetic mean of the individual sample–step Relative L₂ percentages, rather than a single Relative L₂ norm computed from all samples pooled together:
+Finally, the overall mean error is computed over all samples and load steps. This is the arithmetic mean of the individual sample–step Relative L₂ percentages, rather than a single Relative L₂ norm computed from all samples pooled together:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
@@ -312,21 +306,21 @@ E_{q,s}^{(t)}.
 \]
 </div>
 
+*Table 1. Overall Relative L₂ error statistics for 9 test samples and 10 load steps. The maximum denotes the largest global field error of an individual sample–step pair.*
+
 | Structural response | Overall mean error (%) | Maximum sample–step error (%) |
 |---|---:|---:|
 | Displacement | **0.68** | 1.48 (Run123, Step 1) |
 | Von Mises stress | **1.45** | 3.55 (Run219, Step 1) |
 | Equivalent strain | **1.57** | 2.77 (Run219, Step 1) |
 
-*Table 1. Overall Relative L₂ error statistics for 9 test samples and 10 load steps. The maximum denotes the largest global field error of an individual sample–step pair, not a maximum nodal error.*
-
 The results demonstrate low global field errors for the evaluated chassis-frame configurations. Displacement achieves the lowest overall mean error (**0.68%**), followed by von Mises stress (**1.45%**) and equivalent strain (**1.57%**). The largest sample–step errors are **1.48%** (displacement, Run123 at step 1), **3.55%** (stress, Run219 at step 1), and **2.77%** (strain, Run219 at step 1).
 
 ## Discussion & Limitations
 
-The results support accurate global prediction of displacement, stress, and strain fields for the evaluated design and loading conditions. However, Relative L₂ error measures accuracy across the entire mesh and does not directly establish the accuracy of localized stress concentrations or peak nodal values.
+The results demonstrate high predictive accuracy for displacement, stress, and strain fields, highlighting the potential of neural operator-based surrogate models for practical engineering applications. Once trained, the model can predict chassis structural responses under different design and loading conditions without requiring additional finite element simulations. This capability could significantly reduce computational costs and accelerate structural evaluation during the preliminary design stage.
 
-All evaluated cases fall within the specified DoE parameter ranges; extrapolation to unseen thicknesses or loading magnitudes outside these ranges has not been assessed. Moreover, the reported accuracy metrics do not establish computational speed-up relative to LS-DYNA, as a like-for-like runtime comparison has not been included in this evaluation.
+However, the present benchmark is limited to a relatively simple nonlinear static analysis. Further validation is required to assess the model's accuracy and generalization capabilities for more complex engineering problems, such as crashworthiness analysis and computational fluid dynamics (CFD).
 
 ## References
 
@@ -342,20 +336,13 @@ All evaluated cases fall within the specified DoE parameter ranges; extrapolatio
 
 **Original NVIDIA Framework**
 
-- [NVIDIA PhysicsNeMo](https://github.com/NVIDIA/physicsnemo)
-- [NVIDIA Structural Mechanics / Crash Example](https://github.com/NVIDIA/physicsnemo/tree/main/examples/structural_mechanics/crash)
+<ul class="research-references" markdown="0">
+  <li id="ref-5">
+    <strong>PhysicsNeMo: An Open-Source Framework for Physics-ML.</strong>
+    <a href="https://github.com/NVIDIA/physicsnemo">GitHub repository</a>.
+  </li>
+</ul>
 
 **Chassis-Frame Benchmark Implementation**
 
 - [Myphysicsnemo — Chassis-Frame Project](https://github.com/NamVo11/Myphysicsnemo/tree/Crash2026/examples/structural_mechanics/chassis_frame)
-- [LS-DYNA Parametric Dataset Generation](https://github.com/NamVo11/Myphysicsnemo/tree/Crash2026/examples/structural_mechanics/LS_dataset_gen/chassis_frame)
-- [MyCurator — LS-DYNA D3Plot to VTP Conversion](https://github.com/NamVo11/MyCurator/tree/Mycurator/examples/cae/chassis_d3plot_vtp)
-
-## Related Skills
-
-- Parametric finite element analysis and structural response evaluation.
-- Neural operator modeling and geometry-aware attention.
-- Machine learning-based surrogate modeling for structural mechanics.
-- Scientific data processing, model training, and numerical validation.
-
-**Tools & Libraries:** LS-DYNA · NVIDIA PhysicsNeMo · PhysicsNeMo Curator · Python · PyTorch · ParaView

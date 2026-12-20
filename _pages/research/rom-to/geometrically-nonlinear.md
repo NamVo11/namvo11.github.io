@@ -6,7 +6,7 @@ author_profile: true
 research_parent: /research/rom-to/
 research_parent_title: Reduced-Order Modeling
 research_status: "Ongoing research"
-research_image: /images/research/rom-to.svg
+#research_image: /images/research/rom-to.svg
 research_image_alt: "Illustrative research schematic"
 research_image_caption: "Illustrative placeholder — not a research result."
 research_skills:
@@ -21,20 +21,4 @@ research_tools:
 
 ## Overview
 
-Details will be added here.
-
-## Research Objectives
-
-Objectives will be added here.
-
-## Methodology
-
-Details will be added here.
-
-## Results
-
-Results will be added when available.
-
-## Engineering Applications
-
-Details will be added here.
+The contents are updated soon.

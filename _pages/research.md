@@ -11,7 +11,7 @@ My research focuses on computational solid mechanics and topology optimization, 
 
 Development of multi-material topology optimization methods for structures undergoing transient dynamic loading. The research focuses on optimizing the spatial distribution of viscoelastic materials to improve structural dynamic performance.
 
-<div style="width: 70%; margin: 0 auto;">
+<div style="width: 60%; margin: 0 auto;">
 {% include components/research-cover.html
     url="/research/multimaterial-to/"
     image="/images/research/multimaterial-3d.png"
@@ -26,7 +26,12 @@ Development of multi-material topology optimization methods for structures under
 
 Development of reduced-order modeling techniques to improve the computational efficiency of large-scale topology optimization. The research focuses on adaptive model reduction and hyper-reduction strategies for transient dynamic and geometrically nonlinear problems.
 
-{% include components/research-cover.html url="/research/rom-to/" image="/images/research/rom-bracket.png" fallback="/images/research/rom-to.svg" alt="Optimized three-dimensional bracket shown from three viewpoints" caption="Optimized 3D bracket under transient dynamic loading." %}
+<figure style="width: 100%; margin: 0 auto;">
+  <a href="{{ '/research/rom-to/' | relative_url }}">
+    <img src="{{ '/images/research/rom-bracket.png' | relative_url }}"
+         style="width: 100%; height: auto; display: block;">
+  </a>
+</figure>
 
 Paper (under review)
 
@@ -34,6 +39,12 @@ Paper (under review)
 
 Exploring data-driven surrogate models for structural mechanics, with an emphasis on neural operators for predicting displacement, stress, and strain fields in structural analyses.
 
-{% include components/research-cover.html url="/research/machine-learning/" image="/images/research/chassis-frame/chassis-model.svg" alt="Chassis-frame finite element model" %}
+<figure style="width: 80%; margin: 0 auto;">
+  <a href="{{ '/research/machine-learning/' | relative_url }}">
+    <img src="{{ '/images/research/chassis-frame/stress_176.png' | relative_url }}"
+         alt="Chassis-frame finite element model"
+         style="width: 100%; height: auto; display: block;">
+  </a>
+</figure>
 
-[Machine Learning-Based Structural Response Prediction: A Chassis-Frame Benchmark Study]({{ '/research/machine-learning/chassis-frame/' | relative_url }})
+
