@@ -16,7 +16,7 @@ research:
     status: "Engineering benchmark study in progress"
     description: "Application and evaluation of a geometry-aware neural operator for chassis-frame structural response prediction using LS-DYNA-generated simulation data."
 skills:
-  - title: "Computational Mechanics"
+  - title: "Computational Solid Mechanics"
     description: "Finite element analysis · Structural dynamic analysis · Geometrically nonlinear analysis"
   - title: "Numerical Optimization & Model Reduction"
     description: "Topology optimization · Adjoint sensitivity analysis · Reduced-order modeling"
