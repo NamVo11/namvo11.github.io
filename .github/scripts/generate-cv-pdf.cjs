@@ -93,15 +93,59 @@ async function main() {
         }
       }
 
-      // Keep the owner's identity from the actual web page when hiding the sidebar.
+      // Build a PDF-only identity header from the EXISTING author profile.
+      // Keep the web CV untouched; no birth date is added to the English CV.
       const author = document.querySelector('.author__name');
+      const avatar = document.querySelector('.author__avatar img');
+      const bio = document.querySelector('.author__bio');
+      const university = document.querySelectorAll('.author__desktop')[1];
+      const email = document.querySelector('.author__urls a[href^="mailto:"]');
+      const github = document.querySelector('.author__urls a[href^="https://github.com/"]');
       const title = document.querySelector('.page__inner-wrap > header');
-      if (author && title) {
-        const identity = document.createElement('p');
-        identity.className = 'cv-pdf-identity';
-        identity.textContent = author.textContent.trim();
-        title.prepend(identity);
+      if (!author || !avatar || !title) throw new Error('Missing author identity or avatar in the rendered web CV');
+
+      const pdfHeader = document.createElement('div');
+      pdfHeader.className = 'cv-pdf-header';
+      const details = document.createElement('div');
+      details.className = 'cv-pdf-header__details';
+      const addText = (className, value) => {
+        if (!value) return;
+        const element = document.createElement('div');
+        element.className = className;
+        element.textContent = value.trim();
+        details.append(element);
+      };
+      addText('cv-pdf-name', author.textContent);
+      addText('cv-pdf-position', bio?.textContent);
+      addText('cv-pdf-institution', university?.textContent);
+
+      const contact = document.createElement('div');
+      contact.className = 'cv-pdf-contact';
+      if (email) {
+        const emailLink = document.createElement('a');
+        emailLink.href = email.href;
+        emailLink.textContent = email.href.replace(/^mailto:/, '');
+        contact.append(emailLink);
       }
+      if (github) {
+        if (contact.childNodes.length) contact.append(document.createTextNode('  ·  '));
+        const githubLink = document.createElement('a');
+        githubLink.href = github.href;
+        githubLink.textContent = github.href.replace(/^https?:\/\//, '');
+        contact.append(githubLink);
+      }
+      details.append(contact);
+      pdfHeader.append(details);
+
+      const photo = document.createElement('div');
+      photo.className = 'cv-pdf-header__photo';
+      const img = avatar.cloneNode(true);
+      img.className = 'cv-pdf-avatar';
+      img.loading = 'eager';
+      img.decoding = 'sync';
+      photo.append(img);
+      pdfHeader.append(photo);
+      title.prepend(pdfHeader);
       return count;
     }, publicSite);
     if (links < 5) throw new Error('CV contains unexpectedly few working hyperlinks: ' + links);
@@ -114,8 +158,15 @@ async function main() {
       '  .masthead, .sidebar, .breadcrumbs, .page__footer, .page__meta, footer, #footer, .page__related, .cv-download { display: none !important; }',
       '  #main, .page, article.page, .page__inner-wrap, .page__content, .initial-content { display: block !important; float: none !important; width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }',
       '  .page__inner-wrap > header { margin: 0 0 10pt !important; padding: 0 !important; border: 0 !important; }',
-      '  .cv-pdf-identity { display: block !important; margin: 0 0 2pt !important; font-size: 16pt !important; font-weight: 700 !important; letter-spacing: .01em; }',
-      '  .page__title { font-size: 15pt !important; line-height: 1.2 !important; margin: 0 0 12pt !important; padding: 0 0 5pt !important; border-bottom: 1px solid #bfcbd7 !important; }',
+      '  .page__inner-wrap > header .page__title { display: none !important; }',
+      '  .cv-pdf-header { display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 15pt !important; margin: 0 0 11pt !important; padding: 0 0 9pt !important; border-bottom: 1px solid #bfcbd7 !important; break-inside: avoid-page !important; }',
+      '  .cv-pdf-header__details { flex: 1 1 auto !important; min-width: 0 !important; }',
+      '  .cv-pdf-name { font-size: 18pt !important; font-weight: 700 !important; line-height: 1.2 !important; margin: 0 0 4pt !important; }',
+      '  .cv-pdf-position { font-size: 10.2pt !important; font-weight: 600 !important; line-height: 1.3 !important; margin: 0 0 2pt !important; }',
+      '  .cv-pdf-institution { font-size: 9.3pt !important; line-height: 1.3 !important; margin: 0 0 4pt !important; }',
+      '  .cv-pdf-contact { font-size: 8.7pt !important; line-height: 1.4 !important; overflow-wrap: anywhere !important; }',
+      '  .cv-pdf-header__photo { flex: 0 0 auto !important; }',
+      '  .cv-pdf-avatar { display: block !important; width: 72pt !important; height: 90pt !important; object-fit: cover !important; object-position: center top !important; border-radius: 4pt !important; }',
       '  .page__content h2, .page__content .home-section-heading { font-size: 11.5pt !important; margin: 12pt 0 5pt !important; padding: 0 0 2pt !important; border-bottom: 1px solid #dbe2ea !important; break-after: avoid-page !important; page-break-after: avoid !important; }',
       '  .page__content p, .page__content div, .page__content dd, .page__content li { font-size: inherit; }',
       '  .page__content p { margin: 3pt 0 5pt !important; }',
@@ -145,6 +196,16 @@ async function main() {
 
     await page.emulateMedia({ media: 'print' });
     await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      const img = document.querySelector('.cv-pdf-avatar');
+      const name = document.querySelector('.cv-pdf-name');
+      if (!img || !name || !name.textContent.trim()) throw new Error('PDF author header was not constructed');
+      await img.decode();
+      if (!img.complete || img.naturalWidth < 10) throw new Error('PDF portrait failed to load');
+      if (getComputedStyle(document.querySelector('.page__title')).display !== 'none') {
+        throw new Error('The redundant Curriculum Vitae heading was not hidden in PDF');
+      }
+    });
     // Some theme elements animate into view. Allow them to settle before printing.
     await page.waitForTimeout(1100);
     await fs.mkdir(path.dirname(output), { recursive: true });
