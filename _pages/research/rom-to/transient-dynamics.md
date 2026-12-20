@@ -31,7 +31,12 @@ research_tools:
 
 Transient dynamic topology optimization requires repeated structural and sensitivity analyses over numerous time steps and optimization iterations. The computational cost becomes particularly significant for large-scale finite element models.
 
-{% include components/research-diagram.html image="/images/research/rom-transient/motivation.svg" alt="Forward primal and backward adjoint analyses repeated during optimization" caption="Repeated large-scale linear system solves in transient dynamic topology optimization." width=680 height=330 %}
+{% include components/research-figure.html
+    image="/images/research/rom-transient/motivation.svg"
+    alt="Repeated primal and adjoint linear system solves during transient dynamic topology optimization"
+    caption="Repeated primal and adjoint linear system solves during transient dynamic topology optimization."
+    width="680px"
+%}
 
 This research develops an adaptive reduced-order modeling (ROM) framework that combines information from preceding optimization iterations with newly computed solutions during the current transient analysis. The objective is to accelerate large-scale topology optimization by speeding up the solution of linear systems while maintaining sufficient accuracy in structural responses and optimization results.
 
@@ -47,13 +52,11 @@ This research develops an adaptive reduced-order modeling (ROM) framework that c
 
 The full-order linear system is approximated in a lower-dimensional subspace using Galerkin projection. The reduced basis <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Φ</mi><mo>=</mo><mo>[</mo><msub><mi mathvariant="bold">φ</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi mathvariant="bold">φ</mi><mi>r</mi></msub><mo>]</mo><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>N</mi><mo>×</mo><mi>r</mi></mrow></msup></mrow></math>, with <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>≪</mo><mi>N</mi></mrow></math>, consists of basis vectors representing dominant patterns of previously computed full-order solutions. Each vector <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="bold">φ</mi><mi>i</mi></msub></math> is a full-order vector, while the reduced coordinates <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">θ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>r</mi></msup></mrow></math> provide the coefficients for approximating the solution. In this work, the basis is constructed using POD and enriched through incremental SVD.
 
-{% include components/research-diagram.html
+{% include components/research-figure.html
     image="/images/research/rom-transient/galerkin-projection.svg"
-    alt="Galerkin projection from full-order matrix A of size N by N to reduced-order matrix A-r of size r by r, with the corresponding linear equations and solution approximation"
+    alt="Galerkin projection from a full-order system of dimension N to a reduced-order system of dimension r"
     caption="Galerkin projection from the full-order to the reduced-order system."
-    width=1200
-    height=675
-    max_width="760px"
+    width="760px"
 %}
 
 <!--
@@ -101,15 +104,20 @@ The same ROM/FOM solution procedure is independently applied to the primal and a
 
 ### Combined offline–online basis update strategy
 
-The proposed strategy addresses changes in structural properties between optimization iterations and variations in the transient response within each iteration. it includes:
+The proposed strategy addresses changes in structural properties between optimization iterations and variations in the transient response within each iteration. It consists of two complementary steps:
 
 - **Offline basis construction:** Proper Orthogonal Decomposition (POD) is performed between consecutive optimization iterations using the entire preceding solution trajectory, including accepted ROM and FOM solutions.
 
-- **Online basis enrichment:** Initialized as the offline basis constructed at the preceding optimization itertion. During the current transient analysis, the basis is adaptively enriched through incremental singular value decomposition (ISVD) whenever an additional full-order solution is required.
+- **Online basis enrichment:** At the start of the current optimization iteration, the online basis is initialized using the offline basis. During transient analysis, it is adaptively enriched through incremental singular value decomposition (ISVD) whenever an additional full-order solution is required.
 
 The combined strategy retains previously acquired information while adapting to newly encountered structural responses, without a separate pre-training stage.
 
-{% include components/research-diagram.html image="/images/research/rom-transient/basis-update1.svg" alt="Time-step trajectories linked by offline POD with online incremental SVD at selected full-order solves" caption="Combined offline–online basis update strategy." width=680 height=340 %}
+{% include components/research-figure.html
+    image="/images/research/rom-transient/basis-update1.svg"
+    alt="Offline POD basis construction between optimization iterations and online incremental SVD enrichment during the current transient analysis"
+    caption="Combined offline–online basis update strategy."
+    width="680px"
+%}
 
 ### Efficient numerical implementation
 
@@ -119,7 +127,7 @@ For linear elastic problems, the system matrix remains unchanged throughout the 
 
 ### Influence of offline basis rank
 
-A two-dimensional cantilever beam subjected to different excitation frequencies 20 Hz and 125 Hz is considered. The objective is to minimize the L2-norm of dynamic compliance under a material volume constraint of 0.4. Three ROM configurations (ROM0, ROM5 and ROM10) use offline ranks of 0, 5 and 10 with the same maximum basis rank of 20.
+A two-dimensional cantilever beam is considered under excitation frequencies of 20 and 125 Hz. The objective is to minimize the L2-norm of dynamic compliance under a material volume constraint of 0.4. Three ROM configurations (ROM0, ROM5 and ROM10) use offline ranks of 0, 5 and 10 with the same maximum basis rank of 20.
 
 {% include components/research-metrics.html items=rom.cantilever %}
 
@@ -132,18 +140,29 @@ A two-dimensional cantilever beam subjected to different excitation frequencies 
 
 {% include components/research-topologies.html %}
 
-{% include components/research-chart.html chart=rom.fom_ratio caption="The inherited offline basis substantially reduces full-order solves under higher-frequency excitation." %}
-{% include components/research-chart.html chart=rom.speedup caption="The most efficient offline rank depends on the excitation frequency." %}
+{% include components/research-chart.html
+    chart=rom.fom_ratio
+    caption="Full-order solve ratios at 125 Hz. The bar lengths use a 0–20% scale for readability; displayed percentages are the actual ratios."
+%}
+
+{% include components/research-chart.html
+    chart=rom.speedup
+    caption="Overall computational speed-up at 20 and 125 Hz for different offline basis ranks."
+%}
 
 At 20 Hz, the transient responses are effectively represented even without an offline basis. At 125 Hz, inheriting more information from the preceding iteration reduces the number of required FOM solves. However, ROM10 does not outperform ROM5 in total computational time, illustrating the trade-off between FOM solves and reduced-system costs.
 
 ### Influence of model size and computational cost
 
-For the frequency of 125 Hz, finer meshes are used to examine the computational efficiency of the framework. Although ROM reduces primal and adjoint solution times, the overall speed-up also depends on the cost of matrix factorization, projection, and basis updates.
-For larger models, rejected ROM solves incur greater relative computational overhead. Higher ROM acceptance rates therefore become increasingly important for achieving computational savings. 
-{% include components/research-chart.html chart=rom.mesh caption="The overall speed-up decreases with mesh refinement in these examples." %}
+At 125 Hz, finer meshes are used to examine the computational efficiency of the framework. Although ROM reduces primal and adjoint solution times, the overall speed-up also depends on the cost of matrix factorization, projection, and basis updates.
+For larger models, rejected ROM solves incur greater relative computational overhead. Higher ROM acceptance rates therefore become increasingly important for achieving computational savings.
 
-The absolute objective difference	and mean absolute density difference are shown in the following table.
+{% include components/research-chart.html
+    chart=rom.mesh
+    caption="Overall computational speed-up at 125 Hz (ROM5) for three mesh resolutions."
+%}
+
+The absolute objective difference and mean absolute density difference are reported below.
 
 | Mesh | Absolute objective difference | Mean absolute density difference |
 | --- | ---: | ---: |
@@ -174,7 +193,7 @@ The proposed framework is applied to a three-dimensional bracket subjected to co
     width="720px"
 %}
 
-<div class="research-visual">
+<figure class="research-visual">
   <div class="research-visual__title">Transient loading histories</div>
   <svg id="rom-loading-chart" width="680" height="280" viewBox="0 0 680 280" style="display:block;width:100%;height:auto;" role="img" aria-label="Applied Fx and Fz load histories calculated from the specified sinusoidal components">
     <g fill="currentColor" font-size="13" font-family="Arial,sans-serif">
@@ -185,7 +204,8 @@ The proposed framework is applied to a three-dimensional bracket subjected to co
   <div class="research-legend"><span><span class="research-swatch" style="--series-color:#527fae"></span>Fₓ</span><span><span class="research-swatch" style="--series-color:#b55d43"></span>F𝓏</span></div>
   <script type="application/json" id="rom-loading-data">{{ rom.loading | jsonify }}</script>
   <noscript>Load components are superpositions of six sinusoidal functions over 0.12 s.</noscript>
-</div>
+  <figcaption>Transient load histories applied to the three-dimensional bracket.</figcaption>
+</figure>
 
 ### Accuracy and reduction effectiveness
 
