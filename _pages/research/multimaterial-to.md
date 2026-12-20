@@ -62,7 +62,7 @@ Here, <span class="research-math-inline" markdown="0">\(E_{\infty}\)</span> is t
 
 ### Multi-material interpolation
 
-The DMO formulation combines material interpolation with RAMP penalization. For a material property <span class="research-math-inline" markdown="0">\(\psi\)</span>, the contribution of each candidate material is controlled by an interpolation weight:
+RAMP penalization <span class="research-citation">[<a href="#ref-1">1</a>]</span> is combined with the DMO formulation <span class="research-citation">[<a href="#ref-2">2</a>]</span> for multi-material interpolation. For a material property <span class="research-math-inline" markdown="0">\(\psi\)</span>, the contribution of each candidate material is controlled by an interpolation weight:
 
 <div class="research-equation" style="width: 100%; overflow-x: auto;">
 \[
@@ -105,7 +105,7 @@ The transient structural response is evaluated using the finite element equation
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(\mathbf{M}\)</span> is the global mass matrix, <span class="research-math-inline" markdown="0">\(\mathbf{a}(t)\)</span> is the acceleration vector, and <span class="research-math-inline" markdown="0">\(\mathbf{F}^{\mathrm{int}}(t)\)</span> and <span class="research-math-inline" markdown="0">\(\mathbf{F}^{\mathrm{ext}}(t)\)</span> are the internal and external force vectors. Viscoelastic damping is included through the history-dependent internal forces. Newmark's <span class="research-math-inline" markdown="0">\(\beta\)</span> method is used for time integration.
+Here, <span class="research-math-inline" markdown="0">\(\mathbf{M}\)</span> is the global mass matrix, <span class="research-math-inline" markdown="0">\(\mathbf{a}(t)\)</span> is the acceleration vector, and <span class="research-math-inline" markdown="0">\(\mathbf{F}^{\mathrm{int}}(t)\)</span> and <span class="research-math-inline" markdown="0">\(\mathbf{F}^{\mathrm{ext}}(t)\)</span> are the internal and external force vectors. Viscoelastic damping is included through the history-dependent internal forces. Newmark's <span class="research-math-inline" markdown="0">\(\beta\)</span> method <span class="research-citation">[<a href="#ref-3">3</a>]</span> is used for time integration.
 
 ### Sensitivity analysis and optimization
 
@@ -298,3 +298,11 @@ The energy dissipation maximization design exhibits pronounced differences in di
 ### Key findings
 
 The examples highlight how candidate-material interpolation, loading duration, and the choice of objective function influence optimized layouts and dynamic responses. They also illustrate the potential of distributing viscoelastic materials to attenuate vibrations and tailor seismic response.
+
+## References
+
+<ol class="research-references" markdown="0">
+  <li id="ref-1">M. Stolpe and K. Svanberg (2001), <strong>"An alternative interpolation scheme for minimum compliance topology optimization."</strong> <em>Structural and Multidisciplinary Optimization</em>, 22, 116–124. <a href="https://doi.org/10.1007/s001580100129">DOI: 10.1007/s001580100129</a>.</li>
+  <li id="ref-2">J. Stegmann and E. Lund (2005), <strong>"Discrete material optimization of general composite shell structures."</strong> <em>International Journal for Numerical Methods in Engineering</em>, 62(14), 2009–2027. <a href="https://doi.org/10.1002/nme.1259">DOI: 10.1002/nme.1259</a>.</li>
+  <li id="ref-3">N. M. Newmark (1959), <strong>"A method of computation for structural dynamics."</strong> <em>Journal of the Engineering Mechanics Division</em>, 85(3), 67–94. <a href="https://doi.org/10.1061/JMCEA3.0000098">DOI: 10.1061/JMCEA3.0000098</a>.</li>
+</ol>
