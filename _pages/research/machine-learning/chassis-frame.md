@@ -46,7 +46,7 @@ Transolver <span class="research-citation">[<a href="#ref-1">1</a>]</span> emplo
 
 GeoTransolver extends this concept by introducing **Geometry-Aware Latent Embeddings (GALE)**, which incorporate geometric information and global operating conditions into the attention mechanism. This helps preserve geometric and parameter-dependent context throughout the network <span class="research-citation">[<a href="#ref-2">2</a>]</span>. Furthermore, the **Fast Low-rank Attention Routing Engine (FLARE)** provides an efficient attention mechanism designed to reduce computational and memory requirements while preserving global information exchange <span class="research-citation">[<a href="#ref-4">4</a>]</span>.
 
-For this benchmark, I use the open-source <span class="research-citation"><a href="#ref-5">NVIDIA PhysicsNeMo framework</a></span> and its GeoTransolver implementation <span class="research-citation">[<a href="#ref-2">2</a>, <a href="#ref-4">4</a>]</span>, with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
+For this benchmark, I use the open-source **NVIDIA PhysicsNeMo** framework <span class="research-citation">[<a href="#ref-5">5</a>]</span> and its GeoTransolver implementation <span class="research-citation">[<a href="#ref-2">2</a>, <a href="#ref-4">4</a>]</span>, with the **GALE–FLARE attention configuration**. The model incorporates geometric information and global design/loading parameters, while the optional local-feature extraction module is disabled.
 
 ### One-Shot Prediction
 
@@ -77,7 +77,7 @@ For each training sample, the model minimizes the **Mean Squared Error (MSE)** o
 \]
 </div>
 
-Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted load steps, and response components, respectively. The notations <span class="research-math-inline" markdown="0">\(\tilde{(\cdot)}\)</span> and <span class="research-math-inline" markdown="0">\(\hat{(\cdot)}\)</span> denote normalized and predicted response quantities, respectively. Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations <span class="research-citation">[<a href="#ref-3">4</a>]</span>.
+Here, <span class="research-math-inline" markdown="0">\(N\)</span>, <span class="research-math-inline" markdown="0">\(T\)</span>, and <span class="research-math-inline" markdown="0">\(D\)</span> denote the numbers of nodes, predicted load steps, and response components, respectively. The notations <span class="research-math-inline" markdown="0">\(\tilde{(\cdot)}\)</span> and <span class="research-math-inline" markdown="0">\(\hat{(\cdot)}\)</span> denote normalized and predicted response quantities, respectively. Unlike autoregressive approaches, which sequentially generate each state using previous predictions, the one-shot approach predicts all predefined states simultaneously. This avoids recursive error accumulation and eliminates the need for sequential model evaluations <span class="research-citation">[<a href="#ref-4">4</a>]</span>.
 
 ## Benchmark Configuration
 
@@ -141,7 +141,7 @@ The training loss decreased from approximately **2.05 × 10⁻¹** at the first 
 
 ### Evaluation
 
-Each of these 9 test samples contributed 10 predicted load steps, giving 90 sample–step comparisons. Prediction accuracy was quantified using the **Relative L₂ Error (%)** for displacement, von Mises stress, and equivalent strain:
+Each of the nine test samples contributed 10 predicted load steps, giving 90 sample–step comparisons. Prediction accuracy was quantified using the **Relative L₂ Error (%)** for displacement, von Mises stress, and equivalent strain:
 
 <div class="research-math-display" style="text-align:center; margin:1.25em 0; overflow-x:auto;" markdown="0">
 \[
@@ -248,7 +248,7 @@ Here, <span class="research-math-inline" markdown="0">\(N\)</span> is the number
 
   </div>
 
-  <figcaption>Figure 3. Relative L₂ error profiles for two representative samples. The percentages shown below each sample are averaged over 10 load steps.</figcaption>
+  <figcaption>Figure 3. Relative L₂ error profiles and stress distributions for two representative samples. The percentages shown below each sample are averaged over 10 load steps.</figcaption>
 </figure>
 
 The mean prediction error was also evaluated across all test samples at each load step:
