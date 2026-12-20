@@ -13,8 +13,6 @@ redirect_from:
 
 {{ site.data.profile.intro | escape }}
 
-Expected graduation: {{ site.data.profile.expected_graduation | escape }}
-
 <h2 class="home-section-heading" id="education">Education</h2>
 
 {% include components/profile-education.html %}
