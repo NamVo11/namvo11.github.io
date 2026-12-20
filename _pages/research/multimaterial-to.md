@@ -59,7 +59,13 @@ The finite element method and Newmark's β method are used to evaluate the struc
 
 The adjoint variable method accounts for stress history and time integration. The Method of Moving Asymptotes (MMA) updates the design variables under multiple material volume constraints. The investigated objectives include the L2-norm of dynamic compliance and the sum of squared displacements at target degrees of freedom.
 
-{% include components/research-figure.html image="/images/research/viscoelastic/optimization-workflow.png" alt="Optimization workflow from initialization and filtering through transient analysis, sensitivity analysis and MMA updates" caption="Multi-material topology optimization workflow." max_width="720px" %}
+{% include components/research-figure.html
+    image="/images/research/viscoelastic/optimization-workflow.png"
+    alt="Optimization workflow from initialization and filtering through transient analysis, sensitivity analysis and MMA updates"
+    caption="Multi-material topology optimization workflow."
+    width="80%"
+%}
+
 
 ## Numerical Results
 
