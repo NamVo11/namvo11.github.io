@@ -43,7 +43,16 @@ This research develops a numerical framework for multi-material topology optimiz
 
 ### Viscoelastic material modeling
 
-The generalized Maxwell model represents the time-dependent constitutive response using relaxation moduli expressed as Prony series.
+The generalized Maxwell model represents the time-dependent constitutive response through a Prony-series relaxation modulus (Eq. 2 in the paper):
+
+<div class="research-equation" style="width: 100%; overflow-x: auto;">
+\[
+E(t)=E_{\infty}+\sum_{j=1}^{N_p}E_j\exp\!\left(-\frac{t}{\tau_j}\right).
+\tag{2}
+\]
+</div>
+
+Here, \(E_{\infty}\) is the long-term elastic modulus, and each Maxwell branch has modulus \(E_j\) and relaxation time \(\tau_j=\eta_j/E_j\).
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/maxwell-model.png"
@@ -54,15 +63,81 @@ The generalized Maxwell model represents the time-dependent constitutive respons
 
 ### Multi-material interpolation
 
-The DMO formulation incorporates RAMP penalization to interpolate material properties and favor distinct material phases. Extended RAMP is used as a comparison method to examine the influence of candidate-material ordering.
+The DMO formulation combines material interpolation with RAMP penalization. For a material property \(\psi\), the interpolation weights are defined as (Eq. 29):
+
+<div class="research-equation" style="width: 100%; overflow-x: auto;">
+\[
+\begin{aligned}
+\psi^e &= \sum_{b=0}^{N_m}W_b^e\psi_b,\\
+W_b^e &= \bar{\rho}_b^e
+\prod_{\substack{a=1\\a\ne b}}^{N_m}
+\left(1-\bar{\rho}_a^e\right),\quad b\ne 0,\\
+W_0^e &= 1-\sum_{b=1}^{N_m}W_b^e.
+\end{aligned}
+\tag{29}
+\]
+</div>
+
+Here, \(b=0\) denotes the void phase, \(N_m\) is the number of candidate solid materials, and \(\bar{\rho}_b^e\) is the RAMP-penalized density of material \(b\) in element \(e\). For two solid materials and a void phase, this becomes (Eq. 30):
+
+<div class="research-equation" style="width: 100%; overflow-x: auto;">
+\[
+\begin{aligned}
+\psi^e={}&\psi_0
++\frac{\rho_1^e}{1+q(1-\rho_1^e)}
+\left(1-\frac{\rho_2^e}{1+q(1-\rho_2^e)}\right)
+(\psi_1-\psi_0)\\
+&+\frac{\rho_2^e}{1+q(1-\rho_2^e)}
+\left(1-\frac{\rho_1^e}{1+q(1-\rho_1^e)}\right)
+(\psi_2-\psi_0).
+\end{aligned}
+\tag{30}
+\]
+</div>
+
+Here, \(\rho_b^e\) is the physical density before RAMP penalization and \(q\) is the penalty parameter. Extended RAMP is used as a comparison method to examine the influence of candidate-material ordering.
 
 ### Transient dynamic analysis
 
-The finite element method and Newmark's β method are used to evaluate the structural response, including the history-dependent internal forces of viscoelastic materials.
+The transient response is governed by the finite element equation of motion (Eq. 33):
+
+<div class="research-equation" style="width: 100%; overflow-x: auto;">
+\[
+\mathbf{M}\mathbf{a}(t)+\mathbf{F}^{\mathrm{int}}(t)
+=\mathbf{F}^{\mathrm{ext}}(t).
+\tag{33}
+\]
+</div>
+
+Here, \(\mathbf{M}\) is the global mass matrix, \(\mathbf{a}(t)\) is the acceleration vector, and \(\mathbf{F}^{\mathrm{int}}(t)\) and \(\mathbf{F}^{\mathrm{ext}}(t)\) are the internal and external force vectors. Viscoelastic damping is included through the history-dependent internal forces. Newmark's \(\beta\) method is used for time integration.
 
 ### Sensitivity analysis and optimization
 
-The adjoint variable method accounts for the history-dependent viscoelastic response and time integration. The Method of Moving Asymptotes (MMA) updates the design variables subject to material volume fraction constraints. The cantilever examples minimize the **L2 norm of dynamic compliance**, while the building application considers different objectives described below.
+For the cantilever examples, the objective is the **L2 norm of dynamic compliance** (Eq. 39), substituted directly into the constrained optimization problem (Eq. 38):
+
+<div class="research-equation" style="width: 100%; overflow-x: auto;">
+\[
+\begin{aligned}
+\underset{\mathbf{x}}{\operatorname{minimize}}\quad
+& \sqrt{\sum_{i=0}^{n}
+\left[\left(\mathbf{F}^{\mathrm{ext}}_i\right)^{\mathsf T}
+\mathbf{u}_i\right]^2}\\[3pt]
+\text{subject to}\quad
+& G_b(\mathbf{x}_b)=
+\frac{\sum_{e=1}^{N_e}\bar{\bar{\rho}}_b^e(\mathbf{x}_b)\,v^e}
+{\sum_{e=1}^{N_e}v^e}
+\le V_{\mathrm{frac},b},
+\quad b=1,\ldots,N_m,\\
+& \mathbf{M}\mathbf{a}_i+\mathbf{F}_i^{\mathrm{int}}
+=\mathbf{F}_i^{\mathrm{ext}},
+\quad i=0,\ldots,n,\\
+& 0<x_{\min}\le x_b\le 1.
+\end{aligned}
+\tag{38--39}
+\]
+</div>
+
+Here, \(\bar{\bar{\rho}}_b^e\) denotes the physical density used in the volume constraint, \(v^e\) is the element volume, and \(V_{\mathrm{frac},b}\) is the prescribed volume fraction for material \(b\). Adjoint sensitivities account for the viscoelastic stress history and time integration, while the Method of Moving Asymptotes (MMA) updates the design variables. The building examples use different objectives, described below.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/optimization-workflow.png"
