@@ -64,7 +64,7 @@ The adjoint variable method accounts for stress history and time integration. Th
     version="68516dc"
     alt="Optimization workflow from initialization and filtering through transient analysis, sensitivity analysis and MMA updates"
     caption="Multi-material topology optimization workflow."
-    width="80%"
+    width="100%"
 %}
 
 
@@ -72,13 +72,16 @@ The adjoint variable method accounts for stress history and time integration. Th
 
 ### Multi-material design and scalability
 
-Compared with extended RAMP, the DMO formulation reduces undesired material mixing and produces clear material regions for both orders of candidate materials in the investigated examples.
+The optimization considers multiple material phases, including a void phase, with two different material arrangements in the interpolation scheme (Orders A and B). Topology optimization is performed using both the extended RAMP and DMO formulations. Compared with extended RAMP, DMO reduces undesired material mixing and produces clearly defined material regions for both material orders in the investigated examples.
 
 {% include components/research-figure.html image="/images/research/viscoelastic/ramp-dmo-comparison.png" alt="Comparison of extended RAMP and DMO for two material orders under the same loading duration" caption="Comparison of extended RAMP and DMO for Orders A and B at a loading duration of 0.3 s." max_width="760px" %}
 
-The framework also accommodates five and eight candidate viscoelastic materials and three-dimensional design problems.
+With the DMO, the framework also accommodates five and eight candidate viscoelastic materials and three-dimensional design problems.
 
 {% include components/research-figure.html image="/images/research/viscoelastic/five-eight-materials.png" alt="Optimized cantilever topologies with five and eight viscoelastic materials" caption="Optimized material distributions with (a) five and (b) eight viscoelastic materials." max_width="760px" %}
+
+{% include components/research-figure.html image="/images/research/multimaterial-3d.png" alt="Optimized cantilever topologies with five and eight viscoelastic materials" caption="Optimized material distributions with (a) five and (b) eight viscoelastic materials." max_width="760px" %}
+
 
 ### Influence of dynamic loading
 
