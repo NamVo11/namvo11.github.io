@@ -1,12 +1,51 @@
-<figure class="research-visual">
-  <div class="research-visual__title">Full-order solve ratio</div>
-  {% for item in include.items %}
-  <div class="research-comparison__row">
-    <div class="research-comparison__header"><strong>{{ item.label }}</strong><strong>{{ item.ratio }}%</strong></div>
-    <div class="research-acceptance-track" role="img" aria-label="{{ item.ratio }} percent full-order solves"><span style="width:{{ item.ratio }}%"></span></div>
-    <div class="research-note">{{ item.count }} full-order solves out of 60,501 solve steps</div>
+{% comment %}
+Shared 100% stacked FOM/accepted-ROM solve ratio figure.
+Use chart=rom.fom_ratio for grouped configurations or items=rom.acceptance for a single case.
+{% endcomment %}
+<figure class="research-visual research-fom-ratio">
+  <div class="research-visual__title">{{ include.chart.title | default: "Full-order solve ratio" | escape }}</div>
+
+  {% if include.chart %}
+    {% for row in include.chart.rows %}
+      <div class="research-fom-ratio__group">
+        <strong class="research-fom-ratio__group-title">{{ row.label | escape }}</strong>
+        {% for ratio in row.values %}
+          {% assign idx = forloop.index0 %}
+          {% assign analysis = include.chart.series[idx] %}
+          {% assign rom_ratio = 100.0 | minus: ratio | round: 2 %}
+          <div class="research-comparison__row">
+            <div class="research-comparison__header">
+              <span>{{ analysis.label | escape }} analysis</span>
+              <strong>FOM: {{ ratio }}%</strong>
+            </div>
+            <div class="research-acceptance-track" role="img" aria-label="{{ row.label | escape }}, {{ analysis.label | escape }}: {{ ratio }} percent FOM solves and {{ rom_ratio }} percent accepted ROM solves">
+              <span style="width:{{ ratio }}%;"></span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  {% else %}
+    {% for item in include.items %}
+      {% assign rom_ratio = 100.0 | minus: item.ratio | round: 2 %}
+      <div class="research-comparison__row">
+        <div class="research-comparison__header">
+          <strong>{{ item.label | escape }}</strong>
+          <strong>FOM: {{ item.ratio }}%</strong>
+        </div>
+        <div class="research-acceptance-track" role="img" aria-label="{{ item.label | escape }}: {{ item.ratio }} percent FOM solves and {{ rom_ratio }} percent accepted ROM solves">
+          <span style="width:{{ item.ratio }}%;"></span>
+        </div>
+        {% if item.count %}
+          <div class="research-note">{{ item.count | escape }} full-order solves out of 60,501 solution steps</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="research-legend">
+    <span><span class="research-swatch" style="--series-color:#b55d43"></span>FOM solves</span>
+    <span><span class="research-swatch" style="--series-color:#527fae"></span>Accepted ROM solves</span>
   </div>
-  {% endfor %}
-  <div class="research-legend"><span><span class="research-swatch" style="--series-color:#b55d43"></span>FOM solves</span><span><span class="research-swatch" style="--series-color:#527fae"></span>Accepted ROM solves</span></div>
-  <figcaption>Full-order solve ratios for the primal and adjoint analyses of the three-dimensional bracket.</figcaption>
+  <figcaption>{{ include.caption | default: "Full-order and accepted reduced-order solve ratios (100% per bar)." | escape }}</figcaption>
 </figure>
