@@ -47,19 +47,20 @@ This research develops an adaptive reduced-order modeling (ROM) framework that c
 
 ### Projection-based reduced-order modeling
 
-The full-order linear system is approximated in a low-dimensional subspace using Galerkin projection. The reduced basis is constructed from previously computed solutions, allowing a much smaller system to be solved.
+The full-order linear system is approximated in a lower-dimensional subspace using Galerkin projection. The reduced basis is constructed from previously computed solutions, allowing a much smaller system to be solved.
 
-**1. Full-order system**
+**Reduced basis**
 
-The original finite element system is <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">A</mi><mi mathvariant="bold">y</mi><mo>=</mo><mi mathvariant="bold">b</mi></mrow></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">A</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>N</mi><mo>×</mo><mi>N</mi></mrow></msup></mrow></math> is the system matrix and <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">y</mi><mo>,</mo><mi mathvariant="bold">b</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>N</mi></msup></mrow></math> are the solution and right-hand-side vectors, respectively. Here, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>N</mi></math> is the number of degrees of freedom.
+The reduced basis <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Φ</mi><mo>=</mo><mo>[</mo><msub><mi mathvariant="bold">φ</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi mathvariant="bold">φ</mi><mi>r</mi></msub><mo>]</mo><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>N</mi><mo>×</mo><mi>r</mi></mrow></msup></mrow></math>, with <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>≪</mo><mi>N</mi></mrow></math>, consists of basis vectors representing dominant patterns of previously computed full-order solutions. Each vector <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi mathvariant="bold">φ</mi><mi>i</mi></msub></math> is a full-order vector, while the reduced coordinates <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">θ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>r</mi></msup></mrow></math> provide the coefficients for approximating the solution. In this work, the basis is constructed using POD and enriched through incremental SVD.
 
-**2. Reduced basis**
-
-The reduced basis <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Φ</mi><mo>=</mo><mo>[</mo><msub><mi mathvariant="bold">φ</mi><mn>1</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi mathvariant="bold">φ</mi><mi>r</mi></msub><mo>]</mo><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>N</mi><mo>×</mo><mi>r</mi></mrow></msup></mrow></math>, with <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>≪</mo><mi>N</mi></mrow></math>, contains basis vectors representing dominant patterns of previously computed full-order solutions. The solution is approximated as <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">y</mi><mo>≈</mo><mi>Φ</mi><mi mathvariant="bold">θ</mi></mrow></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="bold">θ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>r</mi></msup></mrow></math> denotes the reduced coordinates. In this work, the basis is constructed using POD and updated through incremental SVD.
-
-**3. Galerkin projection**
-
-Substituting the reduced approximation into the full-order equation and imposing Galerkin orthogonality gives <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>Φ</mi><mi mathvariant="normal">T</mi></msup><mo>(</mo><mi mathvariant="bold">A</mi><mi>Φ</mi><mi mathvariant="bold">θ</mi><mo>−</mo><mi mathvariant="bold">b</mi><mo>)</mo><mo>=</mo><mi mathvariant="bold">0</mi></mrow></math>. This leads to the reduced system <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi mathvariant="bold">A</mi><mi>r</mi></msub><mi mathvariant="bold">θ</mi><mo>=</mo><msub><mi mathvariant="bold">b</mi><mi>r</mi></msub></mrow></math>, with <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi mathvariant="bold">A</mi><mi>r</mi></msub><mo>=</mo><msup><mi>Φ</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">A</mi><mi>Φ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>r</mi><mo>×</mo><mi>r</mi></mrow></msup></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi mathvariant="bold">b</mi><mi>r</mi></msub><mo>=</mo><msup><mi>Φ</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">b</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>r</mi></msup></mrow></math>. Thus, an <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi><mo>×</mo><mi>N</mi></mrow></math> system is replaced by an <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>×</mo><mi>r</mi></mrow></math> system.
+{% include components/research-diagram.html
+    image="/images/research/rom-transient/galerkin-projection.svg"
+    alt="Galerkin projection from full-order matrix A of size N by N to reduced-order matrix A-r of size r by r, with the corresponding linear equations and solution approximation"
+    caption="Galerkin projection from the full-order to the reduced-order system."
+    width=1200
+    height=675
+    max_width="760px"
+%}
 
 <div class="research-visual research-rank" data-rom-rank>
   <div class="research-visual__title">Explore the reduced system dimension</div>
