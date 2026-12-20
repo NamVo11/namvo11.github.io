@@ -43,12 +43,11 @@ This research develops a numerical framework for multi-material topology optimiz
 
 ### Viscoelastic material modeling
 
-The generalized Maxwell model represents the time-dependent constitutive response through a Prony-series relaxation modulus (Eq. 2 in the paper):
+The generalized Maxwell model describes the time-dependent material response through a Prony-series relaxation modulus:
 
 <div class="research-equation" style="width: 100%; overflow-x: auto;">
 \[
 E(t)=E_{\infty}+\sum_{j=1}^{N_p}E_j\exp\!\left(-\frac{t}{\tau_j}\right).
-\tag{2}
 \]
 </div>
 
@@ -63,7 +62,7 @@ Here, \(E_{\infty}\) is the long-term elastic modulus, and each Maxwell branch h
 
 ### Multi-material interpolation
 
-The DMO formulation combines material interpolation with RAMP penalization. For a material property \(\psi\), the interpolation weights are defined as (Eq. 29):
+The DMO formulation combines material interpolation with RAMP penalization. For a material property \(\psi\), the contribution of each candidate material is controlled by an interpolation weight:
 
 <div class="research-equation" style="width: 100%; overflow-x: auto;">
 \[
@@ -74,11 +73,10 @@ W_b^e &= \bar{\rho}_b^e
 \left(1-\bar{\rho}_a^e\right),\quad b\ne 0,\\
 W_0^e &= 1-\sum_{b=1}^{N_m}W_b^e.
 \end{aligned}
-\tag{29}
 \]
 </div>
 
-Here, \(b=0\) denotes the void phase, \(N_m\) is the number of candidate solid materials, and \(\bar{\rho}_b^e\) is the RAMP-penalized density of material \(b\) in element \(e\). For two solid materials and a void phase, this becomes (Eq. 30):
+Here, \(b=0\) denotes the void phase, \(N_m\) is the number of candidate solid materials, and \(\bar{\rho}_b^e\) is the RAMP-penalized density of material \(b\) in element \(e\). For two solid materials and a void phase, the interpolation can be written explicitly as:
 
 <div class="research-equation" style="width: 100%; overflow-x: auto;">
 \[
@@ -91,7 +89,6 @@ Here, \(b=0\) denotes the void phase, \(N_m\) is the number of candidate solid m
 \left(1-\frac{\rho_1^e}{1+q(1-\rho_1^e)}\right)
 (\psi_2-\psi_0).
 \end{aligned}
-\tag{30}
 \]
 </div>
 
@@ -99,13 +96,12 @@ Here, \(\rho_b^e\) is the physical density before RAMP penalization and \(q\) is
 
 ### Transient dynamic analysis
 
-The transient response is governed by the finite element equation of motion (Eq. 33):
+The transient structural response is evaluated using the finite element equation of motion:
 
 <div class="research-equation" style="width: 100%; overflow-x: auto;">
 \[
 \mathbf{M}\mathbf{a}(t)+\mathbf{F}^{\mathrm{int}}(t)
 =\mathbf{F}^{\mathrm{ext}}(t).
-\tag{33}
 \]
 </div>
 
@@ -113,7 +109,7 @@ Here, \(\mathbf{M}\) is the global mass matrix, \(\mathbf{a}(t)\) is the acceler
 
 ### Sensitivity analysis and optimization
 
-For the cantilever examples, the objective is the **L2 norm of dynamic compliance** (Eq. 39), substituted directly into the constrained optimization problem (Eq. 38):
+For the cantilever examples, the **L2 norm of dynamic compliance** is minimized subject to material volume fraction constraints and transient dynamic equilibrium:
 
 <div class="research-equation" style="width: 100%; overflow-x: auto;">
 \[
@@ -133,7 +129,6 @@ For the cantilever examples, the objective is the **L2 norm of dynamic complianc
 \quad i=0,\ldots,n,\\
 & 0<x_{\min}\le x_b\le 1.
 \end{aligned}
-\tag{38--39}
 \]
 </div>
 
