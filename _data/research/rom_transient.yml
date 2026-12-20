@@ -9,7 +9,6 @@ cantilever:
   - {label: "Maximum basis rank", value: "20"}
 bracket:
   - {label: "Hexahedral elements", value: "375,962"}
-  - {label: "Degrees of freedom", value: "1,195,920"}
   - {label: "Time steps", value: "200"}
   - {label: "Volume fraction", value: "20%"}
 timing:
