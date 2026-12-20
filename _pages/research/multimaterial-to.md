@@ -62,7 +62,7 @@ The finite element method and Newmark's β method are used to evaluate the struc
 
 ### Sensitivity analysis and optimization
 
-The adjoint variable method accounts for stress history and time integration. The Method of Moving Asymptotes (MMA) updates the design variables under multiple material volume constraints. The investigated objectives include the L2-norm of dynamic compliance and the sum of squared displacements at target degrees of freedom.
+The adjoint variable method accounts for stress history and time integration. The Method of Moving Asymptotes (MMA) updates the design variables under multiple material volume constraints. The investigated objectives is the **L2-norm of dynamic compliance**.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/optimization-workflow.png"
@@ -77,12 +77,12 @@ The adjoint variable method accounts for stress history and time integration. Th
 
 ### Multi-material design and scalability
 
-The optimization considers multiple material phases, including a void phase, with two different material arrangements in the interpolation scheme (Orders A and B). Topology optimization is performed using both the extended RAMP and DMO formulations. Compared with extended RAMP, DMO reduces undesired material mixing and produces clearly defined material regions for both material orders in the investigated examples.
+The problem of a cantilever beam considers multiple material phases, including a void phase, with two different material arrangements in the interpolation scheme (Orders A and B). Topology optimization is performed using both the extended RAMP and DMO formulations at a haft-cycle sin loading with duration of 0.3 s. Compared with extended RAMP, DMO reduces undesired material mixing and produces clearly defined material regions for both material orders in the investigated examples.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/ramp-dmo-comparison.png"
     alt="Comparison of extended RAMP and DMO for two material orders under the same loading duration"
-    caption="Comparison of extended RAMP and DMO for Orders A and B at a loading duration of 0.3 s."
+    caption="Comparison of extended RAMP and DMO for Orders A and B at a haft-cycle sin loading with duration of 0.3 s."
     width="760px"
 %}
 
@@ -97,15 +97,15 @@ With the DMO, the framework also accommodates five and eight candidate viscoelas
 
 {% include components/research-figure.html
     image="/images/research/multimaterial-3d.png"
-    alt="Optimized cantilever topologies with five and eight viscoelastic materials"
-    caption="Optimized material distributions with (a) five and (b) eight viscoelastic materials."
-    width="760px"
+    alt="3D cantilver beam"
+    caption="3D cantilver beam."
+    width="70%"
 %}
 
 
 ### Influence of dynamic loading
 
-The optimized material distributions change significantly with loading duration. Under rapidly applied loads, material placement is strongly influenced by inertial effects, whereas under more gradual loading, stiffness enhancement becomes increasingly important. These results highlight the limitations of neglecting inertia in topology optimization under transient loading.
+Next, we consider the above problem at a single-cycle sin loading with different durations. Under rapidly applied loads, material placement is strongly influenced by inertial effects, whereas under more gradual loading, stiffness enhancement becomes increasingly important. These results highlight the limitations of neglecting inertia in topology optimization under transient loading.
 
 {% include components/research-figure.html
     image="/images/research/viscoelastic/loading-duration.png"
@@ -114,77 +114,111 @@ The optimized material distributions change significantly with loading duration.
     width="760px"
 %}
 
-### Vibration reduction
-
-In the investigated cantilever example, viscoelastic materials are concentrated in regions of high strain energy, allowing effective energy dissipation. Compared with the optimized elastic-only structure, the elastic–viscoelastic design exhibits a substantially faster decay of free vibration.
-
-{% include components/research-figure.html
-    image="/images/research/viscoelastic/vibration-reduction.png"
-    alt="Two optimized vertical cantilevers and their horizontal displacement histories"
-    caption="Material layouts and displacement responses: elastic–viscoelastic versus elastic-only designs."
-    width="760px"
-%}
-
-## Engineering Applications
-
 ### Lateral force-resisting systems of high-rise buildings
 
-The topology optimization framework was investigated for the design of lateral force-resisting systems in high-rise buildings under seismic excitation. Different optimization objectives were considered: displacement minimization, energy dissipation maximization, and peak inter-story drift ratio minimization.
+The proposed framework is applied to the design of lateral force-resisting systems in buildings subjected to seismic excitation. A four-story building model was considered, with a design domain comprising three viscoelastic material phases and a non-design domain consisting of an elastic material. Three optimization problems with volume fraction constraints and different objective functions were investigated: displacement minimization, energy dissipation maximization, and peak inter-story drift ratio minimization.
 
 {% include components/research-figure.html
-    image="/images/research/viscoelastic/building-designs.png"
+    image="/images/research/viscoelastic/high_rise_building.png"
     alt="Optimized lateral force-resisting layouts for three optimization objectives"
-    caption="Optimized material layouts for three design objectives."
+    caption="High-rise building model"
     width="600px"
 %}
 
-In the investigated cases, maximizing dissipated energy subject to a displacement constraint provides better displacement and damping performance, while minimizing peak inter-story drift ratio reduces peak drift. These results illustrate the trade-offs introduced by different design objectives.
+<figure class="building-designs-figure">
+  <div class="building-designs-grid">
+
+    <!-- Design 1 -->
+    <div class="building-designs-group">
+      <div class="building-designs-item">
+        <img
+          src="{{ '/images/research/viscoelastic/optimized_building1.png' | relative_url }}"
+          alt="Optimized building design 1"
+          style="width: 52%;"
+          loading="lazy">
+
+        <video
+          autoplay muted loop playsinline preload="metadata"
+          style="width: 105%;">
+          <source
+            src="{{ '/images/research/viscoelastic/anim1.mp4' | relative_url }}"
+            type="video/mp4">
+        </video>
+      </div>
+
+      <div class="building-designs-title">
+        Displacement Minimization
+      </div>
+    </div>
+
+    <!-- Design 2 -->
+    <div class="building-designs-group">
+      <div class="building-designs-item">
+        <img
+          src="{{ '/images/research/viscoelastic/optimized_building2.png' | relative_url }}"
+          alt="Optimized building design 2"
+          style="width: 50%;"
+          loading="lazy">
+
+        <video
+          autoplay muted loop playsinline preload="metadata"
+          style="width: 95%;">
+          <source
+            src="{{ '/images/research/viscoelastic/anim2.mp4' | relative_url }}"
+            type="video/mp4">
+        </video>
+      </div>
+
+      <div class="building-designs-title">
+        Energy Dissipation Maximization
+      </div>
+    </div>
+
+    <!-- Design 3 -->
+    <div class="building-designs-group">
+      <div class="building-designs-item">
+        <img
+          src="{{ '/images/research/viscoelastic/optimized_building3.png' | relative_url }}"
+          alt="Optimized building design 3"
+          style="width: 57%;"
+          loading="lazy">
+
+        <video
+          autoplay muted loop playsinline preload="metadata"
+          style="width: 92%;">
+          <source
+            src="{{ '/images/research/viscoelastic/anim3.mp4' | relative_url }}"
+            type="video/mp4">
+        </video>
+      </div>
+
+      <div class="building-designs-title">
+        Peak Inter-Story Drift Ratio Minimization
+      </div>
+    </div>
+
+  </div>
+
+  <figcaption>
+    Optimized material layouts for three design objectives.
+  </figcaption>
+</figure>
+
+
+In the investigated cases, maximizing dissipated energy provides better displacement and damping performance, while minimizing peak inter-story drift ratio reduces peak drift. These results illustrate the trade-offs introduced by different design objectives.
 
 {% include components/research-figure.html
-    image="/images/research/viscoelastic/building-drift.png"
+    image="/images/research/viscoelastic/building-drift1.png"
     alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives"
-    caption="Inter-story drift ratio histories for energy dissipation maximization and peak drift minimization."
-    width="650px"
+    caption="Inter-story drift ratio histories  obtained by energy dissipation maximization."
+    width="60%"
 %}
-
-Extended transient analyses also show the decay of stored energy after excitation ceases.
 
 {% include components/research-figure.html
-    image="/images/research/viscoelastic/building-energy-history.png"
-    alt="Total and stored energy histories for Problems 2 and 3"
-    caption="Energy histories from extended transient analysis."
-    width="600px"
+    image="/images/research/viscoelastic/building-drift2.png"
+    alt="Inter-story drift ratio histories for energy dissipation and peak drift minimization objectives"
+    caption="Inter-story drift ratio histories obtained by peak drift minimization."
+    width="60%"
 %}
 
-### Topology optimization of layer-repeated building isolators
-
-This study investigates the optimization of laminated rubber–steel isolators under cyclic loading, with the objective of maximizing normalized dissipated energy.
-
-A layer-repeated pattern formulation defines an independent material pattern for each layer and repeats it periodically within that layer. This reduces the number of design variables and supports manufacturability-oriented configurations.
-
-{% include components/research-figure.html
-    image="/images/research/viscoelastic/layer-repeated-pattern.png"
-    alt="Independent material patterns repeated periodically within each isolator layer"
-    caption="Layer-repeated pattern concept."
-    width="650px"
-%}
-
-A separate material interpolation strategy addresses the large stiffness contrast between rubber and steel, improving material discreteness and reducing undesirable hinge-like structures in the numerical examples.
-
-The optimized isolator exhibits wave-like material interfaces instead of conventional flat interfaces. Under the investigated cyclic loading conditions, absolute cumulative dissipated energy increases by **8.5%** relative to the original layered design, while normalized dissipated energy increases slightly.
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1em; margin: 1em 0; padding: 0.75em 0; border-top: 1px solid var(--global-border-color); border-bottom: 1px solid var(--global-border-color);">
-  <div><strong style="font-size: 1.25em;">172,800</strong><br><small>Finite elements</small></div>
-  <div><strong style="font-size: 1.25em;">7,200</strong><br><small>Design variables</small></div>
-  <div><strong style="font-size: 1.25em;">8</strong><br><small>Optimized layers</small></div>
-  <div><strong style="font-size: 1.25em;">+8.5%</strong><br><small>Absolute dissipated energy</small></div>
-</div>
-
-{% include components/research-figure.html
-    image="/images/research/viscoelastic/isolator-hysteresis.png"
-    alt="Original and optimized isolator material layouts and force-displacement hysteresis curves"
-    caption="Comparison of original and optimized layer-repeated isolators and hysteresis responses."
-    width="760px"
-%}
-
-These results are numerical investigations; manufacturing and experimental validation are outside the scope of the reported studies.
+The optimized structure obtained through energy dissipation maximization exhibits pronounced differences in displacement responses among floors, whereas the structure optimized for peak inter-story drift ratio minimization shows more uniform floor-wise displacement responses, indicating smaller relative displacements between adjacent floors.

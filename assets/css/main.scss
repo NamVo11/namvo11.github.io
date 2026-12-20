@@ -159,3 +159,92 @@
     background-color: rgba(128, 128, 128, 0.12);
     border-radius: 4px;
 }
+
+
+
+/* =====================================================
+   Building Optimization: Image + Animation Comparison
+   ===================================================== */
+
+.building-designs-figure {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.2em auto 1.5em;
+}
+
+/* Three design groups */
+.building-designs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 16px;
+  align-items: start;
+  width: 100%;
+}
+
+/* Each group */
+.building-designs-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Image + animation */
+.building-designs-item {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Individual images and videos */
+.building-designs-item img,
+.building-designs-item video {
+  display: block;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+  box-sizing: border-box;
+}
+
+/* Title below each image + animation pair */
+.building-designs-title {
+  font-size: 0.8em;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.4;
+  min-height: 3.5em;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* Caption matching research-figure.html */
+.building-designs-figure figcaption {
+  display: block;
+  width: 100%;
+  margin-top: 0.5em;
+  text-align: center;
+  font-size: 0.8em;
+  font-style: italic;
+}
+
+/* Responsive layout */
+@media (max-width: 700px) {
+  .building-designs-grid {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .building-designs-group {
+    max-width: 350px;
+    margin: 0 auto;
+  }
+}
