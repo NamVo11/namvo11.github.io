@@ -151,12 +151,21 @@ At 20 Hz, the transient responses are effectively represented even without an of
 
 ### Influence of model size and computational cost
 
-At 125 Hz, finer meshes are used to examine the computational efficiency of the framework. The overall speed-up decreases from 2.05× to 1.71× with mesh refinement, reflecting the balance between reduced full-order solve costs and the overhead of factorization, reduced-system projection, and basis updates.
+At 125 Hz, ROM5 is evaluated using three mesh resolutions to investigate how computational efficiency changes with model size.
+
+{% include components/research-acceptance.html
+    chart=rom.mesh_fom_ratio
+    caption="Full-order and accepted reduced-order solve ratios for three mesh resolutions at 125 Hz (ROM5; 100% per bar)."
+%}
+
+The FOM-solve ratios increase only moderately with mesh refinement, from 5.69% to 8.13% for the primal analysis and from 5.44% to 7.59% for the adjoint analysis. Nevertheless, the ROM optimization time increases from 463.6 s for the 300 × 100 mesh to 6,504.4 s for the 900 × 300 mesh. This indicates that maintaining a low FOM-solve ratio alone does not guarantee comparable computational costs as the full-order system becomes larger. Matrix factorization, full-order solves, reduced-system projection, and basis updates all contribute to the computational cost.
 
 {% include components/research-chart.html
     chart=rom.mesh
     caption="Overall computational speed-up at 125 Hz (ROM5) for three mesh resolutions."
 %}
+
+The overall speed-up consequently decreases from 2.05× to 1.71× with mesh refinement, despite the relatively similar FOM-solve ratios.
 
 The absolute objective difference and mean absolute density difference are reported below.
 
