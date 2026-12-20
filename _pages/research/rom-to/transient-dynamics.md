@@ -109,7 +109,12 @@ A two-dimensional cantilever beam is subjected to different excitation frequenci
 
 {% include components/research-metrics.html items=rom.cantilever %}
 
-{% include components/research-figure.html image="/images/research/rom-transient/cantilever-model.png" alt="Cantilever geometry and single-cycle sinusoidal loading" caption="Cantilever model and applied load." max_width="720px" %}
+{% include components/research-figure.html
+    image="/images/research/rom-transient/cantilever-model.png"
+    alt="Cantilever geometry and single-cycle sinusoidal loading"
+    caption="Cantilever model and applied load."
+    width="720px"
+%}
 
 {% include components/research-topologies.html %}
 
@@ -129,7 +134,12 @@ Finer meshes are used to examine the computational efficiency of the framework. 
 {% for item in rom.mesh_accuracy %}| {{ item.mesh }} | {{ item.objective }} | {{ item.density }} |
 {% endfor %}
 
-{% include components/research-figure.html image="/images/research/rom-transient/solve-cost.png" alt="Relative costs of accepted and rejected ROM solves for three mesh resolutions" caption="Computational cost of accepted and rejected ROM solves relative to an original FOM solve." max_width="500px" %}
+{% include components/research-figure.html
+    image="/images/research/rom-transient/solve-cost.png"
+    alt="Relative costs of accepted and rejected ROM solves for three mesh resolutions"
+    caption="Computational cost of accepted and rejected ROM solves relative to an original FOM solve."
+    width="500px"
+%}
 
 For larger models, rejected ROM solves incur greater relative computational overhead. Higher ROM acceptance rates therefore become increasingly important for achieving computational savings. Different material distributions may also correspond to local optima with comparable objective values.
 
@@ -141,7 +151,12 @@ The proposed framework is applied to a three-dimensional bracket subjected to co
 
 {% include components/research-metrics.html items=rom.bracket %}
 
-{% include components/research-figure.html image="/images/research/rom-transient/bracket-model.png" alt="Three-dimensional bracket geometry, fixed regions and applied load positions" caption="Bracket geometry and boundary conditions." max_width="720px" %}
+{% include components/research-figure.html
+    image="/images/research/rom-transient/bracket-model.png"
+    alt="Three-dimensional bracket geometry, fixed regions and applied load positions"
+    caption="Bracket geometry and boundary conditions."
+    width="720px"
+%}
 
 <div class="research-visual">
   <div class="research-visual__title">Transient loading histories</div>
@@ -162,7 +177,12 @@ The optimized topology obtained using ROM5 agrees closely with the original FOM 
 
 {% include components/research-acceptance.html items=rom.acceptance %}
 
-{% include components/research-figure.html image="/images/research/rom-transient/fom-history.png" alt="Primal and adjoint full-order solve histories across optimization iterations and time steps" caption="Full-order solve histories for the primal and adjoint analyses." max_width="720px" %}
+{% include components/research-figure.html
+    image="/images/research/rom-transient/fom-history.png"
+    alt="Primal and adjoint full-order solve histories across optimization iterations and time steps"
+    caption="Full-order solve histories for the primal and adjoint analyses."
+    width="720px"
+%}
 
 ### Computational performance
 
