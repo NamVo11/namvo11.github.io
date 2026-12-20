@@ -124,7 +124,7 @@ For a fixed design within each optimization iteration, the initial and effective
 
 ### Influence of offline basis rank
 
-A two-dimensional cantilever beam is considered under excitation frequencies of 20 and 125 Hz. The objective is to minimize the L2-norm of dynamic compliance under a material volume constraint of 0.4. Three ROM configurations (ROM0, ROM5 and ROM10) use offline ranks of 0, 5 and 10 with the same maximum basis rank of 20.
+A two-dimensional cantilever beam discretized with a 300 × 100 mesh (30,000 finite elements) is considered under excitation frequencies of 20 and 125 Hz. The objective is to minimize the L2-norm of dynamic compliance under a material volume constraint of 0.4. Three ROM configurations (ROM0, ROM5 and ROM10) use offline ranks of 0, 5 and 10 with the same maximum basis rank of 20.
 
 {% include components/research-metrics.html items=rom.cantilever %}
 
@@ -151,21 +151,21 @@ At 20 Hz, the transient responses are effectively represented even without an of
 
 ### Influence of model size and computational cost
 
-At 125 Hz, ROM5 is evaluated using three mesh resolutions to investigate how computational efficiency changes with model size.
+The 300 × 100 cantilever case presented above serves as the baseline. At 125 Hz, ROM5 is further evaluated on two finer meshes (600 × 200 and 900 × 300) to investigate the influence of model size on computational cost.
 
 {% include components/research-acceptance.html
     chart=rom.mesh_fom_ratio
-    caption="Full-order and accepted reduced-order solve ratios for three mesh resolutions at 125 Hz (ROM5; 100% per bar)."
+    caption="Full-order and accepted reduced-order solve ratios at 125 Hz (ROM5) for the two finer meshes; the 300 × 100 baseline is reported above."
 %}
 
-The FOM-solve ratios increase only moderately with mesh refinement, from 5.69% to 8.13% for the primal analysis and from 5.44% to 7.59% for the adjoint analysis. Nevertheless, the ROM optimization time increases from 463.6 s for the 300 × 100 mesh to 6,504.4 s for the 900 × 300 mesh. This indicates that maintaining a low FOM-solve ratio alone does not guarantee comparable computational costs as the full-order system becomes larger. Matrix factorization, full-order solves, reduced-system projection, and basis updates all contribute to the computational cost.
+For the two finer meshes, the FOM-solve ratios remain comparable (7.48% versus 8.13% in the primal analysis and 6.82% versus 7.59% in the adjoint analysis), while the ROM optimization time increases from 2,479.8 s to 6,504.4 s. Thus, similar FOM-solve ratios do not imply similar total computation times: full-order solves and associated operations such as matrix factorization, reduced-system projection, and basis updates become more costly as the model size increases.
 
 {% include components/research-chart.html
     chart=rom.mesh
-    caption="Overall computational speed-up at 125 Hz (ROM5) for three mesh resolutions."
+    caption="Overall computational speed-up at 125 Hz (ROM5), including the 300 × 100 baseline presented above."
 %}
 
-The overall speed-up consequently decreases from 2.05× to 1.71× with mesh refinement, despite the relatively similar FOM-solve ratios.
+The overall speed-up decreases from 2.05× for the 300 × 100 baseline to 1.83× and 1.71× for the 600 × 200 and 900 × 300 meshes, respectively.
 
 The absolute objective difference and mean absolute density difference are reported below.
 
