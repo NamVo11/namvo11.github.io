@@ -4,9 +4,9 @@
   <div class="research-comparison__row">
     <div class="research-comparison__header"><strong>{{ item.label }}</strong><strong>{{ item.ratio }}%</strong></div>
     <div class="research-acceptance-track" role="img" aria-label="{{ item.ratio }} percent full-order solves"><span style="width:{{ item.ratio }}%"></span></div>
-    <div class="research-note">{{ item.count }} / 60,501 full-order solves</div>
+    <div class="research-note">{{ item.count }} full-order solves out of 60,501 solve steps</div>
   </div>
   {% endfor %}
   <div class="research-legend"><span><span class="research-swatch" style="--series-color:#b55d43"></span>FOM solves</span><span><span class="research-swatch" style="--series-color:#527fae"></span>Accepted ROM solves</span></div>
-  <figcaption>Fraction of full-order solves relative to the original optimization.</figcaption>
+  <figcaption>Full-order solve ratios for the primal and adjoint analyses of the three-dimensional bracket.</figcaption>
 </figure>
