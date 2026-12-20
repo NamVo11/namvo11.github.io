@@ -223,7 +223,7 @@ async function main() {
     const bytes = await page.pdf({
       path: output,
       format: 'A4',
-      margin: { top: '15mm', right: '16mm', bottom: '15mm', left: '16mm' },
+      margin: { top: '12mm', right: '16mm', bottom: '12mm', left: '16mm' },
       preferCSSPageSize: true,
       printBackground: true,
       tagged: true,
