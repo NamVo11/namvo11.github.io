@@ -47,68 +47,19 @@ This research develops an adaptive reduced-order modeling (ROM) framework that c
 
 ### Projection-based reduced-order modeling
 
-The full-order linear system is projected onto a low-dimensional subspace using Galerkin projection. The reduced basis represents dominant characteristics of **previously computed solutions**, allowing a much smaller system to be solved.
+The full-order linear system is approximated in a low-dimensional subspace using Galerkin projection. The reduced basis is constructed from previously computed solutions, allowing a much smaller system to be solved.
 
-<figure class="research-visual research-diagram" markdown="0">
-  <img
-    src="{{ '/images/research/rom-transient/projection.svg' | relative_url }}"
-    alt="Galerkin projection from a full-order sparse system to a smaller reduced-order system"
-    width="680" height="235" loading="lazy"
-    style="display:block; width:100%; max-width:680px; height:auto; margin:0 auto;">
+**1. Full-order system**
 
-  <div style="display:flex; flex-wrap:wrap; gap:0.5em 1.2em; align-items:start; margin-top:0.6em;">
-    <div style="flex:1 1 240px; min-width:0; text-align:center;">
-      <div style="font-size:0.88em; font-weight:600;">Full-order equation</div>
-      <div class="research-math-display" style="overflow-x:auto; margin:0.25em 0;" markdown="0">
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="A y equals b">
-  <mrow><mi mathvariant="bold">A</mi><mi mathvariant="bold">y</mi><mo>=</mo><mi mathvariant="bold">b</mi></mrow>
-</math>
-      </div>
-    </div>
-    <div style="flex:1 1 240px; min-width:0; text-align:center;">
-      <div style="font-size:0.88em; font-weight:600;">Reduced-order equation</div>
-      <div class="research-math-display" style="overflow-x:auto; margin:0.25em 0;" markdown="0">
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Phi transpose A Phi times theta equals Phi transpose b">
-  <mrow>
-    <mo>(</mo><msup><mi>Φ</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">A</mi><mi>Φ</mi><mo>)</mo>
-    <mi mathvariant="bold">θ</mi><mo>=</mo>
-    <msup><mi>Φ</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">b</mi>
-  </mrow>
-</math>
-      </div>
-    </div>
-  </div>
+The original finite element system is <span class="research-math-inline" markdown="0">\(\mathbf A\mathbf y=\mathbf b\)</span>, where <span class="research-math-inline" markdown="0">\(\mathbf A\in\mathbb R^{N\times N}\)</span> is the system matrix and <span class="research-math-inline" markdown="0">\(\mathbf y,\mathbf b\in\mathbb R^N\)</span> are the solution and right-hand-side vectors, respectively. Here, <span class="research-math-inline" markdown="0">\(N\)</span> is the number of degrees of freedom.
 
-  <div style="text-align:center; margin:0.2em 0 0.75em;">
-    <span style="font-size:0.88em; font-weight:600;">Solution approximation</span>
-    <div class="research-math-display" style="overflow-x:auto; margin:0.2em 0;" markdown="0">
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="y is approximately Phi theta">
-  <mrow><mi mathvariant="bold">y</mi><mo>≈</mo><mi>Φ</mi><mi mathvariant="bold">θ</mi></mrow>
-</math>
-    </div>
-  </div>
+**2. Reduced basis**
 
-  <div style="border-top:1px solid var(--global-border-color, #d8dde1); padding-top:0.7em;">
-    <strong>Reduced basis</strong>
-    <div class="research-math-display" style="text-align:center; overflow-x:auto; margin:0.45em 0;" markdown="0">
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Phi equals a matrix of r basis vectors, with N rows and r columns, where r is much smaller than N">
-  <mrow>
-    <mi>Φ</mi><mo>=</mo><mo>[</mo>
-    <msub><mi mathvariant="bold">φ</mi><mn>1</mn></msub><mo>,</mo>
-    <mo>…</mo><mo>,</mo><msub><mi mathvariant="bold">φ</mi><mi>r</mi></msub>
-    <mo>]</mo><mo>∈</mo>
-    <msup><mi mathvariant="double-struck">R</mi><mrow><mi>N</mi><mo>×</mo><mi>r</mi></mrow></msup>
-    <mo>,</mo><mspace width="1em"/><mi>r</mi><mo>≪</mo><mi>N</mi>
-  </mrow>
-</math>
-    </div>
-    <p style="font-size:0.9em; margin:0.5em 0 0;">
-      Each basis vector <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="phi subscript i"><msub><mi mathvariant="bold">φ</mi><mi>i</mi></msub></math> captures a dominant pattern in previously computed full-order solutions. The reduced coordinates <math xmlns="http://www.w3.org/1998/Math/MathML" aria-label="theta belongs to R to the power r"><mrow><mi mathvariant="bold">θ</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>r</mi></msup></mrow></math> combine these patterns to approximate the full-order solution. The basis is constructed using POD and enriched through incremental SVD.
-    </p>
-  </div>
+The reduced basis <span class="research-math-inline" markdown="0">\(\Phi=[\boldsymbol\phi_1,\ldots,\boldsymbol\phi_r]\in\mathbb R^{N\times r}\)</span>, with <span class="research-math-inline" markdown="0">\(r\ll N\)</span>, contains basis vectors representing dominant patterns of previously computed full-order solutions. The solution is approximated as <span class="research-math-inline" markdown="0">\(\mathbf y\approx\Phi\boldsymbol\theta\)</span>, where <span class="research-math-inline" markdown="0">\(\boldsymbol\theta\in\mathbb R^r\)</span> denotes the reduced coordinates. In this work, the basis is constructed using POD and updated through incremental SVD.
 
-  <figcaption>Galerkin projection onto a reduced subspace.</figcaption>
-</figure>
+**3. Galerkin projection**
+
+Substituting the reduced approximation into the full-order equation and imposing Galerkin orthogonality gives <span class="research-math-inline" markdown="0">\(\Phi^{\mathsf T}(\mathbf A\Phi\boldsymbol\theta-\mathbf b)=\mathbf 0\)</span>. This leads to the reduced system <span class="research-math-inline" markdown="0">\(\mathbf A_r\boldsymbol\theta=\mathbf b_r\)</span>, with <span class="research-math-inline" markdown="0">\(\mathbf A_r=\Phi^{\mathsf T}\mathbf A\Phi\in\mathbb R^{r\times r}\)</span> and <span class="research-math-inline" markdown="0">\(\mathbf b_r=\Phi^{\mathsf T}\mathbf b\in\mathbb R^r\)</span>. Thus, an <span class="research-math-inline" markdown="0">\(N\times N\)</span> system is replaced by an <span class="research-math-inline" markdown="0">\(r\times r\)</span> system.
 
 <div class="research-visual research-rank" data-rom-rank>
   <div class="research-visual__title">Explore the reduced system dimension</div>
